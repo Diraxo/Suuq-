@@ -7,7 +7,8 @@ import { Button } from '@/components/Button';
 import { AdminActionModal } from '@/components/AdminActionModal';
 import { EmptyState } from '@/components/EmptyState';
 import { MapPin, X } from '@/lib/icons';
-import { formatRelativeTime } from '@/lib/time';
+import { formatDateTime } from '@/lib/adminDate';
+import { FilterSelect } from '@/components/AdminUI';
 import { GEO_CITIES } from '@/lib/geoCities';
 import { distanceKm } from '@/lib/geoMatch';
 import type { LocCoord } from '@/lib/locationTree';
@@ -110,7 +111,15 @@ export default function AdminLocationsPage() {
         </div>
       </div>
 
-      <div className="mb-4 flex gap-1 overflow-x-auto">
+      <div className="mb-4 md:hidden">
+        <FilterSelect
+          label="View"
+          options={TABS.map((t) => ({ value: t.key, label: t.label + (t.key === 'requests' && pendingCount > 0 ? ` (${pendingCount})` : '') }))}
+          value={tab}
+          onChange={setTab}
+        />
+      </div>
+      <div className="mb-4 hidden flex-wrap gap-1 md:flex">
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -123,17 +132,18 @@ export default function AdminLocationsPage() {
         ))}
       </div>
 
-      <div className="mb-4 flex gap-2">
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, translation, alias or code"
-          className="min-w-0 flex-1 rounded-md border border-border bg-inputBackground p-2.5 text-sm text-textPrimary outline-none focus:border-primary"
+          placeholder="Search name, alias or code"
+          className="h-11 w-full min-w-0 shrink-0 rounded-lg sm:flex-1 border border-border bg-inputBackground px-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
         />
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as 'name' | 'newest')}
-          className="rounded-md border border-border bg-inputBackground p-2.5 text-sm text-textPrimary"
+          className="h-11 rounded-lg border border-border bg-inputBackground px-3 text-base text-textPrimary md:text-sm"
+          aria-label="Sort"
         >
           <option value="name">A–Z</option>
           <option value="newest">Newest first</option>
@@ -163,31 +173,31 @@ export default function AdminLocationsPage() {
       ) : visible.length === 0 ? (
         <EmptyState icon={MapPin} title="Nothing here" message={tab === 'requests' ? 'No pending location requests.' : 'No matching locations.'} />
       ) : (
-        <Card elevated={false} className="divide-y divide-border p-0">
+        <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
           {visible.map((r) => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-textPrimary">{r.name}</span>
+                  <span className="min-w-0 break-words text-sm font-semibold text-textPrimary">{r.name}</span>
                   <Badge label={r.status} tone={STATUS_TONE[r.status]} />
                   <Badge label={r.kind === 'country' && r.isAppRegion ? 'app region' : KIND_LABEL[r.kind]} />
                   {r.isFeatured && <Badge label="featured" tone="accent" />}
                 </div>
-                <p className="mt-0.5 text-xs text-textMuted">
+                <p className="mt-0.5 break-words text-xs text-textMuted">
                   {[
                     r.parentName,
                     r.iso2,
                     r.currencyCodes?.length ? `currencies: ${r.currencyCodes.join(', ')}` : null,
                     `${r.listingCount} listing${r.listingCount === 1 ? '' : 's'}`,
                     r.requesterName ? `requested by ${r.requesterName}` : null,
-                    formatRelativeTime(new Date(r.createdAt).getTime()),
+                    formatDateTime(r.createdAt),
                     r.rejectionReason ? `reason: ${r.rejectionReason}` : null,
                   ]
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                 {r.status === 'pending' && (
                   <>
                     <Button size="sm" onClick={() => setDialog({ type: 'approve', row: r })}>
@@ -224,7 +234,7 @@ export default function AdminLocationsPage() {
               </div>
             </div>
           ))}
-        </Card>
+        </div>
       )}
 
       <AdminActionModal
@@ -311,7 +321,7 @@ export default function AdminLocationsPage() {
 function FormDialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 md:items-center" onClick={onClose}>
-      <div className="max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-t-xl bg-surface p-6 pb-8 shadow-md md:rounded-xl" onClick={(e) => e.stopPropagation()}>
+      <div className="max-h-[92dvh] w-full max-w-sm overflow-y-auto overscroll-contain rounded-t-2xl bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-md md:max-h-[85vh] md:rounded-xl md:p-6" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-start justify-between">
           <h2 className="text-lg font-bold text-textPrimary">{title}</h2>
           <button onClick={onClose} aria-label="Dismiss" className="rounded-full p-1 hover:bg-inputBackground">
@@ -324,7 +334,7 @@ function FormDialog({ title, onClose, children }: { title: string; onClose: () =
   );
 }
 
-const inputCls = 'w-full rounded-md border border-border bg-inputBackground p-3 text-sm text-textPrimary outline-none focus:border-primary';
+const inputCls = 'w-full rounded-md border border-border bg-inputBackground p-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm';
 
 function useSubmit(run: () => Promise<{ error?: string }>) {
   const [busy, setBusy] = useState(false);
@@ -628,7 +638,7 @@ function TreeView({
             Edit
           </Button>
           {r.status === 'approved' ? (
-            <Button size="sm" variant="danger" onClick={() => onDeactivate(r)}>
+            <Button size="sm" variant="outline" className="!border-error !text-error" onClick={() => onDeactivate(r)}>
               Deactivate
             </Button>
           ) : (
@@ -636,7 +646,7 @@ function TreeView({
               Reactivate
             </Button>
           )}
-          <Button size="sm" variant="danger" onClick={() => onDelete(r)}>
+          <Button size="sm" variant="outline" className="!border-error !text-error" onClick={() => onDelete(r)}>
             Delete
           </Button>
         </div>

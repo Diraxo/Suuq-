@@ -8,7 +8,7 @@ import { AdminList, AdminPageHeader, ListSkeleton } from '@/components/AdminUI';
 import { History as HistoryIcon } from '@/lib/icons';
 import { listAuditLog } from '@/services/admin';
 import { AdminAuditLogEntry } from '@/lib/types';
-import { formatRelativeTime } from '@/lib/time';
+import { formatWhen } from '@/lib/adminDate';
 import { auditActionLabel, cappedNotice, targetLabel } from '@/lib/adminText';
 
 const LOG_LIMIT = 100; // listAuditLog() default
@@ -43,7 +43,7 @@ export default function AdminHistoryPage() {
                   </div>
                   {e.reason && <p className="mt-1 break-words text-sm text-textSecondary">{e.reason}</p>}
                   <p className="mt-1 text-xs text-textMuted">
-                    {e.adminName} · {formatRelativeTime(new Date(e.createdAt).getTime())}
+                    {e.adminName} · {formatWhen(e.createdAt)}
                   </p>
                 </div>
               </div>

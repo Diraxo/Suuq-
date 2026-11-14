@@ -10,7 +10,7 @@ import { adminGate } from '@/lib/adminGate';
 import { STOREFRONTS_ENABLED } from '@/lib/storefrontFlag';
 import { getStaffUnreadByType, markTypeRead, subscribeToNotifications } from '@/services/notifications';
 import { enableWebPush, syncWebPush, webPushState, WebPushState } from '@/lib/webPush';
-import { BarChart3, Flag, Users, List, History, MapPin, MessageSquare, ShieldCheck } from '@/lib/icons';
+import { BarChart3, Flag, Users, List, History, MapPin, MessageSquare, ShieldCheck, Menu, X } from '@/lib/icons';
 
 // Each entry lists the permission needed to see it (mirrors staff_can() in migration 0039).
 const NAV: { href: string; label: string; icon: typeof BarChart3; needs: string; alert?: string }[] = [
@@ -53,6 +53,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }, [userId]);
 
   const [unread, setUnread] = useState<Record<string, number>>({});
+  const [menuOpen, setMenuOpen] = useState(false);
   const [push, setPush] = useState<WebPushState | null>(null);
   const [pushError, setPushError] = useState<string | null>(null);
 
@@ -86,53 +87,96 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   // Business verification is part of the storefront feature: hidden (like its page) while the storefront flag is off.
   const nav = NAV.filter((n) => STAFF_CAN[role].has(n.needs) && (n.needs !== 'business_review' || STOREFRONTS_ENABLED));
 
+  const roleLabel = role === 'admin' ? 'Admin' : role === 'moderator' ? 'Moderator' : 'Support';
+  const isActive = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
+  const current = nav.find((n) => isActive(n.href));
+  const totalUnread = nav.reduce((sum, n) => sum + (n.alert ? (unread[n.alert] ?? 0) : 0), 0);
+
+  const navLinks = nav.map(({ href, label, icon: Icon, alert }) => {
+    const count = alert ? (unread[alert] ?? 0) : 0;
+    const active = isActive(href);
+    return (
+      <Link
+        key={href}
+        href={href}
+        onClick={() => setMenuOpen(false)}
+        aria-current={active ? 'page' : undefined}
+        className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium md:py-2 ${
+          active ? 'bg-primary text-primaryText' : 'text-textSecondary hover:bg-inputBackground'
+        }`}
+      >
+        <Icon size={18} />
+        {label}
+        {count > 0 && (
+          <span className="ml-auto rounded-full bg-error px-1.5 text-xs font-semibold text-white" aria-label={`${count} unread`}>
+            {count > 99 ? '99+' : count}
+          </span>
+        )}
+      </Link>
+    );
+  });
+
+  const pushControls = (
+    <>
+      {push === 'off' && (
+        <button
+          type="button"
+          onClick={() => {
+            setPushError(null);
+            enableWebPush().then(setPush).catch((e) => setPushError(e instanceof Error ? e.message : 'Could not turn on notifications'));
+          }}
+          className="mt-3 w-full rounded-md border border-border px-3 py-2 text-left text-sm font-medium text-textPrimary hover:bg-inputBackground"
+        >
+          Turn on alerts on this device
+        </button>
+      )}
+      {push === 'denied' && <p className="mt-3 px-2 text-xs text-textMuted">Notifications are blocked for this site in your browser settings.</p>}
+      {push === 'unconfigured' && <p className="mt-3 px-2 text-xs text-textMuted">Web alerts are not set up on the server yet.</p>}
+      {pushError && <p className="mt-2 px-2 text-xs text-error">{pushError}</p>}
+    </>
+  );
+
   return (
     <StaffRoleProvider role={role}>
-      <div className="mx-auto flex max-w-content flex-col gap-6 px-4 py-6 md:flex-row md:px-6 md:py-8">
-        <aside className="shrink-0 md:w-56">
-          <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wide text-textMuted">
-            {role === 'admin' ? 'Admin' : role === 'moderator' ? 'Moderator' : 'Support'}
-          </p>
-          <nav className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
-            {nav.map(({ href, label, icon: Icon, alert }) => {
-              const count = alert ? (unread[alert] ?? 0) : 0;
-              const active = href === '/admin' ? pathname === '/admin' : pathname.startsWith(href);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ${
-                    active ? 'bg-primary text-primaryText' : 'text-textSecondary hover:bg-inputBackground'
-                  }`}
-                >
-                  <Icon size={16} />
-                  {label}
-                  {count > 0 && (
-                    <span className="ml-auto rounded-full bg-error px-1.5 text-xs font-semibold text-white" aria-label={`${count} unread`}>
-                      {count > 99 ? '99+' : count}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-          {push === 'off' && (
-            <button
-              type="button"
-              onClick={() => {
-                setPushError(null);
-                enableWebPush().then(setPush).catch((e) => setPushError(e instanceof Error ? e.message : 'Could not turn on notifications'));
-              }}
-              className="mt-3 w-full rounded-md border border-border px-3 py-2 text-left text-sm font-medium text-textPrimary hover:bg-inputBackground"
-            >
-              Turn on alerts on this device
-            </button>
+      <div className="mx-auto flex max-w-content flex-col gap-4 px-4 py-4 md:flex-row md:gap-6 md:px-6 md:py-8">
+        {/* Phone and tablet: one compact bar with a hamburger that opens the whole menu (no sideways-sliding strip). */}
+        <div className="relative md:hidden">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="admin-menu"
+            aria-label={menuOpen ? 'Close admin menu' : 'Open admin menu'}
+            className="flex w-full items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-left shadow-sm"
+          >
+            {menuOpen ? <X size={20} className="text-textPrimary" /> : <Menu size={20} className="text-textPrimary" />}
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] font-semibold uppercase tracking-wide text-textMuted">{roleLabel}</span>
+              <span className="block truncate text-sm font-semibold text-textPrimary">{current?.label ?? 'Menu'}</span>
+            </span>
+            {totalUnread > 0 && !menuOpen && (
+              <span className="rounded-full bg-error px-2 py-0.5 text-xs font-semibold text-white" aria-label={`${totalUnread} unread`}>
+                {totalUnread > 99 ? '99+' : totalUnread}
+              </span>
+            )}
+          </button>
+          {menuOpen && (
+            <>
+              <button type="button" aria-label="Close menu" className="fixed inset-0 z-30 cursor-default bg-black/40" onClick={() => setMenuOpen(false)} />
+              <div id="admin-menu" className="absolute inset-x-0 top-full z-40 mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-border bg-surface p-2 shadow-lg">
+                <nav className="flex flex-col gap-1">{navLinks}</nav>
+                {pushControls}
+              </div>
+            </>
           )}
-          {push === 'denied' && <p className="mt-3 px-2 text-xs text-textMuted">Notifications are blocked for this site in your browser settings.</p>}
-          {push === 'unconfigured' && <p className="mt-3 px-2 text-xs text-textMuted">Web alerts are not set up on the server yet.</p>}
-          {pushError && <p className="mt-2 px-2 text-xs text-error">{pushError}</p>}
+        </div>
+
+        <aside className="hidden shrink-0 md:block md:w-56">
+          <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wide text-textMuted">{roleLabel}</p>
+          <nav className="flex flex-col gap-1">{navLinks}</nav>
+          {pushControls}
         </aside>
+
         <main className="min-w-0 flex-1">{children}</main>
       </div>
     </StaffRoleProvider>

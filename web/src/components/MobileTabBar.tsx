@@ -22,6 +22,9 @@ export function MobileTabBar() {
   const pathname = usePathname();
   const router = useRouter();
 
+  // The admin console has its own navigation (hamburger menu), so the shopper tabs are not shown there.
+  if (pathname.startsWith('/admin')) return null;
+
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
       <div className="flex h-16 items-center justify-around">

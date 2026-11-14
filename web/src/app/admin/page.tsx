@@ -6,7 +6,7 @@ import { Card } from '@/components/Card';
 import { AdminList, AdminListRow, AdminPageHeader } from '@/components/AdminUI';
 import { DashboardCounts, getDashboardCounts, getOverviewStats } from '@/services/admin';
 import { useStaffCan } from '@/lib/staffRole';
-import { formatRelativeTime } from '@/lib/time';
+import { formatWhen } from '@/lib/adminDate';
 
 type Recent = Awaited<ReturnType<typeof getOverviewStats>>['recentlyReportedListings'];
 
@@ -88,7 +88,7 @@ export default function AdminOverviewPage() {
             ) : (
               <AdminList>
                 {recent.map((l) => (
-                  <AdminListRow key={l.id} href={`/admin/listings/${l.id}`} title={l.title} meta={<span>Reported {formatRelativeTime(new Date(l.createdAt).getTime())}</span>} />
+                  <AdminListRow key={l.id} href={`/admin/listings/${l.id}`} title={l.title} meta={<span>Reported {formatWhen(l.createdAt)}</span>} />
                 ))}
               </AdminList>
             )}

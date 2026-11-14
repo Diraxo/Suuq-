@@ -43,6 +43,27 @@ export function FilterChips<T extends string>({ options, value, onChange, label 
   );
 }
 
+/** A labelled dropdown for filters with many options (a row of pills does not fit on a phone). */
+export function FilterSelect<T extends string>({ label, options, value, onChange }: { label: string; options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <label className="min-w-0">
+      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-textMuted">{label}</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value as T)}
+        aria-label={label}
+        className="h-11 w-full min-w-0 rounded-lg border border-border bg-inputBackground px-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 /** Placeholder rows while a list loads: the page keeps its shape instead of jumping from "Loading…" to content. */
 export function ListSkeleton({ rows = 6, label }: { rows?: number; label: string }) {
   return (
@@ -67,7 +88,7 @@ export function AdminListRow({ href, lead, title, badges, meta, snippet }: { hre
       {lead}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="min-w-0 max-w-full truncate text-sm font-semibold text-textPrimary">{title}</span>
+          <span className="line-clamp-2 min-w-0 max-w-full break-words text-sm font-semibold text-textPrimary">{title}</span>
           {badges}
         </div>
         {meta && <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-textMuted">{meta}</div>}
@@ -81,9 +102,7 @@ export function AdminListRow({ href, lead, title, badges, meta, snippet }: { hre
 /** The list container: one bordered surface with hairlines between rows. */
 export function AdminList({ children }: { children: ReactNode }) {
   return (
-    <Card elevated={false} className="divide-y divide-border overflow-hidden p-0">
-      {children}
-    </Card>
+    <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">{children}</div>
   );
 }
 
@@ -119,7 +138,7 @@ export function AdminStat({ label, value, tone }: { label: string; value: number
 /** A titled card of rows inside a record page. */
 export function AdminSection({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
   return (
-    <Card elevated={false}>
+    <Card elevated={false} className="min-w-0">
       <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-textPrimary">
         {title}
         {count !== undefined && <span className="rounded-pill bg-inputBackground px-2 py-0.5 text-xs font-medium text-textSecondary">{count}</span>}

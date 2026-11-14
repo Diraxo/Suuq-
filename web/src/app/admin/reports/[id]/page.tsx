@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { ErrorNotice } from '@/components/ErrorNotice';
 import { AdminAvatar } from '@/components/AdminAvatar';
 import { AdminActionModal, AdminActionExtra } from '@/components/AdminActionModal';
+import { AdminActionMenu } from '@/components/AdminActionMenu';
 import { X, ChevronLeft, ChevronRight } from '@/lib/icons';
 import { useStaffCan } from '@/lib/staffRole';
 import { addReportNote, getReportWorkspace, moderateListing, moderateUser, ReportWorkspace, updateReportStatus } from '@/services/admin';
@@ -62,7 +63,7 @@ type Modal =
 
 function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <Card className="mt-4">
+    <Card className="min-w-0">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-textMuted">{title}</p>
         {aside}
@@ -86,7 +87,7 @@ function Gallery({ images, title, onOpen }: { images: string[]; title: string; o
   const [broken, setBroken] = useState<Record<number, boolean>>({});
   if (images.length === 0) return <p className="text-sm text-textSecondary">This listing has no images.</p>;
   return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
       {images.map((src, i) => (
         <button
           key={`${src}-${i}`}
@@ -98,7 +99,7 @@ function Gallery({ images, title, onOpen }: { images: string[]; title: string; o
             <span className="flex h-full w-full items-center justify-center px-1 text-center text-[11px] text-textMuted">Image unavailable</span>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setBroken((b) => ({ ...b, [i]: true }))} />
+            <img src={src} alt="" className="h-full w-full object-cover" loading="eager" decoding="async" onError={() => setBroken((b) => ({ ...b, [i]: true }))} />
           )}
         </button>
       ))}
@@ -249,6 +250,11 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
   const suspended = ru?.account_status === 'suspended';
   const banned = ru?.account_status === 'banned';
 
+  const sameAccount = !!reporter && !!ru && reporter.id === ru.id;
+  const targetLabel =
+    report.target_type === 'listing' ? `the listing “${title || 'Untitled'}”` : report.target_type === 'review' ? 'a review' : ru ? ru.name : 'a user';
+  const isOpen = report.status === 'pending' || report.status === 'reviewing';
+
   const saveNote = async () => {
     if (!note.trim() || noteBusy) return;
     setNoteBusy(true);
@@ -265,10 +271,10 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
 
   const userModal = (action: 'warn' | 'suspend' | 'lift_suspension' | 'ban' | 'unban') => {
     const cfg = {
-      warn: { title: 'Send a warning', description: 'Records a warning on the account and notifies the user. The reason below stays internal.', confirm: 'Send warning', danger: false, until: false },
-      suspend: { title: 'Suspend account', description: 'Blocks posting, messaging, offers and other interactions until the end date. The user is notified and can still appeal.', confirm: 'Suspend account', danger: true, until: true },
+      warn: { title: 'Send a warning', description: 'Records a warning on the account and sends the user a notice right away (in the app and on the website). The internal reason stays private; the message you write is what they read.', confirm: 'Send warning', danger: false, until: false },
+      suspend: { title: 'Suspend account', description: 'Blocks posting, messaging, offers and other interactions until the end date. The user sees the restriction immediately, with the end date and a button to contact support.', confirm: 'Suspend account', danger: true, until: true },
       lift_suspension: { title: 'Lift suspension', description: 'Restores the account immediately and notifies the user.', confirm: 'Lift suspension', danger: false, until: false },
-      ban: { title: 'Permanently ban account', description: 'Bans the account and hides all of its listings. This is permanent until an admin lifts it.', confirm: 'Permanently ban', danger: true, until: false },
+      ban: { title: 'Permanently ban account', description: 'Bans the account and hides all of its listings. The user sees the ban immediately and can only contact support. Permanent until an admin lifts it.', confirm: 'Permanently ban', danger: true, until: false },
       unban: { title: 'Lift ban', description: 'Restores the account and the listings the ban hid, and notifies the user.', confirm: 'Lift ban', danger: false, until: false },
     }[action];
     return (
@@ -291,8 +297,8 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
 
   const listingModal = (action: 'remove' | 'deactivate' | 'restore') => {
     const cfg = {
-      remove: { title: 'Remove listing', description: 'Takes the listing off the marketplace. Photos and data are kept, and it can be restored.', confirm: 'Remove listing', danger: true },
-      deactivate: { title: 'Disable listing', description: 'Hides the listing while it is under review. Reversible.', confirm: 'Disable listing', danger: true },
+      remove: { title: 'Remove listing', description: 'Takes the listing off the marketplace immediately and cancels any boost. The owner is told, and can ask support to review it. Photos and data are kept and it can be restored.', confirm: 'Remove listing', danger: true },
+      deactivate: { title: 'Disable listing', description: 'Hides the listing immediately and cancels any boost. The owner is told it stays hidden until they talk to support, and gets a button to do so. Reversible.', confirm: 'Disable listing', danger: true },
       restore: { title: 'Restore listing', description: 'Puts the listing back to the status it had before moderation.', confirm: 'Restore listing', danger: false },
     }[action];
     return (
@@ -313,13 +319,13 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div>
-      <Link href="/admin/reports" className="mb-4 inline-block text-sm text-primary">
+      <Link href="/admin/reports" className="mb-3 inline-block text-sm text-primary">
         ← Back to Reports
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-textPrimary">
-            {REPORT_TYPE_LABEL[report.target_type]} report <span className="font-mono text-base text-textMuted">{reportRef(report.id)}</span>
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-textPrimary sm:text-2xl">
+            {REPORT_TYPE_LABEL[report.target_type]} report <span className="font-mono text-sm text-textMuted sm:text-base">{reportRef(report.id)}</span>
           </h1>
           <p className="mt-1 text-xs text-textMuted">
             Filed {when(report.created_at)} ({formatRelativeTime(new Date(report.created_at).getTime())})
@@ -328,6 +334,18 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
         </div>
         <Badge label={REPORT_STATUS_LABEL[report.status]} tone={REPORT_STATUS_TONE[report.status]} />
       </div>
+
+      <p className="mt-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-textSecondary">
+        <span className="font-semibold text-textPrimary">{reporter?.name ?? 'Someone'}</span> reported <span className="font-semibold text-textPrimary">{targetLabel}</span>
+        {report.target_type === 'listing' && ru ? <> by <span className="font-semibold text-textPrimary">{ru.name}</span></> : null} for{' '}
+        <span className="font-semibold text-textPrimary">{report.reason}</span>.{' '}
+        {isOpen ? 'Check the evidence below, then use the Actions panel to decide.' : 'This report has been closed.'}
+      </p>
+      {sameAccount && (
+        <p role="note" className="mt-3 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2.5 text-sm text-warning">
+          The reporter and the reported account are the same person. This may be a test or a mistake, so it is probably safe to dismiss.
+        </p>
+      )}
 
       {notice && (
         <p role="status" className="mt-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success">
@@ -338,6 +356,70 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
         </p>
       )}
 
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <div className="order-first min-w-0 lg:order-last lg:sticky lg:top-20">
+        <Card>
+          <p className="text-xs font-semibold uppercase tracking-wide text-textMuted">Actions</p>
+          <div className="mt-3 flex flex-col gap-4">
+            {canStatus && NEXT_STEPS[report.status].length > 0 && (
+              <div>
+                <p className="mb-1.5 text-xs font-medium text-textSecondary">Report</p>
+                <div className="flex flex-col gap-2">
+                  {NEXT_STEPS[report.status].map((step) => (
+                    <Button key={step.next} variant={step.danger ? 'outline' : 'primary'} size="md" className="w-full" onClick={() => setModal({ kind: 'status', next: step.next, label: step.label, danger: step.danger })}>
+                      {step.label}
+                    </Button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-xs text-textMuted">
+                  {report.status === 'pending' && 'Start review to claim this report. Dismiss closes it as not a violation.'}
+                  {report.status === 'reviewing' && 'Resolve once you have acted. The reporter is told it was reviewed.'}
+                  {(report.status === 'reviewed' || report.status === 'dismissed') && 'Reopen to continue the investigation.'}
+                </p>
+              </div>
+            )}
+            {ru && !targetIsStaff && (
+              <div>
+                <p className="mb-1.5 truncate text-xs font-medium text-textSecondary">Account · {ru.name}</p>
+                <AdminActionMenu
+                  label="Account actions"
+                  items={[
+                    ...(canWarn && !banned ? [{ label: 'Send warning', hint: 'Notify them. No restriction.', onClick: () => setModal({ kind: 'user', action: 'warn' }) }] : []),
+                    ...(canSuspend && !banned && !suspended ? [{ label: 'Suspend account', hint: 'Block activity until a date you choose.', danger: true, onClick: () => setModal({ kind: 'user', action: 'suspend' }) }] : []),
+                    ...(canSuspend && suspended ? [{ label: 'Lift suspension', hint: 'Restore the account now.', onClick: () => setModal({ kind: 'user', action: 'lift_suspension' }) }] : []),
+                    ...(canBan && !banned ? [{ label: 'Permanently ban', hint: 'Block the account and hide all its listings.', danger: true, onClick: () => setModal({ kind: 'user', action: 'ban' }) }] : []),
+                    ...(canBan && banned ? [{ label: 'Lift ban', hint: 'Restore the account and its listings.', onClick: () => setModal({ kind: 'user', action: 'unban' }) }] : []),
+                  ]}
+                />
+                <Link href={`/admin/users/${ru.id}`} className="mt-1.5 inline-block text-xs text-primary">
+                  Open full profile →
+                </Link>
+              </div>
+            )}
+            {ru && targetIsStaff && <p className="text-xs text-textMuted">This account belongs to staff and cannot be moderated here.</p>}
+            {l && canListing && (
+              <div>
+                <p className="mb-1.5 text-xs font-medium text-textSecondary">Listing</p>
+                <AdminActionMenu
+                  label="Listing actions"
+                  items={
+                    listing?.state === 'live'
+                      ? [
+                          { label: 'Disable listing', hint: 'Hide it now; owner must contact support.', onClick: () => setModal({ kind: 'listing', action: 'deactivate' }) },
+                          { label: 'Remove listing', hint: 'Take it off the marketplace.', danger: true, onClick: () => setModal({ kind: 'listing', action: 'remove' }) },
+                        ]
+                      : listing?.state === 'moderated'
+                        ? [{ label: 'Restore listing', hint: 'Put it back as it was.', onClick: () => setModal({ kind: 'listing', action: 'restore' }) }]
+                        : []
+                  }
+                />
+              </div>
+            )}
+          </div>
+        </Card>
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-4">
       <Section title="Report">
         <p className="text-sm font-semibold text-textPrimary">{report.reason}</p>
         {report.details ? (
@@ -355,7 +437,7 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
         )}
       </Section>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
         <Section title="Reporter">
           {reporter ? (
             <>
@@ -543,7 +625,7 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
               maxLength={2000}
               aria-label="New internal note"
               placeholder="Add an internal note"
-              className="w-full rounded-md border border-border bg-inputBackground p-2 text-sm text-textPrimary outline-none focus:border-primary"
+              className="w-full rounded-md border border-border bg-inputBackground p-2.5 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
             />
             {noteError && (
               <p className="mt-1 text-sm text-error" role="alert">
@@ -553,75 +635,6 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
             <Button size="sm" className="mt-2" loading={noteBusy} disabled={!note.trim()} onClick={saveNote}>
               Add note
             </Button>
-          </div>
-        )}
-      </Section>
-
-      <Section title="Decision">
-        <div className="flex flex-wrap gap-3">
-          {canStatus &&
-            NEXT_STEPS[report.status].map((step) => (
-              <Button key={step.next} variant={step.danger ? 'danger' : 'primary'} size="sm" onClick={() => setModal({ kind: 'status', next: step.next, label: step.label, danger: step.danger })}>
-                {step.label}
-              </Button>
-            ))}
-        </div>
-        {ru && !targetIsStaff && (
-          <div className="mt-4 border-t border-border pt-3">
-            <p className="mb-2 text-xs font-medium text-textSecondary">Account actions on {ru.name}</p>
-            <div className="flex flex-wrap gap-3">
-              {canWarn && !banned && (
-                <Button variant="outline" size="sm" onClick={() => setModal({ kind: 'user', action: 'warn' })}>
-                  Send warning
-                </Button>
-              )}
-              {canSuspend && !banned && !suspended && (
-                <Button variant="danger" size="sm" onClick={() => setModal({ kind: 'user', action: 'suspend' })}>
-                  Suspend…
-                </Button>
-              )}
-              {canSuspend && suspended && (
-                <Button size="sm" onClick={() => setModal({ kind: 'user', action: 'lift_suspension' })}>
-                  Lift suspension
-                </Button>
-              )}
-              {canBan && !banned && (
-                <Button variant="danger" size="sm" onClick={() => setModal({ kind: 'user', action: 'ban' })}>
-                  Permanently ban…
-                </Button>
-              )}
-              {canBan && banned && (
-                <Button size="sm" onClick={() => setModal({ kind: 'user', action: 'unban' })}>
-                  Lift ban
-                </Button>
-              )}
-              <Link href={`/admin/users/${ru.id}`} className="self-center text-sm text-primary">
-                Open profile (verification, full history) →
-              </Link>
-            </div>
-          </div>
-        )}
-        {ru && targetIsStaff && <p className="mt-3 text-xs text-textMuted">This account belongs to staff and cannot be moderated here.</p>}
-        {l && canListing && (
-          <div className="mt-4 border-t border-border pt-3">
-            <p className="mb-2 text-xs font-medium text-textSecondary">Listing actions</p>
-            <div className="flex flex-wrap gap-3">
-              {listing?.state === 'live' && (
-                <>
-                  <Button variant="outline" size="sm" onClick={() => setModal({ kind: 'listing', action: 'deactivate' })}>
-                    Disable listing
-                  </Button>
-                  <Button variant="danger" size="sm" onClick={() => setModal({ kind: 'listing', action: 'remove' })}>
-                    Remove listing
-                  </Button>
-                </>
-              )}
-              {listing?.state === 'moderated' && (
-                <Button size="sm" onClick={() => setModal({ kind: 'listing', action: 'restore' })}>
-                  Restore listing
-                </Button>
-              )}
-            </div>
           </div>
         )}
       </Section>
@@ -665,6 +678,8 @@ export default function AdminReportDetailPage({ params }: { params: Promise<{ id
           </p>
         )}
       </Section>
+      </div>
+      </div>
 
       <AdminActionModal
         open={modal?.kind === 'status'}

@@ -1,14 +1,14 @@
 'use client';
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { Badge } from '@/components/Badge';
 import { ListingStatusBadge } from '@/components/ListingStatusBadge';
 import { EmptyState } from '@/components/EmptyState';
 import { AdminAvatar } from '@/components/AdminAvatar';
-import { AdminList, AdminListRow, AdminPageHeader, AdminPager, FilterChips, ListSkeleton } from '@/components/AdminUI';
-import { List } from '@/lib/icons';
+import { AdminList, AdminListRow, AdminPageHeader, AdminPager, FilterSelect, ListSkeleton } from '@/components/AdminUI';
+import { List, Search } from '@/lib/icons';
 import { AdminListingRow, listAdminListings } from '@/services/admin';
 import { formatRelativeTime } from '@/lib/time';
 import { adminPriceText } from '@/lib/adminPrice';
@@ -17,7 +17,7 @@ import { createLatestGuard } from '@/lib/refreshController';
 
 const PAGE_SIZE = 25;
 const STATUS_OPTIONS = [
-  { value: '', label: 'All' },
+  { value: '', label: 'All statuses' },
   { value: 'live', label: 'Live' },
   { value: 'moderated', label: 'Removed / deactivated' },
   { value: 'removed', label: 'Removed' },
@@ -47,48 +47,84 @@ function ListingsInner() {
   }, [query]);
   useEffect(() => setPage(0), [status, reportedOnly, boostedOnly, sort, debounced]);
 
+  const load = useCallback(
+    (silent: boolean) => {
+      const ticket = guard.next();
+      // A filter change shows the skeleton; a background refresh keeps the rows on screen (no flicker).
+      if (!silent) {
+        setError(null);
+        setRows(null);
+      }
+      void listAdminListings({ sellerId, status: status || null, reportedOnly: reportedOnly || sort === 'most_reported', boostedOnly, query: debounced, sort, page, pageSize: PAGE_SIZE }).then((r) => {
+        if (!guard.isLatest(ticket)) return; // a newer filter/page was requested meanwhile
+        if (r.error) {
+          if (!silent) setError(r.error);
+          if (!silent) setRows(r.rows);
+          return;
+        }
+        setError(null);
+        setRows(r.rows);
+        setTotal(r.total);
+      });
+    },
+    [guard, sellerId, status, reportedOnly, boostedOnly, sort, debounced, page]
+  );
+
   useEffect(() => {
-    const ticket = guard.next();
-    setError(null);
-    setRows(null);
-    listAdminListings({ sellerId, status: status || null, reportedOnly: reportedOnly || sort === 'most_reported', boostedOnly, query: debounced, sort, page, pageSize: PAGE_SIZE }).then((r) => {
-      if (!guard.isLatest(ticket)) return; // a newer filter/page was requested meanwhile
-      if (r.error) setError(r.error);
-      setRows(r.rows);
-      setTotal(r.total);
-    });
-  }, [sellerId, status, reportedOnly, boostedOnly, sort, debounced, page]);
+    load(false);
+  }, [load]);
+
+  // Removals, restores and boosts made by other staff (or by an owner's own edits) appear without a manual refresh.
+  useEffect(() => {
+    const again = () => document.visibilityState === 'visible' && load(true);
+    const timer = setInterval(again, 20_000);
+    document.addEventListener('visibilitychange', again);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', again);
+    };
+  }, [load]);
 
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const toggle = 'flex items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1.5 text-sm text-textSecondary';
+  const toggle = 'flex min-h-[40px] items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1.5 text-sm text-textSecondary';
 
   return (
     <div>
       <AdminPageHeader title="Listings" description={sellerId ? 'Showing one seller’s listings.' : 'Every listing on the marketplace. Open one to review its photos, reports and seller.'} />
 
-      <div className="mb-3">
-        <FilterChips options={STATUS_OPTIONS} value={status} onChange={setStatus} label="Status" />
-      </div>
-      <div className="mb-5 flex flex-wrap items-center gap-2">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search title, seller name or email"
-          className="w-full max-w-xs rounded-pill border border-border bg-inputBackground px-4 py-2 text-sm text-textPrimary outline-none focus:border-primary"
-          aria-label="Search listings"
-        />
-        <select value={sort} onChange={(e) => setSort(e.target.value as 'newest' | 'most_reported')} className="rounded-pill border border-border bg-inputBackground px-3 py-2 text-sm text-textPrimary" aria-label="Sort">
-          <option value="newest">Newest first</option>
-          <option value="most_reported">Most reported first</option>
-        </select>
-        <label className={toggle}>
-          <input type="checkbox" checked={reportedOnly || sort === 'most_reported'} disabled={sort === 'most_reported'} onChange={(e) => setReportedOnly(e.target.checked)} />
-          Reported only
-        </label>
-        <label className={toggle}>
-          <input type="checkbox" checked={boostedOnly} onChange={(e) => setBoostedOnly(e.target.checked)} />
-          Boosted now
-        </label>
+      <div className="mb-5 rounded-xl border border-border bg-surface p-3 shadow-sm">
+        <div className="relative">
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-textMuted" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search title, seller or email"
+            className="h-11 w-full min-w-0 rounded-lg border border-border bg-inputBackground pl-9 pr-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
+            aria-label="Search listings"
+          />
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <FilterSelect label="Status" options={STATUS_OPTIONS} value={status} onChange={setStatus} />
+          <FilterSelect
+            label="Sort"
+            options={[
+              { value: 'newest', label: 'Newest first' },
+              { value: 'most_reported', label: 'Most reported' },
+            ]}
+            value={sort}
+            onChange={(v) => setSort(v as 'newest' | 'most_reported')}
+          />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <label className={toggle}>
+            <input type="checkbox" checked={reportedOnly || sort === 'most_reported'} disabled={sort === 'most_reported'} onChange={(e) => setReportedOnly(e.target.checked)} />
+            Reported only
+          </label>
+          <label className={toggle}>
+            <input type="checkbox" checked={boostedOnly} onChange={(e) => setBoostedOnly(e.target.checked)} />
+            Boosted now
+          </label>
+        </div>
       </div>
 
       {error && (
@@ -112,7 +148,7 @@ function ListingsInner() {
                   href={`/admin/listings/${r.listing.id}`}
                   lead={
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-skeleton">
-                      {r.listing.images?.[0] && <Image src={r.listing.images[0]} alt="" fill sizes="56px" className="object-cover" loading="lazy" />}
+                      {r.listing.images?.[0] && <Image src={r.listing.images[0]} alt="" fill sizes="56px" className="object-cover" loading="eager" />}
                     </div>
                   }
                   title={r.listing.title}

@@ -5,7 +5,7 @@ import {
   HelpCircle, Users, List, BarChart3, History, TrendingDown, Bookmark,
   Tag, ChevronUp, ChevronDown, Phone, MessageCircle, Flag, LineChart,
   ArrowLeftRight, PlusCircle, MessageSquare, Settings, PencilLine,
-  Home, Building2, ShieldCheck, Camera as CameraIcon, Briefcase, Palette, Eye,
+  Home, Building2, ShieldCheck, Camera as CameraIcon, Briefcase, Palette, Eye, Menu, MoreVertical,
 } from 'lucide-react';
 import type { IconType } from 'react-icons';
 import {
@@ -191,5 +191,5 @@ export {
   HelpCircle, Users, List, BarChart3, History, TrendingDown, Bookmark,
   Tag, ChevronUp, ChevronDown, Phone, MessageCircle, Flag, LineChart,
   ArrowLeftRight, PlusCircle, MessageSquare, Settings, PencilLine,
-  Home, Building2, ShieldCheck, CameraIcon, Briefcase, Palette, Eye,
+  Home, Building2, ShieldCheck, CameraIcon, Briefcase, Palette, Eye, Menu, MoreVertical,
 };

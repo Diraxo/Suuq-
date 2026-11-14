@@ -8,7 +8,7 @@ import { Button } from '@/components/Button';
 import { AdminActionModal } from '@/components/AdminActionModal';
 import { AdminCaseDetail, decideAppeal, getAdminCaseDetail, setCaseStatus, staffReply } from '@/services/admin';
 import { useStaffCan, useStaffRole } from '@/lib/staffRole';
-import { formatRelativeTime } from '@/lib/time';
+import { formatDateTime, formatWhen } from '@/lib/adminDate';
 
 type Modal = null | 'approve' | 'reject';
 
@@ -56,12 +56,12 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
 
   return (
     <div>
-      <Link href="/admin/support" className="mb-4 inline-block text-sm text-primary">
+      <Link href="/admin/support" className="mb-3 inline-block text-sm text-primary">
         ← Back to Support
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold text-textPrimary">{c.subject}</h1>
+          <h1 className="break-words text-lg font-bold text-textPrimary sm:text-xl">{c.subject}</h1>
           <p className="mt-1 text-sm text-textSecondary">
             {user ? (
               <Link href={`/admin/users/${user.id}`} className="text-primary">
@@ -70,7 +70,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
             ) : (
               'Unknown user'
             )}{' '}
-            · {c.category} · opened {formatRelativeTime(new Date(c.created_at).getTime())}
+            · {c.category} · opened {formatDateTime(c.created_at)}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Badge label={c.status.replace('_', ' ')} tone={c.status === 'awaiting_staff' ? 'warning' : 'neutral'} />
@@ -82,7 +82,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
             )}
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           {!closed && c.status !== 'resolved' && (
             <Button variant="outline" size="sm" onClick={() => changeStatus('resolved')}>
               Mark resolved
@@ -99,11 +99,11 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
       {appeal && (
         <Card elevated={false} className="mt-4 border border-border">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-textPrimary">
+            <p className="min-w-0 text-sm font-semibold text-textPrimary">
               {appeal.kind === 'listing' ? 'Listing appeal' : appeal.kind === 'suspension' ? 'Suspension appeal' : 'Ban appeal'} — <span className="capitalize">{appeal.status}</span>
             </p>
             {canDecide && (
-              <div className="flex gap-2">
+              <div className="flex w-full gap-2 sm:w-auto">
                 <Button size="sm" onClick={() => setModal('approve')}>
                   Approve (restore)
                 </Button>
@@ -129,9 +129,9 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
             <div key={m.id} className={`rounded-md p-3 text-sm ${m.internal ? 'border border-dashed border-warning bg-warning/10' : m.author_kind === 'user' ? 'bg-inputBackground' : m.author_kind === 'system' ? 'bg-transparent text-textMuted' : 'bg-primary/10'}`}>
               <p className="mb-1 text-xs font-medium text-textMuted">
                 {m.author_kind === 'user' ? user?.full_name ?? 'Seller' : m.author_kind === 'system' ? 'System' : `${m.staff_name ?? 'Staff'} (shown to seller as “Suuqiye Support Team”)`}
-                {m.internal && ' · internal note'} · {formatRelativeTime(new Date(m.created_at).getTime())}
+                {m.internal && ' · internal note'} · {formatWhen(m.created_at)}
               </p>
-              <p className="whitespace-pre-wrap text-textPrimary">{m.body}</p>
+              <p className="whitespace-pre-wrap break-words text-textPrimary">{m.body}</p>
             </div>
           ))}
         </div>
@@ -145,7 +145,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
             rows={4}
             maxLength={4000}
             placeholder={internal ? 'Internal note (the seller will not see this)' : 'Reply to the seller (sent as “Suuqiye Support Team”)'}
-            className="w-full rounded-md border border-border bg-inputBackground p-3 text-sm text-textPrimary outline-none focus:border-primary"
+            className="w-full rounded-md border border-border bg-inputBackground p-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
             aria-label="Reply"
           />
           {error && (
@@ -153,7 +153,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
               {error}
             </p>
           )}
-          <div className="mt-2 flex items-center justify-between">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <label className="flex items-center gap-2 text-sm text-textSecondary">
               <input type="checkbox" checked={internal} onChange={(e) => setInternal(e.target.checked)} />
               Internal note
@@ -170,8 +170,8 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           <p className="mb-2 text-sm font-semibold text-textPrimary">Recent moderation history for this seller</p>
           <div className="divide-y divide-border text-sm">
             {history.map((h) => (
-              <p key={h.id} className="py-1.5 text-textSecondary">
-                <span className="font-medium text-textPrimary">{h.action.replace(/_/g, ' ')}</span> · {h.reason} · {formatRelativeTime(new Date(h.created_at).getTime())}
+              <p key={h.id} className="break-words py-1.5 text-textSecondary">
+                <span className="font-medium text-textPrimary">{h.action.replace(/_/g, ' ')}</span> · {h.reason} · {formatWhen(h.created_at)}
               </p>
             ))}
           </div>

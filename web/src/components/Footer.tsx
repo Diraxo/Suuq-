@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Logo } from './Logo';
 import { useT } from '@/lib/i18n';
 
@@ -9,6 +10,8 @@ import { useT } from '@/lib/i18n';
 // layout read as a real website rather than a stretched phone screen.
 export function Footer() {
   const t = useT();
+  const pathname = usePathname();
+  if (pathname.startsWith('/admin')) return null; // the admin console is a work surface, not a storefront page
   return (
     <footer className="mt-16 hidden border-t border-border bg-surface md:block">
       <div className="mx-auto max-w-content px-6 py-10">

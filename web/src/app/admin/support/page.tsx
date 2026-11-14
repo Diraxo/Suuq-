@@ -4,16 +4,16 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Badge } from '@/components/Badge';
 import { EmptyState } from '@/components/EmptyState';
-import { AdminList, AdminListRow, AdminPageHeader, AdminPager, FilterChips, ListSkeleton } from '@/components/AdminUI';
+import { AdminList, AdminListRow, AdminPageHeader, AdminPager, FilterSelect, ListSkeleton } from '@/components/AdminUI';
 import { MessageSquare } from '@/lib/icons';
 import { AdminCaseRow, listAdminCases } from '@/services/admin';
-import { formatRelativeTime } from '@/lib/time';
+import { formatWhen } from '@/lib/adminDate';
 import { resultLine, sentenceCase } from '@/lib/adminText';
 import { createLatestGuard } from '@/lib/refreshController';
 
 const PAGE_SIZE = 25;
 const FILTERS = [
-  { value: '', label: 'All' },
+  { value: '', label: 'All cases' },
   { value: 'open', label: 'Open' },
   { value: 'awaiting_staff', label: 'Awaiting us' },
   { value: 'awaiting_user', label: 'Awaiting seller' },
@@ -56,8 +56,8 @@ function SupportInner() {
   return (
     <div>
       <AdminPageHeader title="Support" description="Conversations and appeals from sellers. “Awaiting us” cases are waiting for a reply from staff." />
-      <div className="mb-5">
-        <FilterChips options={FILTERS} value={status} onChange={setStatus} label="Filter" />
+      <div className="mb-5 rounded-xl border border-border bg-surface p-3 shadow-sm">
+        <FilterSelect label="Show" options={FILTERS} value={status} onChange={setStatus} />
       </div>
 
       {error && (
@@ -86,7 +86,7 @@ function SupportInner() {
                 meta={
                   <>
                     <span className="font-medium text-textSecondary">{c.user_name}</span>
-                    <span>{formatRelativeTime(new Date(c.last_message_at).getTime())}</span>
+                    <span>Last message {formatWhen(c.last_message_at)}</span>
                   </>
                 }
                 snippet={c.last_snippet}

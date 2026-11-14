@@ -7,6 +7,9 @@ import { Card } from '@/components/Card';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { AdminActionModal } from '@/components/AdminActionModal';
+import { AdminActionMenu } from '@/components/AdminActionMenu';
+import { AdminAvatar } from '@/components/AdminAvatar';
+import { boostEndsAt, boostTimeLeft, formatBoostMoment } from '@/lib/boostTime';
 import { PhotoChecksCard } from '@/components/PhotoChecksCard';
 import { ListingStatusBadge } from '@/components/ListingStatusBadge';
 import { AdminListingDetail, getAdminListingDetail, grantBoost, moderateListing, revokeBoost, setVerified } from '@/services/admin';
@@ -43,16 +46,24 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
   const canVerify = useStaffCan('verify');
   const canBoost = useStaffCan('boost');
 
-  const load = () => getAdminListingDetail(id).then(setDetail);
+  const load = () => getAdminListingDetail(id).then((d) => setDetail((prev) => (d === null && prev ? prev : d)));
   useEffect(() => {
     load();
+    const again = () => document.visibilityState === 'visible' && void load();
+    const timer = setInterval(again, 20_000);
+    document.addEventListener('visibilitychange', again);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', again);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   if (detail === undefined) return <p className="text-sm text-textSecondary">Loading…</p>;
   if (detail === null) return <p className="text-sm text-textSecondary">Listing not found, or you don’t have access.</p>;
 
   const { listing, seller, reports, history, boosts, price_drops, appeals } = detail;
-  const attributeRows = adminAttributeRows(t, listing.category ?? undefined, listing.subcategory ?? undefined, listing.attributes as Record<string, string> | null);
+  const attributeRows = adminAttributeRows(t, listing.category ?? undefined, listing.subcategory ?? undefined, listing.attributes ? Object.fromEntries(Object.entries(listing.attributes as Record<string, unknown>).map(([k, v]) => [k, typeof v === 'string' ? v : v == null || typeof v === 'object' ? '' : String(v)])) : null);
   const moderated = listing.status === 'removed' || listing.status === 'deactivated';
   const verified = !!seller.verified_at;
   const liveBoost = boosts.find((b) => !b.revoked_at && new Date(b.ends_at) > new Date());
@@ -64,14 +75,14 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div>
-      <Link href="/admin/listings" className="mb-4 inline-block text-sm text-primary">
+      <Link href="/admin/listings" className="mb-3 inline-block text-sm text-primary">
         ← Back to Listings
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-textPrimary">{listing.title}</h1>
+            <h1 className="min-w-0 break-words text-xl font-bold text-textPrimary sm:text-2xl">{listing.title}</h1>
             <ListingStatusBadge status={listing.status} />
             {liveBoost && <Badge label="Boosted" tone="accent" />}
           </div>
@@ -79,47 +90,24 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
             {adminPriceText(listing.price, listing.currency)} · {listing.city ?? 'Unknown city'} · {listing.category ?? 'No category'}
             {listing.negotiable ? ' · Negotiable' : ''}
           </p>
-          <p className="text-xs text-textMuted">Posted {formatRelativeTime(new Date(listing.created_at).getTime())} · ID {listing.id}</p>
+          <p className="break-all text-xs text-textMuted">Posted {formatRelativeTime(new Date(listing.created_at).getTime())} · ID {listing.id.slice(0, 8).toUpperCase()}</p>
         </div>
-        {canModerate && (
-          <div className="flex flex-wrap gap-2">
-            {moderated ? (
-              <Button size="sm" onClick={() => setModal('restore')}>
-                Restore
-              </Button>
-            ) : (
-              <>
-                <Button variant="outline" size="sm" onClick={() => setModal('deactivate')}>
-                  Deactivate
-                </Button>
-                <Button variant="danger" size="sm" onClick={() => setModal('remove')}>
-                  Remove
-                </Button>
-              </>
-            )}
-            {listing.status === 'deactivated' && (
-              <Button variant="danger" size="sm" onClick={() => setModal('remove')}>
-                Remove permanently
-              </Button>
-            )}
-          </div>
-        )}
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="min-w-0 space-y-4">
           <Card elevated={false}>
             {images.length === 0 ? (
               <p className="text-sm text-textMuted">No photos.</p>
             ) : (
               <>
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-skeleton">
-                  <Image src={images[activeImage] ?? images[0]} alt={listing.title} fill sizes="(max-width: 1024px) 100vw, 640px" className="object-contain" />
+                  <Image src={images[activeImage] ?? images[0]} alt={listing.title} fill sizes="(max-width: 1024px) 100vw, 640px" className="object-contain" priority />
                 </div>
                 <div className="mt-2 flex gap-2 overflow-x-auto">
                   {images.map((src, i) => (
                     <button key={src} onClick={() => setActiveImage(i)} className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md border ${i === activeImage ? 'border-primary' : 'border-border'}`} aria-label={`Photo ${i + 1}`}>
-                      <Image src={src} alt="" fill sizes="56px" className="object-cover" loading="lazy" />
+                      <Image src={src} alt="" fill sizes="56px" className="object-cover" loading="eager" />
                     </button>
                   ))}
                 </div>
@@ -205,12 +193,44 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
           )}
         </div>
 
-        <div className="space-y-4">
+        <div className="order-first min-w-0 space-y-4 lg:sticky lg:top-20 lg:order-last">
+          {(canModerate || (canBoost && !liveBoost && (listing.status === 'available' || listing.status === 'reserved'))) && (
+            <Card elevated={false}>
+              <p className="text-xs font-semibold uppercase tracking-wide text-textMuted">Actions</p>
+              <p className="mt-2 text-xs text-textSecondary">
+                {moderated
+                  ? 'Hidden from buyers. It stays hidden until you restore it, usually after the owner contacts support.'
+                  : 'Live for buyers. Changes here reach the owner and every open screen straight away.'}
+              </p>
+              <div className="mt-3 flex flex-col gap-2">
+                {canModerate && (
+                  <AdminActionMenu
+                    label="Listing actions"
+                    items={
+                      moderated
+                        ? [
+                            { label: 'Restore listing', hint: 'Show it to buyers again.', onClick: () => setModal('restore') },
+                            ...(listing.status === 'deactivated' ? [{ label: 'Remove listing', hint: 'Take it off the marketplace.', danger: true, onClick: () => setModal('remove') }] : []),
+                          ]
+                        : [
+                            { label: 'Deactivate listing', hint: 'Hide it now; the owner must contact support.', onClick: () => setModal('deactivate') },
+                            { label: 'Remove listing', hint: 'Take it off the marketplace.', danger: true, onClick: () => setModal('remove') },
+                          ]
+                    }
+                  />
+                )}
+                {canBoost && !liveBoost && (listing.status === 'available' || listing.status === 'reserved') && (
+                  <Button variant="outline" size="md" className="w-full" onClick={() => setModal('boost')}>
+                    Grant boost
+                  </Button>
+                )}
+              </div>
+            </Card>
+          )}
+
           <Card elevated={false}>
             <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-skeleton">
-                {seller.avatar_url && <Image src={seller.avatar_url} alt="" fill sizes="48px" className="object-cover" />}
-              </div>
+              <AdminAvatar name={seller.full_name ?? seller.email ?? 'S'} url={seller.avatar_url} size={48} />
               <div className="min-w-0">
                 <Link href={`/admin/users/${seller.id}`} className="block truncate text-sm font-semibold text-textPrimary hover:text-primary">
                   {seller.full_name ?? 'SUUQIYE user'}
@@ -256,25 +276,30 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
             {boosts.length === 0 ? (
               <p className="text-sm text-textMuted">Never boosted.</p>
             ) : (
-              boosts.map((b) => (
-                <div key={b.id} className="border-b border-border py-2 text-sm last:border-0">
-                  <p className="text-textPrimary">
-                    Until {new Date(b.ends_at).toLocaleString()} {b.revoked_at ? <Badge label="Revoked" tone="neutral" /> : new Date(b.ends_at) > new Date() ? <Badge label="Live" tone="accent" /> : <Badge label="Ended" tone="neutral" />}
-                  </p>
-                  <p className="text-xs text-textMuted">{b.reason}</p>
-                  {canBoost && !b.revoked_at && new Date(b.ends_at) > new Date() && (
-                    <button className="mt-1 text-xs text-primary" onClick={() => setModal({ revoke: b.id })}>
-                      Revoke
-                    </button>
-                  )}
-                </div>
-              ))
+              boosts.map((b) => {
+                const end = new Date(b.ends_at).getTime();
+                const live = !b.revoked_at && end > Date.now();
+                return (
+                  <div key={b.id} className="border-b border-border py-2.5 text-sm last:border-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {b.revoked_at ? <Badge label="Revoked" tone="neutral" /> : live ? <Badge label="Live" tone="accent" /> : <Badge label="Ended" tone="neutral" />}
+                      {live && <span className="text-xs font-medium text-textSecondary">{boostTimeLeft(end)}</span>}
+                    </div>
+                    <p className="mt-1 text-textPrimary">
+                      {b.revoked_at ? 'Was set to end' : live ? 'Ends' : 'Ended'} {formatBoostMoment(end)}
+                    </p>
+                    {b.revoked_at && <p className="text-xs text-textMuted">Revoked {new Date(b.revoked_at).toLocaleString()}</p>}
+                    <p className="break-words text-xs text-textMuted">{b.reason}</p>
+                    {canBoost && live && (
+                      <button className="mt-1 text-xs font-medium text-primary" onClick={() => setModal({ revoke: b.id })}>
+                        Revoke boost
+                      </button>
+                    )}
+                  </div>
+                );
+              })
             )}
-            {canBoost && !liveBoost && (listing.status === 'available' || listing.status === 'reserved') && (
-              <Button variant="outline" size="sm" className="mt-3" onClick={() => setModal('boost')}>
-                Grant boost
-              </Button>
-            )}
+            <p className="mt-2 text-xs text-textMuted">A boost ends at midnight, Addis Ababa time. Removing or deactivating a listing, or banning its owner, ends its boost at once.</p>
           </Card>
         </div>
       </div>
@@ -282,7 +307,7 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
       <AdminActionModal
         open={modal === 'remove'}
         title="Remove listing"
-        description="Takes this listing off the marketplace. The seller is told, and can appeal."
+        description="Takes this listing off the marketplace immediately and ends any boost. The owner is told, and can contact support to ask for a review."
         confirmLabel="Remove"
         danger
         showMessage
@@ -292,7 +317,7 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
       <AdminActionModal
         open={modal === 'deactivate'}
         title="Deactivate listing"
-        description="Hides this listing while it is reviewed. Fully reversible."
+        description="Hides this listing immediately and ends any boost. The owner is told it stays hidden until they talk to support, and gets a button to do so. Fully reversible."
         confirmLabel="Deactivate"
         showMessage
         onClose={() => setModal(null)}
@@ -323,19 +348,27 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
       <AdminActionModal
         open={modal === 'boost'}
         title="Grant boost"
-        description={`Boosted for ${days} marketplace day${days === 1 ? '' : 's'} (Africa/Addis_Ababa; 1 = until tonight's midnight). Shown as “Boosted today”.`}
+        description="Shows the listing with a Boosted badge in the app and on the website, and ranks it higher in Search. Boosts end at midnight, Addis Ababa time."
         confirmLabel="Grant boost"
         onClose={() => setModal(null)}
         onConfirm={async (reason) => reload(await grantBoost(id, days, reason))}
-      />
-      {modal === 'boost' && (
-        <div className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 rounded-pill bg-surface px-4 py-2 text-sm shadow-md">
-          <label>
-            Days:{' '}
-            <input type="number" min={1} max={30} value={days} onChange={(e) => setDays(Math.min(30, Math.max(1, Number(e.target.value) || 1)))} className="w-16 rounded-md border border-border bg-inputBackground px-2 py-1" />
-          </label>
-        </div>
-      )}
+      >
+        <label className="mt-4 block text-xs font-medium text-textSecondary">
+          Length (marketplace days)
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={30}
+            value={days}
+            onChange={(e) => setDays(Math.min(30, Math.max(1, Number(e.target.value) || 1)))}
+            className="mt-1 w-full rounded-md border border-border bg-inputBackground p-2.5 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
+          />
+        </label>
+        <p className="mt-2 rounded-md bg-inputBackground px-3 py-2 text-xs text-textSecondary">
+          Will end: <span className="font-semibold text-textPrimary">{formatBoostMoment(boostEndsAt(days))}</span>
+        </p>
+      </AdminActionModal>
       <AdminActionModal
         open={typeof modal === 'object' && modal !== null && 'revoke' in modal}
         title="Revoke boost"

@@ -17,6 +17,6 @@ export function AdminAvatar({ name, url, size = 36 }: { name: string; url: strin
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt="" style={style} className="shrink-0 rounded-full object-cover" loading="lazy" onError={() => setBroken(true)} />
+    <img src={url} alt="" style={style} className="shrink-0 rounded-full object-cover" loading="eager" decoding="async" onError={() => setBroken(true)} />
   );
 }

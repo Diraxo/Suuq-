@@ -5,17 +5,17 @@ import { useSearchParams } from 'next/navigation';
 import { Badge } from '@/components/Badge';
 import { EmptyState } from '@/components/EmptyState';
 import { AdminAvatar } from '@/components/AdminAvatar';
-import { AdminList, AdminListRow, AdminPageHeader, FilterChips, ListSkeleton } from '@/components/AdminUI';
+import { AdminList, AdminListRow, AdminPageHeader, FilterSelect, ListSkeleton } from '@/components/AdminUI';
 import { Search, Users as UsersIcon } from '@/lib/icons';
 import { listUsers } from '@/services/admin';
 import { AdminUserSummary } from '@/lib/types';
 import { cappedNotice, plural } from '@/lib/adminText';
-import { formatRelativeTime } from '@/lib/time';
+import { formatDateTime, formatDay } from '@/lib/adminDate';
 
 const USER_LIMIT = 100; // listUsers() returns at most this many
 
 const FILTERS = [
-  { value: '', label: 'All' },
+  { value: '', label: 'All users' },
   { value: 'suspended', label: 'Suspended' },
   { value: 'banned', label: 'Banned' },
   { value: 'verified', label: 'Verified' },
@@ -41,18 +41,20 @@ function UsersInner() {
     <div>
       <AdminPageHeader title="Users" description="Sellers and buyers. Open someone to see their listings, reports, warnings and to take action." />
 
-      <div className="mb-3">
-        <FilterChips options={FILTERS} value={status} onChange={setStatus} label="Filter" />
-      </div>
-      <div className="relative mb-5 w-full max-w-sm">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-textMuted" />
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name or email"
-          aria-label="Search users"
-          className="w-full rounded-pill border border-border bg-inputBackground py-2 pl-9 pr-3 text-sm text-textPrimary outline-none focus:border-primary"
-        />
+      <div className="mb-5 rounded-xl border border-border bg-surface p-3 shadow-sm">
+        <div className="relative">
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-textMuted" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name or email"
+            aria-label="Search users"
+            className="h-11 w-full min-w-0 rounded-lg border border-border bg-inputBackground pl-9 pr-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
+          />
+        </div>
+        <div className="mt-3">
+          <FilterSelect label="Show" options={FILTERS} value={status} onChange={setStatus} />
+        </div>
       </div>
 
       {!users ? (
@@ -69,7 +71,7 @@ function UsersInner() {
                 <AdminListRow
                   key={u.id}
                   href={`/admin/users/${u.id}`}
-                  lead={<AdminAvatar name={name} url={u.avatar_url} size={44} />}
+                  lead={<AdminAvatar name={name} url={u.avatar_url} size={48} />}
                   title={name}
                   badges={
                     <>
@@ -80,10 +82,11 @@ function UsersInner() {
                   }
                   meta={
                     <>
-                      <span className="truncate">{u.email ?? 'No email'}</span>
+                      <span className="min-w-0 max-w-full truncate">{u.email ?? 'No email'}</span>
                       <span>{plural(u.listingsCount, 'listing')}</span>
                       {u.city && <span>{u.city}</span>}
-                      <span>Joined {formatRelativeTime(new Date(u.created_at).getTime())}</span>
+                      {suspended && u.suspended_until && <span className="text-warning">Suspended until {formatDateTime(u.suspended_until)}</span>}
+                      <span>Joined {formatDay(u.created_at)}</span>
                     </>
                   }
                 />

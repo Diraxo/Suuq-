@@ -12,7 +12,9 @@ import { sentenceCase } from '@/lib/adminText';
 import { REPORT_STATUS_LABEL, REPORT_STATUS_TONE } from '@/lib/reportUi';
 import { getUserDetail, ModerationEventRow, listUserModerationEvents, moderateUser, setVerified } from '@/services/admin';
 import { useStaffCan } from '@/lib/staffRole';
-import { formatRelativeTime } from '@/lib/time';
+import { AdminActionMenu } from '@/components/AdminActionMenu';
+import { Card } from '@/components/Card';
+import { formatDateTime, formatWhen } from '@/lib/adminDate';
 
 type Detail = Awaited<ReturnType<typeof getUserDetail>>;
 type Modal = null | 'warn' | 'suspend' | 'lift' | 'ban' | 'unban' | 'verify' | 'unverify';
@@ -79,65 +81,74 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
 
   return (
     <div>
-      <Link href="/admin/users" className="mb-4 inline-block text-sm text-primary">
+      <Link href="/admin/users" className="mb-3 inline-block text-sm text-primary">
         ← Back to Users
       </Link>
 
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-4">
+      <div className="rounded-xl border border-border bg-surface p-4 shadow-sm">
+        <div className="flex min-w-0 items-start gap-3 sm:gap-4">
           <AdminAvatar name={profile.full_name ?? 'SUUQIYE user'} url={profile.avatar_url} size={64} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="break-words text-2xl font-bold text-textPrimary">{profile.full_name ?? 'SUUQIYE user'}</h1>
+            <h1 className="break-words text-xl font-bold text-textPrimary sm:text-2xl">{profile.full_name ?? 'SUUQIYE user'}</h1>
             {verified && <Badge label="Verified" tone="success" />}
-            {suspended && <Badge label={suspendedUntil ? `Suspended until ${suspendedUntil.toLocaleString()}` : 'Suspended'} tone="warning" />}
+            {suspended && <Badge label={suspendedUntil ? `Suspended · ends ${formatDateTime(profile.suspended_until)}` : 'Suspended'} tone="warning" />}
             {banned && <Badge label="Banned" tone="sale" />}
           </div>
           <p className="mt-1 break-all text-sm text-textSecondary">{profile.email ?? 'No email'}</p>
           <p className="text-xs text-textMuted">
-            Member since {new Date(profile.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · {profile.city ?? 'Unknown city'}
+            Member since {formatDateTime(profile.created_at)} · {profile.city ?? 'Unknown city'}
           </p>
         </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {canWarn && (
-            <Button variant="outline" size="sm" onClick={() => setModal('warn')}>
-              Warn user
-            </Button>
-          )}
-          {canSuspend && !banned && (
-            <Button variant={suspended ? 'primary' : 'danger'} size="sm" onClick={() => setModal(suspended ? 'lift' : 'suspend')}>
-              {suspended ? 'Lift suspension' : 'Suspend'}
-            </Button>
-          )}
-          {canBan && (
-            <Button variant={banned ? 'primary' : 'danger'} size="sm" onClick={() => setModal(banned ? 'unban' : 'ban')}>
-              {banned ? 'Lift ban' : 'Ban'}
-            </Button>
-          )}
-          {canVerify && (
-            <Button variant="outline" size="sm" onClick={() => setModal(verified ? 'unverify' : 'verify')}>
-              {verified ? 'Remove verification' : 'Verify'}
-            </Button>
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="order-first min-w-0 lg:sticky lg:top-20 lg:order-last">
+          {(canWarn || canSuspend || canBan || canVerify) && (
+            <Card elevated={false}>
+              <p className="text-xs font-semibold uppercase tracking-wide text-textMuted">Actions</p>
+              <div className="mt-3 flex flex-col gap-3">
+                {(canWarn || (canSuspend && !banned) || canBan) && (
+                  <AdminActionMenu
+                    label="Account actions"
+                    items={[
+                      ...(canWarn ? [{ label: 'Warn user', hint: 'Notify them. No restriction.', onClick: () => setModal('warn') }] : []),
+                      ...(canSuspend && !banned
+                        ? [suspended ? { label: 'Lift suspension', hint: 'Restore the account now.', onClick: () => setModal('lift') } : { label: 'Suspend', hint: 'Block activity until a date you choose.', danger: true, onClick: () => setModal('suspend') }]
+                        : []),
+                      ...(canBan
+                        ? [banned ? { label: 'Lift ban', hint: 'Restore the account and its listings.', onClick: () => setModal('unban') } : { label: 'Ban', hint: 'Block the account and hide all its listings.', danger: true, onClick: () => setModal('ban') }]
+                        : []),
+                    ]}
+                  />
+                )}
+                {canVerify && (
+                  <Button variant="outline" size="md" className="w-full" onClick={() => setModal(verified ? 'unverify' : 'verify')}>
+                    {verified ? 'Remove verification' : 'Verify'}
+                  </Button>
+                )}
+              </div>
+            </Card>
           )}
         </div>
-      </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        <AdminStat label="Listings" value={listings.length} />
-        <AdminStat label="Reports against" value={reportsAgainst.length} tone="warning" />
-        <AdminStat label="Warnings" value={warnings.length} tone="warning" />
-        <AdminStat label="Reviews" value={reviews.length} />
-      </div>
+        <div className="min-w-0">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <AdminStat label="Listings" value={listings.length} />
+          <AdminStat label="Reports against" value={reportsAgainst.length} tone="warning" />
+          <AdminStat label="Warnings" value={warnings.length} tone="warning" />
+          <AdminStat label="Reviews" value={reviews.length} />
+        </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-2">
         <Section title={`Listings (${listings.length})`}>
           {listings.length === 0 ? (
             <Empty text="No listings." />
           ) : (
             listings.map((l) => (
-              <Link key={l.id} href={`/admin/listings/${l.id}`} className="flex items-center justify-between py-2 text-sm hover:text-primary">
-                <span className="truncate">{l.title}</span>
+              <Link key={l.id} href={`/admin/listings/${l.id}`} className="flex items-center justify-between gap-2 py-2 text-sm hover:text-primary">
+                <span className="min-w-0 truncate">{l.title}</span>
                 <ListingStatusBadge status={l.status} />
               </Link>
             ))
@@ -151,10 +162,10 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
             events.map((e) => (
               <div key={e.id} className="py-2 text-sm">
                 <p className="font-medium text-textPrimary">
-                  {ACTION_LABEL[e.action] ?? sentenceCase(e.action)} <span className="font-normal text-textMuted">· {formatRelativeTime(new Date(e.created_at).getTime())}</span>
+                  {ACTION_LABEL[e.action] ?? sentenceCase(e.action)} <span className="block text-xs font-normal text-textMuted">{formatWhen(e.created_at)}</span>
                 </p>
                 <p className="text-textSecondary">{e.reason}</p>
-                {e.until && <p className="text-xs text-textMuted">Until {new Date(e.until).toLocaleString()}</p>}
+                {e.until && <p className="text-xs text-textMuted">Until {formatDateTime(e.until)}</p>}
                 {e.listing_id && (
                   <Link href={`/admin/listings/${e.listing_id}`} className="text-xs text-primary">
                     View listing
@@ -174,7 +185,7 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
                 <p className="text-textPrimary">{w.reason}</p>
                 {w.note && <p className="mt-0.5 text-xs text-textSecondary">{w.note}</p>}
                 <p className="mt-0.5 text-xs text-textMuted">
-                  {w.adminName} · {formatRelativeTime(new Date(w.createdAt).getTime())}
+                  {w.adminName} · {formatWhen(w.createdAt)}
                 </p>
               </div>
             ))
@@ -186,9 +197,12 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
             <Empty text="None." />
           ) : (
             reportsAgainst.map((r) => (
-              <Link key={r.id} href={`/admin/reports/${r.id}`} className="flex items-center justify-between py-2 text-sm hover:text-primary">
-                <span className="truncate">{r.reason}</span>
-                <Badge label={REPORT_STATUS_LABEL[r.status] ?? sentenceCase(r.status)} tone={REPORT_STATUS_TONE[r.status] ?? 'neutral'} />
+              <Link key={r.id} href={`/admin/reports/${r.id}`} className="block py-2 text-sm hover:text-primary">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 truncate">{r.reason}</span>
+                  <Badge label={REPORT_STATUS_LABEL[r.status] ?? sentenceCase(r.status)} tone={REPORT_STATUS_TONE[r.status] ?? 'neutral'} />
+                </span>
+                <span className="block text-xs text-textMuted">{formatWhen(r.createdAt)}</span>
               </Link>
             ))
           )}
@@ -199,9 +213,12 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
             <Empty text="None." />
           ) : (
             reportsFiled.map((r) => (
-              <Link key={r.id} href={`/admin/reports/${r.id}`} className="flex items-center justify-between py-2 text-sm hover:text-primary">
-                <span className="truncate">{r.reason}</span>
-                <Badge label={REPORT_STATUS_LABEL[r.status] ?? sentenceCase(r.status)} tone={REPORT_STATUS_TONE[r.status] ?? 'neutral'} />
+              <Link key={r.id} href={`/admin/reports/${r.id}`} className="block py-2 text-sm hover:text-primary">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 truncate">{r.reason}</span>
+                  <Badge label={REPORT_STATUS_LABEL[r.status] ?? sentenceCase(r.status)} tone={REPORT_STATUS_TONE[r.status] ?? 'neutral'} />
+                </span>
+                <span className="block text-xs text-textMuted">{formatWhen(r.createdAt)}</span>
               </Link>
             ))
           )}
@@ -217,10 +234,13 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
                   {r.reviewer.name} rated {r.rating}/5
                 </p>
                 {r.comment && <p className="mt-0.5 text-xs text-textSecondary">{r.comment}</p>}
+                <p className="mt-0.5 text-xs text-textMuted">{formatWhen(r.createdAt)}</p>
               </div>
             ))
           )}
         </Section>
+          </div>
+        </div>
       </div>
 
       <AdminActionModal
@@ -290,7 +310,7 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   // "Listings (3)" -> a title with a count chip, like every other staff page
-  const m = /^(.*) ((d+))$/.exec(title);
+  const m = /^(.*) \((\d+)\)$/.exec(title);
   return (
     <AdminSection title={m ? m[1] : title} count={m ? Number(m[2]) : undefined}>
       {children}
