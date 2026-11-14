@@ -48,6 +48,8 @@ export type ListingRow = {
   discount_ends_at?: string | null;
   discount_permanent?: boolean | null;
   discount_note?: string | null;
+  /** Staff-granted boost end (migration 0038); a boost is live while this is in the future. */
+  boosted_until?: string | null;
   /** 'personal' | 'business' (migration 0068). Absent until applied, which means personal. */
   seller_presentation?: string | null;
 };
@@ -86,6 +88,8 @@ export function rowToListing(row: ListingRow, seller: Seller): Listing {
     attributes: row.attributes ?? undefined,
     features: row.features?.length ? row.features : undefined,
     sellerNotes: row.seller_notes?.length ? row.seller_notes : undefined,
+    // Home, category, city and profile feeds carry the boost date too, so the Boosted badge shows everywhere, not only in Search.
+    boosted: row.boosted_until ? new Date(row.boosted_until).getTime() > Date.now() : undefined,
     ...discount,
   };
 }

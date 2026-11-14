@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, View, Pressable, Alert } from 'react-native';
+import { Modal, View, Pressable, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@/components/Text';
@@ -63,7 +63,10 @@ export function ReviewerSignInModal({ visible, onClose }: Props) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={dismiss}>
-      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: colors.overlay }}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: colors.overlay }}
+      >
         <Pressable
           style={{ flex: 1 }}
           onPress={dismiss}
@@ -127,7 +130,7 @@ export function ReviewerSignInModal({ visible, onClose }: Props) {
             />
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

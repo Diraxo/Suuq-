@@ -10,6 +10,7 @@ import { listNotifications, markAllRead, markRead, dismissNotification, subscrib
 import { useAuthStore } from '@/store/auth';
 import { requireAuth } from '@/store/authPrompt';
 import { useT } from '@/lib/i18n';
+import { localizeServerNotification } from '@/lib/notificationText';
 
 const TYPE_ICON: Record<NotifType, typeof Bell> = {
   favorite: Heart,
@@ -86,6 +87,10 @@ export default function NotificationsPage() {
               }
               if (href) router.push(href);
             };
+            const shown = localizeServerNotification(
+              { title: n.title, body: n.body, type: n.rawType ?? null, data: n.data ?? null },
+              { t: (k) => t(k), exists: (k) => t(k, { defaultValue: '\u0000' }) !== '\u0000' }
+            );
             return (
               <div
                 key={n.id}
@@ -99,8 +104,8 @@ export default function NotificationsPage() {
                   <Icon size={16} className="text-primary" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-textPrimary">{n.title}</p>
-                  <p className="text-sm text-textSecondary">{n.body}</p>
+                  <p className="text-sm font-medium text-textPrimary">{shown.title}</p>
+                  <p className="text-sm text-textSecondary">{shown.body}</p>
                   <p className="mt-0.5 text-xs text-textMuted">{n.time}</p>
                 </div>
                 {n.unread && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />}

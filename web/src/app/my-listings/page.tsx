@@ -161,6 +161,13 @@ function MyListingsInner() {
           />
         ) : (
           <div className="flex flex-col gap-3">
+            {tab === 'removed' && (
+              <p role="note" className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2.5 text-sm text-textPrimary">
+                {t('support.listings.reviewNote', {
+                  defaultValue: 'These listings are hidden from buyers and boosts on them have ended. They stay hidden until you talk to our support team: open a listing below and tap Contact support to explain your side.',
+                })}
+              </p>
+            )}
             {filtered.map((listing) => (
               <div key={listing.id} className="flex items-center gap-3 rounded-lg bg-surface p-2 shadow-sm">
                 <Link href={`/listing/${listing.id}`} className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-skeleton">
@@ -193,7 +200,7 @@ function MyListingsInner() {
                       </Link>
                     ) : (
                       <Link href={`/support/new?appeal=listing&listingId=${listing.id}`} className="text-primary">
-                        {t('support.listings.appealDecision')}
+                        {t('support.listings.contactSupport', { defaultValue: 'Contact support' })}
                       </Link>
                     )}
                   </div>

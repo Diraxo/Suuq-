@@ -85,7 +85,7 @@ const MyListingRow = memo(function MyListingRow({ item, router, onRequestPriceDr
           style={{ padding: spacing.xs }}
         >
           <Text variant="caption" color="brand">
-            {appeal && appeal.status !== 'withdrawn' ? t('support.listings.appealStatus', { status: appeal.status }) : t('support.listings.appealDecision')}
+            {appeal && appeal.status !== 'withdrawn' ? t('support.listings.appealStatus', { status: appeal.status }) : t('support.listings.contactSupport')}
           </Text>
         </Pressable>
       </View>

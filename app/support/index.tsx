@@ -11,7 +11,7 @@ import { Button } from '@/components/Button';
 import { useTheme } from '@/theme/ThemeContext';
 import { useRequireAuthScreen } from '@/hooks/useRequireAuthScreen';
 import { useModerationStore } from '@/store/moderation';
-import { appealKindFor } from '@/lib/moderationClient';
+import { appealKindFor, localizeNotice } from '@/lib/moderationClient';
 import { formatRelativeTime } from '@/data/time';
 
 export default function SupportCenter() {
@@ -73,16 +73,17 @@ export default function SupportCenter() {
         ) : (
           notices.map((n) => {
             const appealKind = n.appealable ? appealKindFor(n.kind) : null;
+            const loc = localizeNotice(n, t);
             return (
               <Card key={n.id} style={n.readAt ? undefined : { borderWidth: 1, borderColor: colors.primary }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
                   <Text variant="bodyMedium" style={{ flex: 1 }}>
-                    {n.title}
+                    {loc.title}
                   </Text>
                   {!n.readAt && <Badge label={t('support.newBadge')} tone="accent" />}
                 </View>
                 <Text variant="caption" color="secondary" style={{ marginTop: 4 }}>
-                  {n.body}
+                  {loc.body}
                 </Text>
                 <Text variant="tiny" color="muted" style={{ marginTop: 6 }}>
                   {t('support.thread.team')} · {formatRelativeTime(new Date(n.createdAt).getTime())}

@@ -130,6 +130,31 @@ export function rowToNotice(r: Record<string, any>): ModerationNotice {
   };
 }
 
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+/**
+ * The server stores every notice in English (it is also what the push shows). The app shows it in the person's own
+ * language instead: the title and the standard sentence come from the locale files by notice kind, the listing's name is
+ * taken from the stored sentence, and anything a staff member typed (always appended after a blank line) is kept as
+ * written. An unknown kind falls back to the stored English.
+ */
+export function localizeNotice(n: Pick<ModerationNotice, 'kind' | 'title' | 'body'>, t: Translate): { title: string; body: string } {
+  const base = `support.notice.${n.kind}`;
+  const cut = n.body.indexOf('\n\n');
+  const standard = cut === -1 ? n.body : n.body.slice(0, cut);
+  const staffText = cut === -1 ? '' : n.body.slice(cut);
+  const item = /“([^”]*)”/.exec(standard)?.[1] ?? '';
+  return {
+    title: t(`${base}.title`, { defaultValue: n.title }),
+    body: t(`${base}.body`, { item, defaultValue: standard }) + staffText,
+  };
+}
+
+/** "Suuqiye Support Team" in the person's language (any other sender name is shown as stored). */
+export function localizeFromLabel(label: string, t: Translate): string {
+  return label === SUPPORT_TEAM_LABEL ? t('support.teamLabel', { defaultValue: label }) : label;
+}
+
 export function rowToCase(r: Record<string, any>): SupportCase {
   return { id: r.id, subject: r.subject, category: r.category, status: r.status, listingId: r.listing_id ?? null, lastMessageAt: r.last_message_at, createdAt: r.created_at };
 }

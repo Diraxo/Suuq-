@@ -10,7 +10,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { MessageSquare } from '@/lib/icons';
 import { useRequireAuthPage } from '@/hooks/useRequireAuthPage';
 import { useModerationStore } from '@/store/moderation';
-import { appealKindFor, SUPPORT_TEAM_LABEL } from '@/lib/moderationClient';
+import { appealKindFor, localizeFromLabel, localizeNotice, SUPPORT_TEAM_LABEL } from '@/lib/moderationClient';
 import { formatRelativeTime } from '@/lib/time';
 import { useT } from '@/lib/i18n';
 
@@ -65,15 +65,16 @@ export default function SupportPage() {
           <div className="mb-6 flex flex-col gap-3">
             {notices.map((n) => {
               const appealKind = n.appealable ? appealKindFor(n.kind) : null;
+              const loc = localizeNotice(n, t);
               return (
                 <Card key={n.id} elevated={false} className={n.readAt ? '' : 'border border-primary/40'}>
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm font-semibold text-textPrimary">{n.title}</p>
+                    <p className="text-sm font-semibold text-textPrimary">{loc.title}</p>
                     {!n.readAt && <Badge label={t('post.details.condition.new')} tone="accent" />}
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-textSecondary">{n.body}</p>
+                  <p className="mt-1 whitespace-pre-wrap text-sm text-textSecondary">{loc.body}</p>
                   <p className="mt-2 text-xs text-textMuted">
-                    {n.fromLabel} · {formatRelativeTime(new Date(n.createdAt).getTime())}
+                    {localizeFromLabel(n.fromLabel, t)} · {formatRelativeTime(new Date(n.createdAt).getTime())}
                   </p>
                   <div className="mt-2 flex gap-3 text-sm">
                     {appealKind && (

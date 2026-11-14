@@ -10,6 +10,7 @@ import { AuthInit } from '@/components/AuthInit';
 import { PendingActionRunner } from '@/components/PendingActionRunner';
 import { LanguageSync } from '@/components/LanguageSync';
 import { ModerationSync } from '@/components/ModerationSync';
+import { AccountRestrictionGate } from '@/components/AccountRestrictionGate';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { AccountRestrictionBanner } from '@/components/AccountRestrictionBanner';
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ModerationSync />
         <Header />
         <AccountRestrictionBanner />
+        <AccountRestrictionGate />
         <main className="mx-auto min-h-[60vh] max-w-content pb-20 md:pb-0">{children}</main>
         <Footer />
         <MobileTabBar />

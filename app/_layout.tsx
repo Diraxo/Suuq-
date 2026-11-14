@@ -17,6 +17,7 @@ import { AuthPromptModal } from '@/components/AuthPromptModal';
 import { PushBanner } from '@/components/PushBanner';
 import { UpdateRequiredGate } from '@/components/UpdateRequiredGate';
 import { UpdateAnnouncement } from '@/components/UpdateAnnouncement';
+import { AccountRestrictionGate } from '@/components/AccountRestrictionGate';
 import { isBlocking, startAppUpdateCheck, useAppUpdateStatus } from '@/store/appUpdate';
 import { SnackbarHost } from '@/components/Snackbar';
 import { push } from '@/lib/push';
@@ -125,6 +126,7 @@ export default function RootLayout() {
           {held ? null : <AuthPromptModal />}
           {held ? null : <PushBanner />}
           {held ? null : <SnackbarHost />}
+          {held ? null : <AccountRestrictionGate />}
           <UpdateRequiredGate />
           <UpdateAnnouncement />
         </ThemeProvider>

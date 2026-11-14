@@ -14,12 +14,12 @@ const text: Record<string, unknown> = {
   "blockHint": "Fariin kuma soo diri karaan, alaabtaadana ma arki karaan, adigana taydii ma arki doonto."
  },
  "appUpdate": {
-  "title": "Cusboonaysiin ayaa loo baahan yahay",
-  "body": "Nooc cusub oo SUUQIYE ah ayaa diyaar ah, waxaana looga baahan yahay inaad sii wadato. Hadda cusboonaysii si aad u sii wado iibsiga iyo iibinta.",
+  "title": "Cusboonaysiin ayaa lagama maarmaan ah",
+  "body": "Nooc cusub oo SUUQIYE ah ayaa diyaar ah, waana inaad cusboonaysiisaa si aad u sii isticmaasho. Hadda cusboonaysii si aad u sii wadato iibsiga iyo iibinta.",
   "cta": "Hadda cusboonaysii",
-  "checking": "Waxaa la eegayaa cusboonaysiinta…",
-  "offline": "Ma awoodin inaan hubino cusboonaysiinta. Hubi xiriirkaaga oo isku day mar kale.",
-  "openFailed": "Ma awoodin inaan furo dukaanka. Fur app-ka dukaanka oo raadi SUUQIYE.",
+  "checking": "Cusboonaysiinta ayaa la hubinayaa…",
+  "offline": "Cusboonaysiinta lama hubin karo. Hubi xiriirkaaga internetka, kadibna mar kale isku day.",
+  "openFailed": "Dukaanka lama furi karin. Fur app-ka dukaanka (Google Play ama App Store) oo ka raadi SUUQIYE.",
   "retry": "Isku day mar kale",
   "version": "Nooca aad haysato: {{version}}",
   "ios": "App Store",
@@ -32,19 +32,19 @@ const text: Record<string, unknown> = {
    "why": "Sababta cusboonaysiintan loo baahan yahay",
    "support": "La xiriir taageerada",
    "checkAgain": "Hubi mar kale",
-   "securityNote": "Noocyada hore mar dambe si ammaan ah ama joogto ah looma isticmaali karo. Xayeysiisyadaada iyo fariimahaaga waa la ilaaliyaa."
+   "securityNote": "Noocyada hore mar dambe si ammaan ah looguma isticmaali karo. Alaabta aad soo dhigtay iyo fariimahaaga waa la ilaalinayaa."
   },
   "normal": {
    "title": "Nooc cusub ayaa diyaar ah",
-   "body": "Nooc cusub oo SUUQIYE ah ayaa diyaar ah oo leh hagaajinno iyo xalinta khaladaad."
+   "body": "Nooc cusub oo SUUQIYE ah ayaa diyaar ah, wuxuuna leeyahay hagaajinno iyo saxitaanka khaladaad."
   },
   "important": {
    "title": "Cusboonaysiin weyn ayaa diyaar ah",
-   "body": "Cusboonaysiin weyn oo leh sifooyin cusub iyo hagaajinno ayaa diyaar ah."
+   "body": "Cusboonaysiin weyn oo leh astaamo cusub iyo hagaajinno ayaa diyaar ah."
   },
   "newVersion": "Nooca cusub",
   "whatsNew": "Waxa cusub",
-  "later": "I xasuusi mar dambe"
+  "later": "Mar dambe i xasuusi"
  },
  "common": {
   "continue": "Sii wad",
@@ -2650,8 +2650,64 @@ const text: Record<string, unknown> = {
    "removed": "La saaray",
    "deactivated": "La joojiyay",
    "appealDecision": "Racfaan ka qaado go'aanka",
-   "appealStatus": "Racfaan {{status}}"
-  }
+   "appealStatus": "Racfaan {{status}}",
+   "reviewNote": "Alaabahan waa laga qariyay iibsadayaasha, kor-u-qaadistoodiina way dhammaatay. Way sii qarsoonaan doonaan ilaa aad la hadasho kooxda caawinaadda: fur alaabta hoose oo taabo “La xiriir caawinaadda” si aad u sharaxdo dhinacaaga.",
+   "contactSupport": "La xiriir caawinaadda"
+  },
+  "notice": {
+   "listing_removed": {
+    "title": "Alaabtaada waa la saaray",
+    "body": "Alaabtaada “{{item}}” waa la saaray sababtoo ah ma raacayso xeerarka bulshada ee SUUQIYE. Haddii aad u malaynayso inay khalad tahay, la xiriir caawinaadda."
+   },
+   "listing_deactivated": {
+    "title": "Alaabtaada waa la joojiyay",
+    "body": "Alaabtaada “{{item}}” waa laga qariyay iibsadayaasha inta kooxdayadu dib u eegayso. Way sii qarsoonaan doontaa ilaa aad la xiriirto caawinaadda."
+   },
+   "listing_restored": {
+    "title": "Alaabtaada mar kale waa muuqataa",
+    "body": "Alaabtaada “{{item}}” dib ayaa loo soo celiyay, iibsadayaashuna mar kale way arki karaan."
+   },
+   "warning": {
+    "title": "Waxaad heshay digniin",
+    "body": "Akoonkaaga waxaa la siiyay digniin sababtoo ah ma aad raacin xeerarka bulshada ee SUUQIYE."
+   },
+   "suspension": {
+    "title": "Akoonkaaga waa la hakiyay",
+    "body": "Akoonkaaga waa la hakiyay. Waad daalacan kartaa, laakiin ma dhigi kartid, farriin ma diri kartid, ama dalab ma samayn kartid ilaa hakadu dhammaato."
+   },
+   "suspension_lifted": {
+    "title": "Hakadii akoonkaaga waa laga qaaday",
+    "body": "Akoonkaagu mar kale waa shaqaynayaa."
+   },
+   "suspension_expired": {
+    "title": "Hakadii akoonkaaga waa dhammaatay",
+    "body": "Akoonkaagu mar kale waa shaqaynayaa."
+   },
+   "ban": {
+    "title": "Akoonkaaga waa la mamnuucay",
+    "body": "Akoonkaaga waa la mamnuucay si joogto ah, alaabahaaguna waa la qariyay. Haddii aad u malaynayso inay khalad tahay, la xiriir caawinaadda."
+   },
+   "unban": {
+    "title": "Mamnuucidii akoonkaaga waa laga qaaday",
+    "body": "Akoonkaagu mar kale waa shaqaynayaa."
+   },
+   "appeal_approved": {
+    "title": "Racfaankaaga waa la ansixiyay",
+    "body": "Kooxdayadu waxay dib u eegtay racfaankaaga, go’aankiina way beddeshay."
+   },
+   "appeal_rejected": {
+    "title": "Racfaankaaga lama ansixin",
+    "body": "Kooxdayadu waxay dib u eegtay racfaankaaga, go’aankii hore way ilaalisay."
+   }
+  },
+  "gate": {
+   "bannedTitle": "Akoonkaaga waa la mamnuucay",
+   "suspendedTitle": "Akoonkaaga waa la hakiyay",
+   "help": "Haddii aad u malaynayso inay khalad tahay, la xiriir kooxda caawinaadda. Way eegi doonaan oo kuu jawaabi doonaan.",
+   "signOut": "Ka bax",
+   "continue": "Sii wad daalacashada"
+  },
+  "teamLabel": "Kooxda Caawinaadda Suuqiye"
  },
  "verification": {
   "status": {

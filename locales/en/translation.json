@@ -2647,8 +2647,64 @@
       "removed": "Removed",
       "deactivated": "Deactivated",
       "appealDecision": "Appeal decision",
-      "appealStatus": "Appeal {{status}}"
-    }
+      "appealStatus": "Appeal {{status}}",
+      "reviewNote": "These listings are hidden from buyers and boosts on them have ended. They stay hidden until you talk to our support team: open a listing below and tap Contact support to explain your side.",
+      "contactSupport": "Contact support"
+    },
+    "notice": {
+      "listing_removed": {
+        "title": "Your listing was removed",
+        "body": "Your listing “{{item}}” was removed because it does not follow the SUUQIYE community guidelines. If you think this is a mistake, contact support."
+      },
+      "listing_deactivated": {
+        "title": "Your listing was deactivated",
+        "body": "Your listing “{{item}}” is hidden from buyers while our team reviews it. It stays hidden until you contact support."
+      },
+      "listing_restored": {
+        "title": "Your listing is live again",
+        "body": "Your listing “{{item}}” has been restored and is visible to buyers again."
+      },
+      "warning": {
+        "title": "You received a warning",
+        "body": "Your account received a warning for not following the SUUQIYE community guidelines."
+      },
+      "suspension": {
+        "title": "Your account is suspended",
+        "body": "Your account is suspended. You can browse, but you cannot post, message or make offers until the suspension ends."
+      },
+      "suspension_lifted": {
+        "title": "Your suspension was lifted",
+        "body": "Your account is active again."
+      },
+      "suspension_expired": {
+        "title": "Your suspension has ended",
+        "body": "Your account is active again."
+      },
+      "ban": {
+        "title": "Your account was banned",
+        "body": "Your account was permanently banned and your listings are hidden. If you think this is a mistake, contact support."
+      },
+      "unban": {
+        "title": "Your ban was lifted",
+        "body": "Your account is active again."
+      },
+      "appeal_approved": {
+        "title": "Your appeal was approved",
+        "body": "Our team reviewed your appeal and reversed the decision."
+      },
+      "appeal_rejected": {
+        "title": "Your appeal was not approved",
+        "body": "Our team reviewed your appeal and kept the original decision."
+      }
+    },
+    "gate": {
+      "bannedTitle": "Your account has been banned",
+      "suspendedTitle": "Your account is suspended",
+      "help": "If you think this is a mistake, contact the support team. They will review it and reply to you.",
+      "signOut": "Sign out",
+      "continue": "Continue browsing"
+    },
+    "teamLabel": "Suuqiye Support Team"
   },
   "verification": {
     "status": {
