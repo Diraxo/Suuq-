@@ -36,7 +36,7 @@ const SCREEN_W = phone.width - phone.bezel * 2;
 const NOTCH_H = IOS ? 56 : 28;
 // All prepared input screenshots share this cropped aspect ratio (574x1240, status bar removed)
 const SHOT_ASPECT = 574 / 1240;
-const SCREEN_H = Math.round(SCREEN_W / SHOT_ASPECT);
+const SCREEN_H = Math.round(SCREEN_W / SHOT_ASPECT) + NOTCH_H;
 
 function renderBlob(b) {
   return `<div class="blob" style="
@@ -205,24 +205,26 @@ function renderSlide(slide) {
 
   ${IOS ? `
   .phone-body {
-    background: linear-gradient(145deg, #d9d6cf 0%, #8f8c86 18%, #3a3936 50%, #8f8c86 82%, #d9d6cf 100%);
+    background: linear-gradient(135deg, #e9e7e2 0%, #a9a69f 22%, #55534f 50%, #a9a69f 78%, #e9e7e2 100%);
     box-shadow:
       0 70px 120px -30px rgba(2,6,23,0.55),
       0 30px 70px -20px rgba(0,0,0,0.45),
-      inset 0 0 0 2px rgba(255,255,255,0.25),
-      inset 0 0 0 6px rgba(0,0,0,0.55);
+      inset 0 0 0 1.5px rgba(255,255,255,0.45),
+      inset 0 0 0 4px rgba(20,20,22,0.9);
   }
-  .screen { background:#000; position:relative; }
-  .notch { height:${NOTCH_H}px; position:relative; }
-  .notch .dot { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:118px; height:34px; border-radius:17px; background:#000; }
-  .notch .time { position:absolute; left:52px; top:14px; color:#fff; font-weight:700; font-size:22px; letter-spacing:0.3px; }
-  .notch .status { position:absolute; right:46px; top:17px; display:flex; gap:8px; align-items:center; }
-  .notch .bars { display:flex; gap:3px; align-items:flex-end; }
-  .notch .bars i { width:5px; background:#fff; border-radius:1px; display:block; }
-  .notch .batt { width:36px; height:17px; border:2px solid rgba(255,255,255,0.6); border-radius:6px; padding:1.5px; }
-  .notch .batt i { display:block; height:100%; width:78%; background:#fff; border-radius:3px; }
-  .home-ind { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); width:180px; height:6px; border-radius:3px; background:rgba(15,23,42,0.85); z-index:3; }
-  .side-btn { background:linear-gradient(90deg,#6b6862,#bdbab3); }
+  .screen { background:#F8FAFC; position:relative; }
+  .notch { height:${NOTCH_H}px; position:relative; background:#F8FAFC; }
+  .notch .dot { position:absolute; top:14px; left:50%; transform:translateX(-50%); width:122px; height:36px; border-radius:18px; background:#000; box-shadow:none; }
+  .notch .time { position:absolute; left:56px; top:13px; color:#000; font-family:-apple-system,'Inter',sans-serif; font-weight:600; font-size:24px; letter-spacing:0.2px; }
+  .notch .status { position:absolute; right:44px; top:15px; display:flex; gap:9px; align-items:center; }
+  .notch .bars { display:flex; gap:2.5px; align-items:flex-end; height:16px; }
+  .notch .bars i { width:4.5px; background:#000; border-radius:1.2px; display:block; }
+  .notch .wifi { display:block; }
+  .notch .batt { position:relative; width:36px; height:17px; border:1.8px solid rgba(0,0,0,0.4); border-radius:5.5px; padding:1.6px; }
+  .notch .batt::after { content:''; position:absolute; right:-5px; top:4.5px; width:2.5px; height:5px; border-radius:0 1.5px 1.5px 0; background:rgba(0,0,0,0.4); }
+  .notch .batt i { display:block; height:100%; width:100%; background:#000; border-radius:2.6px; }
+  .home-ind { position:absolute; bottom:9px; left:50%; transform:translateX(-50%); width:190px; height:6px; border-radius:3px; background:#0F172A; z-index:3; }
+  .side-btn { background:linear-gradient(90deg,#6b6862,#cfccc5); }
   .side-btn.left { right:auto; left:-3px; }
   .btn-action { top:170px; height:44px; }
   .btn-vol-up { top:250px; height:84px; }
@@ -252,11 +254,11 @@ function renderSlide(slide) {
       <div class="side-btn ${IOS ? 'left ' : ''}btn-vol-up"></div>
       <div class="side-btn ${IOS ? 'left ' : ''}btn-vol-down"></div>
       <div class="screen" style="width:${SCREEN_W}px;height:${SCREEN_H}px;">
-        <div class="notch">${IOS ? '<span class="time">9:41</span>' : ''}<div class="dot"></div>${IOS ? '<div class="status"><div class="bars"><i style="height:6px"></i><i style="height:9px"></i><i style="height:12px"></i><i style="height:15px"></i></div><div class="batt"><i></i></div></div>' : ''}</div>
+        <div class="notch">${IOS ? '<span class="time">9:41</span>' : ''}<div class="dot"></div>${IOS ? '<div class="status"><div class="bars"><i style="height:6px"></i><i style="height:9px"></i><i style="height:12px"></i><i style="height:15px"></i></div><svg class="wifi" width="24" height="17" viewBox="0 0 24 17"><path d="M12 15.5l-2.6-2.7a3.7 3.7 0 015.2 0z" fill="#000"/><path d="M6.3 9.9a8 8 0 0111.4 0l-1.6 1.7a5.6 5.6 0 00-8.2 0z" fill="#000"/><path d="M2.2 5.7a13.8 13.8 0 0119.6 0l-1.6 1.7a11.4 11.4 0 00-16.4 0z" fill="#000"/></svg><div class="batt"><i></i></div></div>' : ''}</div>
         <div class="shot-wrap">
           <img src="${shotUrl}" />
         </div>
-        
+        ${IOS ? '<div class="home-ind"></div>' : ''}
       </div>
     </div>
   </div>
