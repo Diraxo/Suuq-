@@ -294,27 +294,30 @@ export default function Home() {
               </Pressable>
             </View>
 
-            {showNearMe && (
-              <NearMeCard
-                index={locIndex}
-                lang={lang}
-                onApply={(n) => {
-                  setScope(n.id);
-                  setNearMeOpen(false);
-                  dismissNearMe();
-                }}
-                onChooseManually={() => {
-                  setNearMeOpen(false);
-                  dismissNearMe();
-                  setPickerOpen(true);
-                }}
-                onClose={() => {
-                  setNearMeOpen(false);
-                  dismissNearMe();
-                }}
-              />
-            )}
-            {userId && <NotificationPermissionBanner userId={userId} />}
+            {/* Branded bottom sheets (modal layers), not cards in the feed. The first-launch near-me sheet can only
+                be left through one of its two choices; the notification sheet waits until it is gone. */}
+            <NearMeCard
+              index={locIndex}
+              lang={lang}
+              visible={showNearMe}
+              dismissible={nearMeOpen}
+              onApply={(n) => {
+                setScope(n.id);
+                setNearMeOpen(false);
+                dismissNearMe();
+              }}
+              onChooseManually={() => {
+                setNearMeOpen(false);
+                dismissNearMe();
+                // Let the sheet finish closing first: iOS cannot present the picker while another modal is dismissing.
+                setTimeout(() => setPickerOpen(true), 350);
+              }}
+              onClose={() => {
+                setNearMeOpen(false);
+                dismissNearMe();
+              }}
+            />
+            {userId && <NotificationPermissionBanner userId={userId} suppressed={showNearMe} />}
             <AccountRestrictionBanner />
 
             <Pressable
