@@ -12,6 +12,7 @@ import { LanguageSync } from '@/components/LanguageSync';
 import { ModerationSync } from '@/components/ModerationSync';
 import { AccountRestrictionGate } from '@/components/AccountRestrictionGate';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
+import { AppPromoBanner } from '@/components/AppPromoBanner';
 import { AccountRestrictionBanner } from '@/components/AccountRestrictionBanner';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -31,6 +32,8 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
+  // iOS Safari shows its native Smart App Banner from this.
+  itunes: { appId: '6826058616' },
   appleWebApp: { capable: true, title: 'SUUQIYE', statusBarStyle: 'default' },
 };
 
@@ -60,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto min-h-[60vh] max-w-content pb-20 md:pb-0">{children}</main>
         <Footer />
         <MobileTabBar />
+        <AppPromoBanner />
         <SignInModal />
       </body>
     </html>
