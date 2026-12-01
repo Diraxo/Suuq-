@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Bell, Heart, Users, MessageCircle, Tag, TrendingDown, X, ShieldCheck, ShieldAlert, Flag } from '@/lib/icons';
 import { notificationHref } from '@/lib/notificationRoute';
 import { EmptyState } from '@/components/EmptyState';
+import { WebPushPrompt } from '@/components/WebPushPrompt';
 import { Notif, NotifType } from '@/lib/types';
 import { listNotifications, markAllRead, markRead, dismissNotification, subscribeToNotifications } from '@/services/notifications';
 import { useAuthStore } from '@/store/auth';
@@ -70,6 +71,8 @@ export default function NotificationsPage() {
           </button>
         )}
       </div>
+
+      <WebPushPrompt />
 
       {loading ? (
         <p className="py-10 text-center text-sm text-textSecondary">{t('common.loading')}</p>
