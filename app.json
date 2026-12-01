@@ -85,7 +85,9 @@
         "expo-build-properties",
         {
           "android": {
-            "extraMavenRepos": []
+            "extraMavenRepos": [],
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
           },
           "ios": {
             "useFrameworks": "static"
