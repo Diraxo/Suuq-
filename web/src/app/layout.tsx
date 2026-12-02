@@ -18,6 +18,10 @@ import { AccountRestrictionBanner } from '@/components/AccountRestrictionBanner'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://suuqiye.online'),
+  // Each page canonicalises to its own clean URL (query strings dropped), so
+  // /?x=1 style variants are not treated as duplicates.
+  alternates: { canonical: './' },
   title: 'SUUQIYE — Marketplace',
   description: 'Browse listings, message sellers, and post your own — the SUUQIYE marketplace, now on the web.',
   icons: {
