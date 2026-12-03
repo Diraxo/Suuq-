@@ -26,7 +26,7 @@ export function MobileTabBar() {
   if (pathname.startsWith('/admin')) return null;
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/80 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter)]:bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/40 bg-surface/55 shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.18)] backdrop-blur-2xl backdrop-saturate-200 pb-[env(safe-area-inset-bottom)] md:hidden">
       <div className="flex h-16 items-center justify-around">
         {TABS.map((tab) => {
           const active = tab.href === '/' ? pathname === '/' : pathname.startsWith(tab.href);
