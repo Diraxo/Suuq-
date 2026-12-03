@@ -45,14 +45,22 @@ export function FadeImage({ className, style, onFailed, onRecovered, hold, onLoa
   }, [gaveUp]);
   const onLoadedRef = useRef(onLoaded);
   onLoadedRef.current = onLoaded;
+  // Report once per photo: next/image re-attaches its ref on every render, so this must never fire twice for the same src.
+  const reportedFor = useRef<unknown>(null);
+  const reportLoaded = () => {
+    if (reportedFor.current === src) return;
+    reportedFor.current = src;
+    onLoadedRef.current?.();
+  };
   const done = loaded === src && !hold;
   const ref = useCallback(
     (img: HTMLImageElement | null) => {
       if (img && img.complete && img.naturalWidth > 0) {
         setLoaded(src);
-        onLoadedRef.current?.();
+        reportLoaded();
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [src],
   );
   return (
@@ -68,7 +76,7 @@ export function FadeImage({ className, style, onFailed, onRecovered, hold, onLoa
         const img = e.currentTarget;
         const finish = () => {
           setLoaded(src);
-          onLoadedRef.current?.();
+          reportLoaded();
           if (failedRef.current) {
             failedRef.current = false;
             onRecovered?.();
@@ -85,7 +93,7 @@ export function FadeImage({ className, style, onFailed, onRecovered, hold, onLoa
           failedRef.current = true;
           setGaveUp(true);
           onFailed?.();
-          onLoadedRef.current?.();
+          reportLoaded();
         }
       }}
     />
