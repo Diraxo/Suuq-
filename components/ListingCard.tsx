@@ -16,7 +16,7 @@ import { useFavoritesStore } from '@/store/favorites';
 import { registerKnownListingIds, useVisibilityStore } from '@/store/visibility';
 import { requireAuth } from '@/store/authPrompt';
 import { useAuthStore } from '@/store/auth';
-import { listingPostedLabel } from '@/data/time';
+import { listingCardAge } from '@/data/time';
 import { imageUrl } from '@/lib/r2';
 import { hashAt, imagePlaceholder } from '@/lib/imagePlaceholder';
 import { prefetchCardImages } from '@/lib/imagePrefetch';
@@ -208,7 +208,7 @@ function ListingCardComponent({ listing, width }: Props) {
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
           <Ionicons name="location-outline" size={12} color={colors.textMuted} />
           <Text variant="tiny" color="muted" style={{ marginLeft: 2 }}>
-            {t('components.listingCard.citySummary', { city: listing.city, posted: listingPostedLabel(listing) })}
+            {(() => { const age = listingCardAge(listing); return age ? t('components.listingCard.citySummary', { city: listing.city, posted: age }) : listing.city; })()}
           </Text>
         </View>
       </View>

@@ -14,6 +14,7 @@ import { useFavoritesStore } from '@/store/favorites';
 import { registerKnownListingIds, useVisibilityStore } from '@/store/visibility';
 import { requireAuth } from '@/store/authPrompt';
 import { formatBirr } from '@/lib/currency';
+import { listingCardAge } from '@/lib/time';
 import { useAuthStore } from '@/store/auth';
 import { useT } from '@/lib/i18n';
 import { activeDiscount } from '@/lib/discount';
@@ -98,7 +99,7 @@ export function ListingCard({ listing, priority }: { listing: Listing; priority?
         <div className="mt-1 flex items-center gap-0.5 text-textMuted">
           <MapPin size={12} />
           <span className="text-xs">
-            {listing.city} · {listing.postedLabel}
+            {[listing.city, listingCardAge(listing.createdAt)].filter(Boolean).join(' · ')}
           </span>
         </div>
       </div>

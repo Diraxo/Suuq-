@@ -51,7 +51,7 @@ import { listingDetail } from '@/data/listingDetail';
 import { ListingDetails } from '@/components/ListingDetails';
 import { ServiceDetails, ServiceIdentity } from '@/components/ServiceDetails';
 import { getMarketPriceStats } from '@/data/similarListings';
-import { listingPostedLabel } from '@/data/time';
+import { listingDetailPosted } from '@/data/time';
 import { isRealListingId } from '@/data/validation';
 import { useContactPhone } from '@/lib/contactPhone';
 import { isBlockedEitherWaySync } from '@/lib/blocking';
@@ -554,7 +554,7 @@ export default function ListingDetail() {
             {listing.subcategory && !service && <Badge label={subcategoryLabel(t, listing.category, listing.subcategory)} tone="neutral" />}
           </View>
           <Text variant="caption" color="muted" style={{ marginTop: spacing.xs }}>
-            {t('listing.postedLabel', { time: listingPostedLabel(listing) })}
+            {t('listing.postedLabel', { time: listingDetailPosted(listing) })}
           </Text>
 
           {listing.status !== 'sold' && (

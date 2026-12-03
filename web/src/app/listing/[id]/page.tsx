@@ -34,6 +34,7 @@ import { categoryLabel, subcategoryLabel } from '@/lib/categoryNames';
 import { listMyReportedKeys } from '@/services/reports';
 import { useT } from '@/lib/i18n';
 import { useContactPhone } from '@/lib/contactPhone';
+import { listingDetailPosted } from '@/lib/time';
 import { DiscountModal } from '@/components/DiscountModal';
 import { useSellerDiscount } from '@/hooks/useSellerDiscount';
 
@@ -313,7 +314,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
             <Badge label={listing.city} />
             {listing.subcategory && !service && <Badge label={subcategoryLabel(t, listing.category, listing.subcategory)} />}
           </div>
-          <p className="mt-2 text-xs text-textMuted">{t('listing.postedLabel', { time: listing.postedLabel })}</p>
+          <p className="mt-2 text-xs text-textMuted">{t('listing.postedLabel', { time: listingDetailPosted(listing.createdAt) })}</p>
 
           {service ? <ServiceDetails detail={service} extra={[]} /> : <ListingDetails detail={listingDetail(t, listing.category, listing.subcategory, listing.attributes)} />}
 

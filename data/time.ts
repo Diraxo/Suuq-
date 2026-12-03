@@ -19,3 +19,23 @@ export function formatRelativeTime(timestamp: number): string {
 export function listingPostedLabel(listing: { postedAt: string; createdAt?: number }): string {
   return listing.createdAt ? formatRelativeTime(listing.createdAt) : listing.postedAt;
 }
+
+const FRESH_DAYS = 7;
+
+/** Age shown on listing cards: only while the listing is fresh (under a week). Older listings show no age, so the feed never looks stale. */
+export function listingCardAge(listing: { postedAt: string; createdAt?: number }): string | null {
+  if (!listing.createdAt) return listing.postedAt || null;
+  if (Date.now() - listing.createdAt >= FRESH_DAYS * DAY) return null;
+  return formatRelativeTime(listing.createdAt);
+}
+
+/** Posted line on the listing page: relative while fresh, then the exact date (e.g. "12 Aug 2026"). */
+export function listingDetailPosted(listing: { postedAt: string; createdAt?: number }): string {
+  if (!listing.createdAt) return listing.postedAt;
+  if (Date.now() - listing.createdAt < FRESH_DAYS * DAY) return formatRelativeTime(listing.createdAt);
+  try {
+    return new Date(listing.createdAt).toLocaleDateString(i18n.language || 'en', { day: 'numeric', month: 'short', year: 'numeric' });
+  } catch {
+    return new Date(listing.createdAt).toISOString().slice(0, 10);
+  }
+}
