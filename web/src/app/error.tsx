@@ -11,6 +11,8 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
         <button onClick={() => reset()} className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white">
           Try again
         </button>
+        {/* A plain link on purpose: a full page load clears whatever broke, which a client-side <Link> would not. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" className="rounded-full border border-border px-5 py-2.5 text-sm font-medium text-textPrimary">
           Go home
         </a>
