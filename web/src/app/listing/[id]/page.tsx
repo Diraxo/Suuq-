@@ -6,7 +6,7 @@ import { FadeImage } from '@/components/FadeImage';
 import { WatermarkedPhoto, rememberPhotoSize } from '@/components/WatermarkedPhoto';
 import Link from 'next/link';
 import { useRouter, notFound } from 'next/navigation';
-import { Heart, Share2, ChevronLeft, MapPin, ShieldCheck, Flag, Phone, MessageCircle, Tag as TagIcon, CheckCircle2, X, Trash2, PencilLine } from '@/lib/icons';
+import { Heart, Share2, ChevronLeft, ChevronRight, MapPin, ShieldCheck, Flag, Phone, MessageCircle, Tag as TagIcon, CheckCircle2, X, Trash2, PencilLine } from '@/lib/icons';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
 import { Button } from '@/components/Button';
@@ -35,6 +35,7 @@ import { listMyReportedKeys } from '@/services/reports';
 import { useT } from '@/lib/i18n';
 import { useContactPhone } from '@/lib/contactPhone';
 import { listingDetailPosted } from '@/lib/time';
+import { useRevealTogether } from '@/lib/useRevealTogether';
 import { DiscountModal } from '@/components/DiscountModal';
 import { useSellerDiscount } from '@/hooks/useSellerDiscount';
 
@@ -70,6 +71,8 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
     return () => clearTimeout(timer);
   }, []);
   const thumbsReady = heroSettled || thumbsWaited;
+  // The thumbnails appear together, not one by one as each finishes downloading.
+  const thumbGroup = useRevealTogether(listing && listing.images.length > 1 ? listing.images : [], 5000);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [startingChat, setStartingChat] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -251,6 +254,23 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
                 </button>
               )}
             </div>
+            {listing.images.length > 1 && (
+              <>
+                {activeImage > 0 && (
+                  <button onClick={() => setActiveImage((i) => Math.max(0, i - 1))} aria-label="Previous photo" className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+                    <ChevronLeft size={18} />
+                  </button>
+                )}
+                {activeImage < listing.images.length - 1 && (
+                  <button onClick={() => setActiveImage((i) => Math.min(listing.images.length - 1, i + 1))} aria-label="Next photo" className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+                    <ChevronRight size={18} />
+                  </button>
+                )}
+                <div className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                  {activeImage + 1} / {listing.images.length}
+                </div>
+              </>
+            )}
             {listing.status === 'sold' && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35">
                 <span className="rounded-md bg-black/70 px-5 py-2 text-2xl font-bold uppercase tracking-widest text-white">{t(`listing.close.${kind}.status`)}</span>
@@ -273,9 +293,9 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
           {listing.images.length > 1 && (
             <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto px-4 md:px-0">
               {listing.images.map((uri, i) => (
-                <button key={uri} onClick={() => setActiveImage(i)} className="relative h-14 w-14 shrink-0 overflow-hidden rounded-sm">
+                <button key={uri} onClick={() => setActiveImage(i)} className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md transition-opacity ${i === activeImage ? 'opacity-100 ring-2 ring-primary' : 'opacity-60 hover:opacity-100'}`}>
                   {/* Thumbnails wait for the hero photo (or 1.5 s) so their downloads never compete with it. */}
-                  {thumbsReady && <FadeImage src={uri} alt="" fill sizes="56px" className={`object-cover ${i === activeImage ? 'ring-2 ring-primary' : ''}`} />}
+                  {thumbsReady && <FadeImage src={uri} alt="" fill sizes="56px" className="object-cover" hold={!thumbGroup.revealed} onLoaded={() => thumbGroup.report(uri)} />}
                 </button>
               ))}
             </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { FadeImage } from './FadeImage';
+import type { RevealGroup } from '@/lib/useRevealTogether';
 import Link from 'next/link';
 import { Heart, MapPin } from '@/lib/icons';
 import { Badge } from './Badge';
@@ -22,7 +23,7 @@ import { activeDiscount } from '@/lib/discount';
 // Mirrors components/ListingCard.tsx on mobile: 4/5 image, rounded-md
 // surface card with shadow, status badge top-left, favorite heart top-right.
 /** `priority` = one of the first cards on screen: its cover is fetched eagerly instead of waiting for lazy-loading to notice it. */
-export function ListingCard({ listing, priority }: { listing: Listing; priority?: boolean }) {
+export function ListingCard({ listing, priority, group }: { listing: Listing; priority?: boolean; group?: RevealGroup }) {
   const [coverFailed, setCoverFailed] = useState(false);
   const t = useT();
   const favorited = useFavoritesStore((s) => s.isFavorited(listing.id));
@@ -65,6 +66,8 @@ export function ListingCard({ listing, priority }: { listing: Listing; priority?
           className="object-cover"
           priority={priority}
           loading={priority ? undefined : 'eager'}
+          hold={group ? !group.revealed : false}
+          onLoaded={group ? () => group.report(listing.id) : undefined}
           onFailed={() => setCoverFailed(true)}
           onRecovered={() => setCoverFailed(false)}
         />

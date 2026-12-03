@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { RefreshCw } from 'lucide-react';
 import { Search, ChevronDown, CategoryIcon } from '@/lib/icons';
@@ -19,6 +19,7 @@ import { useVisibilityStore, withoutHidden } from '@/store/visibility';
 import { Listing } from '@/lib/types';
 import { currencyLabel } from '@/lib/currency';
 import { ListingCard } from '@/components/ListingCard';
+import { useRevealTogether } from '@/lib/useRevealTogether';
 import { HomeEmpty } from '@/components/HomeEmpty';
 import { useAuthStore } from '@/store/auth';
 import { homeRefresh, refreshHome, useHomeRefresh } from '@/store/homeRefresh';
@@ -33,6 +34,8 @@ import { greetingKey } from '@/lib/greeting';
 // 0042) from the rules lib/homeFeed.ts defines — the app asks the same
 // question, so the same selection gives the same results on both. Real
 // Supabase listings only (never demo products).
+const FIRST_SCREEN = 8;
+
 export default function HomePage() {
   const t = useT();
   // Selections live in a store (lib/homeBrowse.ts defaults, same as the app) so
@@ -108,6 +111,10 @@ export default function HomePage() {
   const hidden = useVisibilityStore((s) => s.hidden);
   // Hidden by staff since this page loaded: gone at once, without a refetch.
   const items = useMemo(() => withoutHidden(feedState.items, hidden), [feedState.items, hidden]);
+  // The first screenful of covers is revealed together (once, on the first load), not one by one as each download finishes.
+  const firstIds = useRef<string[] | null>(null);
+  if (firstIds.current === null && items.length > 0) firstIds.current = items.slice(0, FIRST_SCREEN).map((l) => l.id);
+  const firstScreen = useRevealTogether(firstIds.current ?? []);
   const emptyKey = feedState.status === 'ready' && items.length === 0 ? `${feedState.key}|${activeCategory}|${scopeId}` : null;
   const [fallback, setFallback] = useState<{ key: string; kind: FallbackKind; place: LocNode | null; items: Listing[] } | null>(null);
   // Nothing matched: look for clearly labelled alternatives (a wider place, other categories, the marketplace).
@@ -319,7 +326,7 @@ export default function HomePage() {
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {items.map((listing, i) => (
-              <ListingCard key={listing.id} listing={listing} priority={i < 4} />
+              <ListingCard key={listing.id} listing={listing} priority={i < 4} group={i < FIRST_SCREEN ? firstScreen : undefined} />
             ))}
           </div>
           <FeedFooter

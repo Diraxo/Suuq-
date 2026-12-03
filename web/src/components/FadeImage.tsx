@@ -6,13 +6,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image, { type ImageProps } from 'next/image';
 
-type Props = Omit<ImageProps, 'onLoad' | 'onError'> & { onFailed?: () => void; onRecovered?: () => void };
+type Props = Omit<ImageProps, 'onLoad' | 'onError'> & {
+  onFailed?: () => void;
+  onRecovered?: () => void;
+  /** Keep the photo invisible even once loaded (used to reveal a group of photos together). */
+  hold?: boolean;
+  /** Called when the photo has loaded (or failed for good), so a group can tell when everyone is ready. */
+  onLoaded?: () => void;
+};
 
 // A photo that fails is retried on its own (1.5s, 3s, 6s), and once more the moment the connection comes back,
 // so a weak network never leaves a card permanently blank. Only after the automatic retries run out is onFailed called.
 const RETRY_DELAYS_MS = [1500, 3000, 6000];
 
-export function FadeImage({ className, style, onFailed, onRecovered, src, ...rest }: Props) {
+export function FadeImage({ className, style, onFailed, onRecovered, hold, onLoaded, src, ...rest }: Props) {
   const [loaded, setLoaded] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);
   const [gaveUp, setGaveUp] = useState(false);
@@ -36,10 +43,15 @@ export function FadeImage({ className, style, onFailed, onRecovered, src, ...res
     window.addEventListener('online', retryNow);
     return () => window.removeEventListener('online', retryNow);
   }, [gaveUp]);
-  const done = loaded === src;
+  const onLoadedRef = useRef(onLoaded);
+  onLoadedRef.current = onLoaded;
+  const done = loaded === src && !hold;
   const ref = useCallback(
     (img: HTMLImageElement | null) => {
-      if (img && img.complete && img.naturalWidth > 0) setLoaded(src);
+      if (img && img.complete && img.naturalWidth > 0) {
+        setLoaded(src);
+        onLoadedRef.current?.();
+      }
     },
     [src],
   );
@@ -56,6 +68,7 @@ export function FadeImage({ className, style, onFailed, onRecovered, src, ...res
         const img = e.currentTarget;
         const finish = () => {
           setLoaded(src);
+          onLoadedRef.current?.();
           if (failedRef.current) {
             failedRef.current = false;
             onRecovered?.();
@@ -72,6 +85,7 @@ export function FadeImage({ className, style, onFailed, onRecovered, src, ...res
           failedRef.current = true;
           setGaveUp(true);
           onFailed?.();
+          onLoadedRef.current?.();
         }
       }}
     />
