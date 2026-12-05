@@ -4,7 +4,8 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import { getSupportAgentMe, SupportAgentMe, supportHeartbeat } from '@/services/admin';
 
 // The signed-in staff member's support-agent state, provided once by app/admin/layout.tsx.
-//  * "Available" is the agent's own switch (remembered on this device). While it is on and this admin page is open, a
+//  * "Available" is ON by default: an agent with a support profile who has the admin page open receives chats. They can
+//    switch it off (remembered on this device) and it stays off until they switch it back on. While it is on, a
 //    heartbeat tells the database "I'm here" every 25 s. The database - not the browser - decides who is online: 75 s
 //    without a heartbeat (closed tab, laptop asleep, no network) and the agent is simply offline.
 //  * Turning it off (or switching to another agent profile) sends one last "away" so waiting chats move on at once.
@@ -23,7 +24,7 @@ const STORAGE_KEY = 'suuqiye.supportAvailable';
 export function SupportAgentProvider({ enabled, children }: { enabled: boolean; children: ReactNode }) {
   const [me, setMe] = useState<SupportAgentMe | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [available, setAvailableState] = useState(false);
+  const [available, setAvailableState] = useState(true);
   const [queued, setQueued] = useState(0);
   const hasAgent = !!me?.agent?.active;
   const availableRef = useRef(false);
@@ -37,9 +38,10 @@ export function SupportAgentProvider({ enabled, children }: { enabled: boolean; 
   useEffect(() => {
     void refresh();
     try {
-      setAvailableState(window.localStorage.getItem(STORAGE_KEY) === '1');
+      // Only an explicit "off" is remembered; everyone else is available whenever they are online.
+      setAvailableState(window.localStorage.getItem(STORAGE_KEY) !== '0');
     } catch {
-      /* private mode: stays off */
+      /* private mode: stays on */
     }
   }, [refresh]);
 
