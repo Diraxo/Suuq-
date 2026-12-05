@@ -7,7 +7,7 @@ import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { AdminActionModal } from '@/components/AdminActionModal';
 import { TypingDots } from '@/components/support/AgentAvatar';
-import { AdminCaseDetail, decideAppeal, getAdminCaseDetail, setCaseStatus, staffReply, takeOverSupportCase } from '@/services/admin';
+import { AdminCaseDetail, decideAppeal, getAdminCaseDetail, claimSupportCase, setCaseStatus, staffReply, takeOverSupportCase } from '@/services/admin';
 import { useSupportTyping } from '@/lib/useSupportLive';
 import { supabase } from '@/lib/supabase';
 import { useStaffCan, useStaffRole } from '@/lib/staffRole';
@@ -46,6 +46,13 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
   const { case: c, user, listing, messages, appeal, history, agent, rating } = detail;
   const closed = c.status === 'closed';
   const heldByOther = !!c.agent_id && !agent?.mine;
+  const claim = async () => {
+    const r = await claimSupportCase(id);
+    if (r.error) {
+      setError(r.error);
+      load(); // someone else may have taken it: show who
+    } else load();
+  };
   const takeOver = async () => {
     const r = await takeOverSupportCase(id);
     if (r.error) setError(r.error);
@@ -105,6 +112,11 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           </div>
         </div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          {!closed && !c.agent_id && (
+            <Button size="sm" onClick={claim}>
+              Take this chat
+            </Button>
+          )}
           {!closed && heldByOther && role === 'admin' && (
             <Button size="sm" onClick={takeOver}>
               Take over

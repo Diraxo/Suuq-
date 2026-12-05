@@ -662,3 +662,7 @@ export async function takeOverSupportCase(caseId: string): Promise<{ error?: str
   const { error } = await supabase.rpc('staff_support_take_over', { p_case_id: caseId });
   return error ? { error: error.message } : {};
 }
+export async function claimSupportCase(caseId: string): Promise<{ error?: string }> {
+  const { error } = await supabase.rpc('staff_support_claim', { p_case_id: caseId });
+  return error ? { error: error.message } : {};
+}

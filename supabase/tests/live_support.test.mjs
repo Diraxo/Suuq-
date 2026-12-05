@@ -254,6 +254,27 @@ await fails(u1, `select public._support_route($1)`, [back], /permission denied|4
 await fails(suppU, `select public._support_drain()`, [], /permission denied|42501/);
 ok('routing internals cannot be called by any client');
 
+// ------------------------------------------------------------------ 0093: take a chat from the queue
+await db.exec(sqlFile('proposed/0093_support_claim.sql'));
+await db.query(`update public.support_agent_presence set available=false`);
+const qc = await start(u1, 'waiting in the queue');
+assert.equal(await caseAgent(qc), null);
+assert.equal((await q(modU, `select * from public.staff_support_inbox('queue')`)).rows.some((r) => r.id === qc), true);
+assert.equal((await q(suppU, `select * from public.staff_support_inbox('queue')`)).rows.some((r) => r.id === qc), true);
+await fails(outsider, `select public.staff_support_claim($1)`, [qc], /Not authorized|42501/);
+await clearNotifs();
+await q(modU, `select public.staff_support_claim($1)`, [qc]);
+assert.equal(await caseAgent(qc), b);
+await fails(suppU, `select public.staff_support_claim($1)`, [qc], /already taken/);
+await q(modU, `select public.staff_support_claim($1)`, [qc]);
+assert.equal(await caseAgent(qc), b);
+assert.equal((await q(suppU, `select * from public.staff_support_inbox('queue')`)).rows.some((r) => r.id === qc), false);
+assert.equal((await q(modU, `select * from public.staff_support_inbox('mine')`)).rows.some((r) => r.id === qc), true);
+await fails(suppU, `select public.staff_support_reply($1,'mine now?')`, [qc], /handled by another agent|42501/);
+assert.equal(await notifs(suppU) + (await notifs(modU)) + (await notifs(adminU)), 0);
+ok('claiming a queued chat makes it yours alone: it leaves everyone elses queue, nobody else can claim or reply, and nobody is notified');
+await db.exec(sqlFile('proposed/0093_support_claim_ROLLBACK.sql'));
+
 // ------------------------------------------------------------------ rollback
 await db.exec(sqlFile('proposed/0092_live_support_ROLLBACK.sql'));
 assert.equal((await one(`select count(*)::int n from information_schema.columns where table_name='support_cases' and column_name in ('live','agent_id','assigned_at')`)).n, 0);
