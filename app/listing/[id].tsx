@@ -22,7 +22,7 @@ import { Button } from '@/components/Button';
 import { BackButton } from '@/components/BackButton';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
-import { Skeleton } from '@/components/Skeleton';
+import { ListingSkeleton } from '@/components/ListingSkeleton';
 import { EmptyState } from '@/components/EmptyState';
 import { releaseListingNavLock } from '@/components/ListingCard';
 import { useTheme } from '@/theme/ThemeContext';
@@ -135,7 +135,7 @@ const HeroSlide = memo(function HeroSlide({ uri, index, count, title, hash, bg, 
 // One thumbnail of the strip. Memoised: a swipe changes `selected` for two thumbnails only, the others are not re-rendered.
 const THUMB_SIZE = 56;
 const THUMB_GAP = 8;
-const StripThumb = memo(function StripThumb({ uri, index, count, hash, selected, primary, radiusSm, enabled, onSelect }: { uri: string; index: number; count: number; hash: string | undefined; selected: boolean; primary: string; radiusSm: number; enabled: boolean; onSelect: (index: number) => void }) {
+const StripThumb = memo(function StripThumb({ uri, index, count, hash, selected, primary, radiusSm, enabled, onSelect, onSettled }: { uri: string; index: number; count: number; hash: string | undefined; selected: boolean; primary: string; radiusSm: number; enabled: boolean; onSelect: (index: number) => void; onSettled: (index: number) => void }) {
   const { t } = useTranslation();
   const thumb = useImageFallback(imageUrl(uri, { size: 'strip' }));
   const stripUri = thumb.uri;
@@ -146,8 +146,8 @@ const StripThumb = memo(function StripThumb({ uri, index, count, hash, selected,
         // Until the hero photo has painted, a thumbnail shows only its placeholder: its download must not compete with the hero's.
         source={enabled ? { uri: stripUri } : undefined}
         placeholder={placeholder}
-        onLoad={thumb.onLoad}
-        onError={() => { thumb.onError(); }}
+        onLoad={() => { thumb.onLoad(); onSettled(index); }}
+        onError={() => { if (!thumb.onError()) onSettled(index); }}
         accessibilityLabel={t('listing.thumbnailAlt', { number: index + 1, total: count })}
         style={{ width: THUMB_SIZE, height: THUMB_SIZE, borderRadius: radiusSm, borderWidth: 2, borderColor: selected ? primary : 'transparent', backgroundColor: 'rgba(128,128,128,0.15)' }}
         contentFit="cover"
@@ -222,6 +222,34 @@ export default function ListingDetail() {
     return () => clearTimeout(timer);
   }, []);
   const stripReady = heroLoaded || stripWaited;
+  // Reveal gate: the page is built underneath a skeleton and shown in one step once the main photo and every thumbnail have
+  // loaded (or failed), so photos do not pop in one after another. A slow network never traps the buyer: reveal after 3s regardless.
+  const settledThumbs = useRef(new Set<number>());
+  const [thumbsSettled, setThumbsSettled] = useState(0);
+  const onThumbSettled = useCallback((i: number) => {
+    if (settledThumbs.current.has(i)) return;
+    settledThumbs.current.add(i);
+    setThumbsSettled(settledThumbs.current.size);
+  }, []);
+  const [gateTimedOut, setGateTimedOut] = useState(false);
+  const hasListing = !!foundListing;
+  useEffect(() => {
+    if (!hasListing) return;
+    const timer = setTimeout(() => setGateTimedOut(true), 3000);
+    return () => clearTimeout(timer);
+  }, [hasListing]);
+  // Every photo of the listing is downloaded to the cache while the skeleton shows, so swiping later is instant.
+  const [photosCached, setPhotosCached] = useState(false);
+  useEffect(() => {
+    if (!heroImages?.length) return;
+    let cancelled = false;
+    Promise.all(heroImages.map((u) => Image.prefetch(imageUrl(u, { size: 'card' }), 'memory-disk').catch(() => false))).then(() => {
+      if (!cancelled) setPhotosCached(true);
+    });
+    return () => { cancelled = true; };
+  }, [heroImages]);
+  const photoCount = heroImages?.length ?? 0;
+  const revealed = gateTimedOut || photoCount === 0 || (heroLoaded && photosCached && (photoCount < 2 || thumbsSettled >= photoCount));
   const stripRef = useRef<FlatList<string>>(null);
   const stripViewport = useRef(width);
   // Keep the selected thumbnail centred when the hero changes (swipe or tap). The offset is computed from the fixed cell size
@@ -266,13 +294,11 @@ export default function ListingDetail() {
   if (!foundListing && lookupStatus === 'loading') {
     return (
       <Screen edges={['left', 'right', 'bottom']}>
-        <View style={{ marginTop: insets.top + spacing.xs, gap: spacing.md }}>
-          <Skeleton height={width} radius={0} />
-          <View style={{ paddingHorizontal: spacing.md, gap: spacing.sm }}>
-            <Skeleton width="50%" height={28} />
-            <Skeleton width="80%" height={20} />
-            <Skeleton width="60%" height={16} />
-          </View>
+        <View style={{ marginTop: insets.top + spacing.xs }}>
+          <ListingSkeleton />
+        </View>
+        <View style={{ position: 'absolute', top: insets.top + spacing.xs * 2, left: spacing.md }}>
+          <BackButton onPress={() => router.back()} />
         </View>
       </Screen>
     );
@@ -320,7 +346,8 @@ export default function ListingDetail() {
   const marketStats = comparables.data ? getMarketPriceStats(listing, comparables.data) : null;
 
   const shareListing = () => {
-    Share.share({ message: t('listing.shareMessage', { title: listing.title, price: listingPriceText(t, listing, formatBirr), brand: 'SUUQIYE' }) }).catch(() => {});
+    Share.share({ message: `${t('listing.shareMessage', { title: listing.title, price: listingPriceText(t, listing, formatBirr), brand: 'SUUQIYE' })}
+https://suuqiye.online/listing/${listing.id}` }).catch(() => {});
   };
 
   const contactSeller = (go: () => void) => {
@@ -497,7 +524,7 @@ export default function ListingDetail() {
             onLayout={(e) => { stripViewport.current = e.nativeEvent.layout.width; }}
             extraData={stripReady}
             renderItem={({ item: uri, index: i }) => (
-              <StripThumb uri={uri} index={i} count={listing.images.length} hash={hashAt(listing.imageHashes, listing.images.length, i)} selected={i === activeImage} primary={colors.primary} radiusSm={radius.sm} enabled={stripReady} onSelect={selectImage} />
+              <StripThumb uri={uri} index={i} count={listing.images.length} hash={hashAt(listing.imageHashes, listing.images.length, i)} selected={i === activeImage} primary={colors.primary} radiusSm={radius.sm} enabled={stripReady} onSelect={selectImage} onSettled={onThumbSettled} />
             )}
           />
         )}
@@ -724,6 +751,17 @@ export default function ListingDetail() {
           )}
         </View>
       </ScrollView>
+
+      {!revealed && (
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.background, zIndex: 10, elevation: 10 }}>
+          <View style={{ marginTop: insets.top + spacing.xs }}>
+            <ListingSkeleton />
+          </View>
+          <View style={{ position: 'absolute', top: insets.top + spacing.xs * 2, left: spacing.md }}>
+            <BackButton onPress={() => router.back()} />
+          </View>
+        </View>
+      )}
 
       {isOwner && listing.status !== 'sold' ? (
         <View

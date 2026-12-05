@@ -56,6 +56,45 @@ function fullScreenPreloadOk(): boolean {
   return !(c?.saveData || c?.effectiveType === 'slow-2g' || c?.effectiveType === '2g');
 }
 
+function ListingSkeleton() {
+  const t = useT();
+  return (
+    <div role="progressbar" aria-busy="true" aria-label={t('common.loading')} className="grid gap-6 md:grid-cols-2 md:px-6 md:pt-8">
+      <div>
+        <div className="sk-shimmer relative flex aspect-square w-full items-center justify-center md:rounded-lg">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/fursad-icon.png" alt="" width={68} height={68} className="sk-breathe relative z-10 rounded-[18px] shadow-lg shadow-primary/30" />
+        </div>
+        <div className="flex gap-2 p-2">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="sk-shimmer h-14 w-14 shrink-0 rounded-md" />
+          ))}
+        </div>
+      </div>
+      <div className="space-y-3 px-4 md:px-0">
+        <div className="sk-shimmer h-8 w-2/5 rounded-lg" />
+        <div className="sk-shimmer h-5 w-5/6 rounded-md" />
+        <div className="sk-shimmer h-3.5 w-3/5 rounded-md" />
+        <div className="flex gap-2 pt-1">
+          <div className="sk-shimmer h-7 w-20 rounded-full" />
+          <div className="sk-shimmer h-7 w-24 rounded-full" />
+          <div className="sk-shimmer h-7 w-16 rounded-full" />
+        </div>
+        <div className="flex items-center gap-3 pt-2">
+          <div className="sk-shimmer h-12 w-12 rounded-full" />
+          <div className="flex-1 space-y-2">
+            <div className="sk-shimmer h-4 w-2/5 rounded-md" />
+            <div className="sk-shimmer h-3 w-1/4 rounded-md" />
+          </div>
+        </div>
+        <div className="sk-shimmer h-3.5 w-full rounded-md" />
+        <div className="sk-shimmer h-3.5 w-11/12 rounded-md" />
+        <div className="sk-shimmer h-3.5 w-3/4 rounded-md" />
+      </div>
+    </div>
+  );
+}
+
 export default function ListingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const t = useT();
   const { id } = use(params);
@@ -71,8 +110,35 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
     return () => clearTimeout(timer);
   }, []);
   const thumbsReady = heroSettled || thumbsWaited;
+  const [linkCopied, setLinkCopied] = useState(false);
+  // Phone share sheet where the browser has one (WhatsApp, Telegram...); otherwise copy the link.
+  const shareListing = async () => {
+    if (!listing) return;
+    const url = `${window.location.origin}/listing/${listing.id}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: listing.title, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 1800);
+    } catch {
+      /* share sheet dismissed or clipboard blocked: nothing to do */
+    }
+  };
   // The thumbnails appear together, not one by one as each finishes downloading.
   const thumbGroup = useRevealTogether(listing && listing.images.length > 1 ? listing.images : [], 5000);
+  // Reveal gate: the page is built under a skeleton and shown in one step once the main photo, every other photo and every
+  // thumbnail have loaded, so nothing pops in one after another. After 3s it is shown regardless (a slow network never traps the buyer).
+  const photoGroup = useRevealTogether(listing && listing.images.length > 1 ? listing.images.slice(1) : [], 3000);
+  const [gateTimedOut, setGateTimedOut] = useState(false);
+  const hasListing = !!listing;
+  useEffect(() => {
+    if (!hasListing) return;
+    const timer = setTimeout(() => setGateTimedOut(true), 3000);
+    return () => clearTimeout(timer);
+  }, [hasListing]);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [startingChat, setStartingChat] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -121,7 +187,8 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
   }, [id]);
 
   if (listing === null || (listing && hiddenByServer && !viewerIsOwner)) notFound();
-  if (listing === undefined) return <div className="min-h-[50vh]" />;
+  if (listing === undefined) return <ListingSkeleton />;
+  const revealed = gateTimedOut || listing.images.length === 0 || (heroSettled && (listing.images.length < 2 || (photoGroup.revealed && thumbGroup.revealed)));
 
   const isUnavailable = listing.status === 'sold' || listing.status === 'expired' || listing.status === 'removed' || listing.status === 'deactivated';
   const discount = isUnavailable ? null : activeDiscount(listing);
@@ -204,7 +271,12 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
   };
 
   return (
-    <div className="pb-28 md:pb-16">
+    <div className="relative pb-28 md:pb-16">
+      {!revealed && (
+        <div className="absolute inset-0 z-30 bg-background">
+          <ListingSkeleton />
+        </div>
+      )}
       <div className="grid gap-6 md:grid-cols-2 md:px-6 md:pt-8">
         {/* Gallery */}
         <div>
@@ -218,7 +290,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
             <div aria-hidden className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
               {/* Neighbours at once; every other photo once the hero has settled, so none is still loading when tapped. */}
               {listing.images.map((uri, i) =>
-                i !== activeImage && (Math.abs(i - activeImage) === 1 || thumbsReady) ? <Image key={uri} src={uri} alt="" fill sizes={DETAIL_SIZES} loading="eager" onLoad={(e) => rememberPhotoSize(uri, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)} /> : null,
+                i !== activeImage && (Math.abs(i - activeImage) === 1 || thumbsReady) ? <Image key={uri} src={uri} alt="" fill sizes={DETAIL_SIZES} loading="eager" onLoad={(e) => { rememberPhotoSize(uri, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight); photoGroup.report(uri); }} onError={() => photoGroup.report(uri)} /> : null,
               )}
             </div>
             {/* The full-screen copy of every photo, fetched in the background once the page's own copies are in (nearest photo first),
@@ -241,8 +313,8 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
               </div>
             )}
             <div className="absolute right-3 top-3 flex gap-2">
-              <button aria-label={t('post.success.shareListing')} className="flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white">
-                <Share2 size={16} />
+              <button onClick={() => void shareListing()} aria-label={t('post.success.shareListing')} className="flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white">
+                {linkCopied ? <CheckCircle2 size={16} /> : <Share2 size={16} />}
               </button>
               {!viewerIsOwner && (
                 <button
