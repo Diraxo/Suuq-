@@ -95,8 +95,12 @@ export type SupportCase = {
   listingId: string | null;
   lastMessageAt: string;
   createdAt: string;
+  /** A live chat (routed to one named agent) rather than an old-style case or an appeal. */
+  live: boolean;
+  /** The opaque support-agent id holding the chat (never a staff account id); null while it waits in the queue. */
+  agentId: string | null;
 };
-export type SupportMessage = { id: string; authorKind: 'user' | 'staff' | 'system'; body: string; createdAt: string };
+export type SupportMessage = { id: string; authorKind: 'user' | 'staff' | 'system'; body: string; createdAt: string; agentId: string | null };
 
 /** The only name a seller ever sees for staff. */
 export const SUPPORT_TEAM_LABEL = 'Suuqiye Support Team';
@@ -156,16 +160,17 @@ export function localizeFromLabel(label: string, t: Translate): string {
 }
 
 export function rowToCase(r: Record<string, any>): SupportCase {
-  return { id: r.id, subject: r.subject, category: r.category, status: r.status, listingId: r.listing_id ?? null, lastMessageAt: r.last_message_at, createdAt: r.created_at };
+  return { id: r.id, subject: r.subject, category: r.category, status: r.status, listingId: r.listing_id ?? null, lastMessageAt: r.last_message_at, createdAt: r.created_at, live: r.live === true, agentId: r.agent_id ?? null };
 }
 
 export function rowToMessage(r: Record<string, any>): SupportMessage {
-  return { id: r.id, authorKind: r.author_kind, body: r.body, createdAt: r.created_at };
+  return { id: r.id, authorKind: r.author_kind, body: r.body, createdAt: r.created_at, agentId: r.agent_id ?? null };
 }
 
-/** A reply can be added unless the case is closed, or resolved for more than 14 days (the server enforces it). */
-export function canReply(c: Pick<SupportCase, 'status'> & { resolvedAt?: string | null }, now: Date = new Date()): boolean {
+/** A reply can be added unless the case is closed, or resolved for more than 14 days (the server enforces it). A live chat that has ended is final: the user starts a new one. */
+export function canReply(c: Pick<SupportCase, 'status'> & { resolvedAt?: string | null; live?: boolean }, now: Date = new Date()): boolean {
   if (c.status === 'closed') return false;
+  if (c.live && c.status === 'resolved') return false;
   if (c.status === 'resolved' && c.resolvedAt) return now.getTime() - new Date(c.resolvedAt).getTime() <= 14 * 86_400_000;
   return true;
 }

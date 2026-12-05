@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { View, ScrollView, Pressable, RefreshControl } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/BackButton';
@@ -7,7 +8,8 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { Card } from '@/components/Card';
 import { Badge } from '@/components/Badge';
-import { Button } from '@/components/Button';
+import { AgentStack } from '@/components/support/AgentAvatar';
+import { OnlineAgent, expireIdleChats, fetchOnlineAgents } from '@/lib/supportApi';
 import { useTheme } from '@/theme/ThemeContext';
 import { useRequireAuthScreen } from '@/hooks/useRequireAuthScreen';
 import { useModerationStore } from '@/store/moderation';
@@ -16,13 +18,23 @@ import { formatRelativeTime } from '@/data/time';
 
 export default function SupportCenter() {
   const { t, i18n } = useTranslation();
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, radius, shadow } = useTheme();
   const router = useRouter();
   const authed = useRequireAuthScreen();
   const { notices, cases, account, hasLoaded, error, load, markRead } = useModerationStore();
 
+  const [agents, setAgents] = useState<OnlineAgent[] | undefined>(undefined);
   useEffect(() => {
-    if (authed) void load();
+    if (!authed) return;
+    void expireIdleChats().then(() => load());
+    let alive = true;
+    const run = () => void fetchOnlineAgents().then((a) => alive && setAgents(a));
+    run();
+    const timer = setInterval(run, 30_000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
   }, [authed]);
 
   if (!authed) return <Screen />;
@@ -37,7 +49,44 @@ export default function SupportCenter() {
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={false} onRefresh={() => load()} tintColor={colors.primary} />} contentContainerStyle={{ paddingBottom: spacing.xxl, gap: spacing.sm }}>
-        <Button label={t('support.contact')} onPress={() => router.push('/support/new' as never)} fullWidth />
+        {/* Live support hero: who is online right now, one clear way in. */}
+        <View style={[{ backgroundColor: colors.primary, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md }, shadow.md]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            {(agents?.length ?? 0) > 0 ? (
+              <AgentStack agents={agents!} size={38} />
+            ) : (
+              <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name={agents === undefined ? 'headset' : 'moon-outline'} size={20} color={colors.primaryText} />
+              </View>
+            )}
+            <View style={{ flex: 1 }}>
+              <Text variant="h3" color="inverse">
+                {t('support.live.heroTitle')}
+              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: (agents?.length ?? 0) > 0 ? '#4ADE80' : 'rgba(255,255,255,0.55)' }} />
+                <Text variant="caption" color="inverse" numberOfLines={2} style={{ opacity: 0.92, flexShrink: 1 }}>
+                  {agents === undefined ? ' ' : agents.length > 0 ? t('support.live.onlineNames', { names: agents.slice(0, 2).map((a) => a.name).join(', ') }) : t('support.live.away')}
+                </Text>
+              </View>
+            </View>
+          </View>
+          {(() => {
+            const liveOpen = cases.find((c) => c.live && (c.status === 'awaiting_staff' || c.status === 'awaiting_user'));
+            return (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push((liveOpen ? `/support/${liveOpen.id}` : '/support/new') as never)}
+                style={{ backgroundColor: colors.surface, borderRadius: radius.pill, paddingVertical: 14, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', gap: 8 }}
+              >
+                <Ionicons name="chatbubbles" size={18} color={colors.primary} />
+                <Text variant="bodyMedium" color="brand" style={{ fontWeight: '700' }}>
+                  {liveOpen ? t('support.live.continueChat') : (agents?.length ?? 0) > 0 ? t('support.live.chatNow') : t('support.live.leaveMessage')}
+                </Text>
+              </Pressable>
+            );
+          })()}
+        </View>
 
         {account.status !== 'active' && (
           <Card style={{ borderWidth: 1, borderColor: colors.warning }}>

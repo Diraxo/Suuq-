@@ -595,10 +595,12 @@ export async function listAdminCases(status: string | null, page = 0, pageSize =
 }
 
 export type AdminCaseDetail = {
-  case: { id: string; subject: string; category: string; status: string; user_id: string; listing_id: string | null; created_at: string };
+  case: { id: string; subject: string; category: string; status: string; user_id: string; listing_id: string | null; created_at: string; live?: boolean; agent_id?: string | null };
+  agent?: { id: string; display_name: string; online: boolean; mine: boolean } | null;
+  rating?: { up: boolean; comment: string | null } | null;
   user: { id: string; full_name: string | null; email: string | null; account_status: string; suspended_until: string | null; verified_at: string | null; created_at: string } | null;
   listing: { id: string; title: string; status: string; images: string[] | null } | null;
-  messages: { id: string; author_kind: 'user' | 'staff' | 'system'; internal: boolean; body: string; created_at: string; staff_name: string | null }[];
+  messages: { id: string; author_kind: 'user' | 'staff' | 'system'; internal: boolean; body: string; created_at: string; staff_name: string | null; agent_name?: string | null }[];
   appeal: { id: string; kind: 'listing' | 'suspension' | 'ban'; status: string; statement: string; decision_message: string | null } | null;
   history: { id: string; created_at: string; action: string; reason: string; listing_id: string | null }[];
 };
@@ -620,5 +622,43 @@ export async function setCaseStatus(caseId: string, status: 'awaiting_staff' | '
 
 export async function decideAppeal(appealId: string, decision: 'approve' | 'reject', message?: string): Promise<{ error?: string }> {
   const { error } = await supabase.rpc('staff_decide_appeal', { p_appeal_id: appealId, p_decision: decision, p_message: message?.trim() || null });
+  return error ? { error: error.message } : {};
+}
+
+// ── Live support agents (migration 0092) ─────────────────────────────────────────────────────────────────────
+export type SupportAgentMe = {
+  agent: { id: string; display_name: string; avatar_url: string | null; active: boolean } | null;
+  default_name?: string | null;
+  online?: boolean;
+  has_profile_photo?: boolean;
+  stats?: { up: number; down: number; handled: number; open: number };
+};
+export async function getSupportAgentMe(): Promise<SupportAgentMe | null> {
+  const { data, error } = await supabase.rpc('support_agent_me');
+  return error ? null : (data as SupportAgentMe);
+}
+export async function saveSupportAgentProfile(name: string, usePhoto: boolean): Promise<{ error?: string }> {
+  const { error } = await supabase.rpc('support_agent_save_profile', { p_display_name: name, p_use_profile_photo: usePhoto });
+  return error ? { error: error.message } : {};
+}
+export async function supportHeartbeat(available: boolean): Promise<{ ok: boolean; open_chats?: number; queued?: number; error?: string }> {
+  const { data, error } = await supabase.rpc('support_agent_heartbeat', { p_available: available });
+  return error ? { ok: false, error: error.message } : { ok: true, open_chats: (data as any)?.open_chats, queued: (data as any)?.queued };
+}
+export type SupportInboxRow = {
+  id: string; subject: string; category: string; status: string; live: boolean; user_name: string; agent_id: string | null; agent_name: string | null;
+  mine: boolean; last_message_at: string; last_snippet: string | null;
+};
+export async function listSupportInbox(scope: 'mine' | 'queue' | 'all'): Promise<SupportInboxRow[]> {
+  const { data, error } = await supabase.rpc('staff_support_inbox', { p_scope: scope, p_limit: 50 });
+  return error ? [] : ((data ?? []) as SupportInboxRow[]);
+}
+export type SupportAgentOverview = { agent_id: string; display_name: string; online: boolean; open_chats: number; up: number; down: number; handled: number };
+export async function listSupportAgentsOverview(): Promise<SupportAgentOverview[]> {
+  const { data, error } = await supabase.rpc('staff_support_agents_overview');
+  return error ? [] : ((data ?? []) as any[]).map((r) => ({ ...r, up: Number(r.up), down: Number(r.down), handled: Number(r.handled) }));
+}
+export async function takeOverSupportCase(caseId: string): Promise<{ error?: string }> {
+  const { error } = await supabase.rpc('staff_support_take_over', { p_case_id: caseId });
   return error ? { error: error.message } : {};
 }

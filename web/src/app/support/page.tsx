@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card } from '@/components/Card';
 import { Badge } from '@/components/Badge';
-import { Button } from '@/components/Button';
+import { MessagesSquare, Moon } from 'lucide-react';
+import { AgentStack } from '@/components/support/AgentAvatar';
+import { OnlineAgent, expireIdleChats, fetchOnlineAgents } from '@/lib/supportApi';
 import { EmptyState } from '@/components/EmptyState';
 import { MessageSquare } from '@/lib/icons';
 import { useRequireAuthPage } from '@/hooks/useRequireAuthPage';
@@ -22,19 +24,49 @@ export default function SupportPage() {
   const authed = useRequireAuthPage('/support');
   const { notices, cases, account, hasLoaded, error, load, markRead } = useModerationStore();
 
+  const [agents, setAgents] = useState<OnlineAgent[] | undefined>(undefined);
   useEffect(() => {
-    if (authed) void load();
+    if (!authed) return;
+    void expireIdleChats().then(() => load());
+    let alive = true;
+    const run = () => void fetchOnlineAgents().then((a) => alive && setAgents(a));
+    run();
+    const timer = setInterval(run, 30_000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
   }, [authed]);
+  const liveOpen = cases.find((c) => c.live && (c.status === 'awaiting_staff' || c.status === 'awaiting_user'));
+  const online = (agents?.length ?? 0) > 0;
 
   if (!authed) return <div className="min-h-[50vh]" />;
 
   return (
     <div className="px-4 pt-4 md:px-6 md:pt-8">
       <div className="mx-auto max-w-2xl">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h1 className="text-xl font-bold text-textPrimary">{t('profile.menu.support')}</h1>
-          <Link href="/support/new">
-            <Button size="sm">{t('about.contactSupport')}</Button>
+        <h1 className="mb-4 text-xl font-bold text-textPrimary">{t('profile.menu.support')}</h1>
+
+        <div className="mb-6 rounded-3xl bg-primary p-5 text-primaryText shadow-md">
+          <div className="flex items-center gap-3">
+            {online ? (
+              <AgentStack agents={agents!} size={40} />
+            ) : (
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
+                <Moon size={20} aria-hidden="true" />
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-lg font-semibold">{t('support.live.heroTitle')}</p>
+              <p className="flex items-center gap-2 text-sm opacity-90" aria-live="polite">
+                <span className={`h-2 w-2 shrink-0 rounded-full ${online ? 'bg-green-400' : 'bg-white/50'}`} aria-hidden="true" />
+                {agents === undefined ? ' ' : online ? t('support.live.onlineNames', { names: agents.slice(0, 2).map((a) => a.name).join(', ') }) : t('support.live.away')}
+              </p>
+            </div>
+          </div>
+          <Link href={liveOpen ? `/support/${liveOpen.id}` : '/support/new'} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-surface py-3 text-sm font-bold text-primary transition-transform active:scale-[0.98]">
+            <MessagesSquare size={18} aria-hidden="true" />
+            {liveOpen ? t('support.live.continueChat') : online ? t('support.live.chatNow') : t('support.live.leaveMessage')}
           </Link>
         </div>
 

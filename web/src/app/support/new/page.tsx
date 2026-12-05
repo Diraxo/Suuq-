@@ -1,11 +1,13 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { Moon } from 'lucide-react';
 import { Button } from '@/components/Button';
+import { AgentStack } from '@/components/support/AgentAvatar';
 import { useRequireAuthPage } from '@/hooks/useRequireAuthPage';
-import { openAppeal, openCase } from '@/lib/supportApi';
+import { CHAT_TOPICS, ChatTopic, OnlineAgent, expireIdleChats, fetchOnlineAgents, openAppeal, openCase, startChat } from '@/lib/supportApi';
 import { useModerationStore } from '@/store/moderation';
 import { useT } from '@/lib/i18n';
 
@@ -24,15 +26,31 @@ function NewInner() {
   const listingId = params.get('listingId');
   const noticeId = params.get('noticeId');
   const isAppeal = appeal === 'listing' || appeal === 'suspension' || appeal === 'ban';
-  const [subject, setSubject] = useState('');
+  const [topic, setTopic] = useState<ChatTopic | null>(listingId ? 'listing' : null);
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [agents, setAgents] = useState<OnlineAgent[] | undefined>(undefined);
+
+  // Who is online right now (the server's truth: an agent counts only while their admin page is open and awake).
+  useEffect(() => {
+    if (!authed || isAppeal) return;
+    let alive = true;
+    const run = () => void fetchOnlineAgents().then((a) => alive && setAgents(a));
+    void expireIdleChats();
+    run();
+    const timer = setInterval(run, 30_000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [authed, isAppeal]);
 
   if (!authed) return <div className="min-h-[50vh]" />;
 
-  const min = isAppeal ? 10 : 1;
-  const valid = body.trim().length >= min && body.length <= (isAppeal ? 2000 : 4000) && (isAppeal || subject.trim().length >= 3);
+  const max = isAppeal ? 2000 : 4000;
+  const valid = body.trim().length >= (isAppeal ? 10 : 1) && body.length <= max && (isAppeal || topic !== null);
+  const online = (agents?.length ?? 0) > 0;
 
   const submit = async () => {
     if (!valid || busy) return;
@@ -40,7 +58,9 @@ function NewInner() {
     setError(null);
     const result = isAppeal
       ? await openAppeal({ kind: appeal, listingId: appeal === 'listing' ? listingId : null, statement: body.trim() })
-      : await openCase({ subject: subject.trim(), body: body.trim(), listingId, noticeId });
+      : noticeId
+        ? await openCase({ subject: t(`support.live.topics.${topic}`), body: body.trim(), listingId, noticeId })
+        : await startChat({ topic: topic as ChatTopic, body: body.trim(), listingId });
     setBusy(false);
     if (!result.ok) return setError(result.error);
     await useModerationStore.getState().load();
@@ -54,33 +74,60 @@ function NewInner() {
         <Link href="/support" className="mb-3 inline-block text-sm text-primary">
           {t('web.t.noticesSupport')}
         </Link>
-        <h1 className="text-xl font-bold text-textPrimary">{isAppeal ? t.text(APPEAL_TITLE[appeal!]) : t('about.contactSupport')}</h1>
-        <p className="mt-1 text-sm text-textSecondary">
-          {isAppeal
-            ? t('support.new.appealIntro')
-            : t('support.new.contactIntro')}
-        </p>
+        <h1 className="text-xl font-bold text-textPrimary">{isAppeal ? t.text(APPEAL_TITLE[appeal!]) : t('support.live.chatNow')}</h1>
 
-        {!isAppeal && (
-          <label className="mt-4 block text-sm font-medium text-textPrimary">
-            {t('post.fieldLabels.Subject')}
-            <input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={120} className="mt-1 w-full rounded-md border border-border bg-inputBackground p-3 text-sm outline-none focus:border-primary" />
-          </label>
+        {isAppeal ? (
+          <p className="mt-1 text-sm text-textSecondary">{t('support.new.appealIntro')}</p>
+        ) : (
+          <>
+            <div className="mt-4 flex items-center gap-3 rounded-lg bg-surface p-4 shadow-sm" aria-live="polite">
+              {online ? (
+                <AgentStack agents={agents!} />
+              ) : (
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-inputBackground text-textSecondary">
+                  <Moon size={20} aria-hidden="true" />
+                </span>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-textPrimary">{agents === undefined ? t('support.live.heroTitle') : online ? t('support.live.online') : t('support.live.away')}</p>
+                <p className="text-sm text-textSecondary">{online ? t('support.live.onlineNames', { names: agents!.slice(0, 2).map((a) => a.name).join(', ') }) : t('support.live.awayHint')}</p>
+              </div>
+              <span className={`h-2.5 w-2.5 rounded-full ${online ? 'bg-success' : 'bg-textMuted'}`} aria-hidden="true" />
+            </div>
+
+            <p className="mt-5 text-sm font-bold text-textPrimary">{t('support.live.topicTitle')}</p>
+            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('support.live.topicTitle')}>
+              {CHAT_TOPICS.map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={topic === k}
+                  onClick={() => setTopic(k)}
+                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${topic === k ? 'border-primary bg-primary text-primaryText' : 'border-border bg-surface text-textPrimary hover:bg-inputBackground'}`}
+                >
+                  {t(`support.live.topics.${k}`)}
+                </button>
+              ))}
+            </div>
+          </>
         )}
+
         <label className="mt-4 block text-sm font-medium text-textPrimary">
-          {isAppeal ? t('support.new.yourAppeal') : t('business.message')}
+          {isAppeal ? t('support.new.yourAppeal') : <span className="sr-only">{t('business.message')}</span>}
           <textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            rows={7}
-            maxLength={isAppeal ? 2000 : 4000}
-            className="mt-1 w-full rounded-md border border-border bg-inputBackground p-3 text-sm outline-none focus:border-primary"
+            rows={6}
+            maxLength={max}
+            placeholder={isAppeal ? undefined : t('support.live.startPlaceholder')}
+            className="mt-1 w-full rounded-lg border border-border bg-inputBackground p-3 text-base outline-none focus:border-primary md:text-sm"
           />
         </label>
-        <p className="mt-1 text-xs text-textMuted">
-          {body.length}/{isAppeal ? 2000 : 4000}
-          {isAppeal ? ' · at least 10 characters' : ''}
-        </p>
+        {isAppeal && (
+          <p className="mt-1 text-xs text-textMuted">
+            {body.length}/{max} · {t('support.new.minChars')}
+          </p>
+        )}
 
         {error && (
           <p className="mt-3 text-sm text-error" role="alert">
@@ -89,7 +136,7 @@ function NewInner() {
         )}
         <div className="mt-4">
           <Button fullWidth loading={busy} disabled={!valid} onClick={submit}>
-            {isAppeal ? t('support.new.submitAppeal') : t('chat.sendMessage')}
+            {isAppeal ? t('support.new.submitAppeal') : online ? t('support.live.startSend') : t('support.live.leaveSend')}
           </Button>
         </div>
       </div>

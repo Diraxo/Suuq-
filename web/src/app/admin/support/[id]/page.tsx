@@ -6,7 +6,10 @@ import { Card } from '@/components/Card';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { AdminActionModal } from '@/components/AdminActionModal';
-import { AdminCaseDetail, decideAppeal, getAdminCaseDetail, setCaseStatus, staffReply } from '@/services/admin';
+import { TypingDots } from '@/components/support/AgentAvatar';
+import { AdminCaseDetail, decideAppeal, getAdminCaseDetail, setCaseStatus, staffReply, takeOverSupportCase } from '@/services/admin';
+import { useSupportTyping } from '@/lib/useSupportLive';
+import { supabase } from '@/lib/supabase';
 import { useStaffCan, useStaffRole } from '@/lib/staffRole';
 import { formatDateTime, formatWhen } from '@/lib/adminDate';
 
@@ -28,20 +31,34 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
   const load = () => getAdminCaseDetail(id).then(setDetail);
   useEffect(() => {
     load();
+    // The case row changes whenever either side writes, so new messages and (re)assignments show up instantly.
+    const ch = supabase.channel(`admin-case-${id}`).on('postgres_changes', { event: '*', schema: 'public', table: 'support_cases', filter: `id=eq.${id}` }, () => void load()).subscribe();
+    return () => {
+      void supabase.removeChannel(ch);
+    };
   }, [id]);
+  const liveChat = detail?.case.live === true && detail.case.status !== 'closed' && detail.case.status !== 'resolved';
+  const { otherTyping, notifyTyping, stopTyping } = useSupportTyping(liveChat ? id : undefined, 'staff');
 
   if (detail === undefined) return <p className="text-sm text-textSecondary">Loading…</p>;
   if (detail === null) return <p className="text-sm text-textSecondary">Case not found, or you don’t have access.</p>;
 
-  const { case: c, user, listing, messages, appeal, history } = detail;
+  const { case: c, user, listing, messages, appeal, history, agent, rating } = detail;
   const closed = c.status === 'closed';
+  const heldByOther = !!c.agent_id && !agent?.mine;
+  const takeOver = async () => {
+    const r = await takeOverSupportCase(id);
+    if (r.error) setError(r.error);
+    else load();
+  };
   const canDecide = !!appeal && appeal.status === 'pending' && (appeal.kind === 'listing' ? canDecideListing : appeal.kind === 'suspension' ? canDecideSuspension : canDecideBan);
 
   const send = async () => {
     if (!body.trim()) return;
     setSending(true);
     setError(null);
-    const r = await staffReply(id, body, internal);
+    stopTyping();
+    const r = await staffReply(id, body, internal || heldByOther);
     setSending(false);
     if (r.error) return setError(r.error);
     setBody('');
@@ -75,6 +92,11 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           <div className="mt-2 flex flex-wrap gap-2">
             <Badge label={c.status.replace('_', ' ')} tone={c.status === 'awaiting_staff' ? 'warning' : 'neutral'} />
             {user && user.account_status !== 'active' && <Badge label={user.account_status} tone="warning" />}
+            {c.live && <Badge label="Live chat" tone="accent" />}
+            {c.live || c.agent_id ? (
+              <Badge label={agent ? `Handled by ${agent.display_name}${agent.mine ? ' (you)' : agent.online ? '' : ' · away'}` : 'In the queue · nobody assigned'} tone={agent?.mine ? 'success' : agent ? 'neutral' : 'warning'} />
+            ) : null}
+            {rating && <Badge label={rating.up ? 'Rated 👍' : 'Rated 👎'} tone={rating.up ? 'success' : 'warning'} />}
             {listing && (
               <Link href={`/admin/listings/${listing.id}`}>
                 <Badge label={`Listing: ${listing.title} (${listing.status})`} tone="accent" />
@@ -83,9 +105,14 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           </div>
         </div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          {!closed && heldByOther && role === 'admin' && (
+            <Button size="sm" onClick={takeOver}>
+              Take over
+            </Button>
+          )}
           {!closed && c.status !== 'resolved' && (
             <Button variant="outline" size="sm" onClick={() => changeStatus('resolved')}>
-              Mark resolved
+              {c.live ? 'End chat' : 'Mark resolved'}
             </Button>
           )}
           {!closed && (
@@ -128,7 +155,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           {messages.map((m) => (
             <div key={m.id} className={`rounded-md p-3 text-sm ${m.internal ? 'border border-dashed border-warning bg-warning/10' : m.author_kind === 'user' ? 'bg-inputBackground' : m.author_kind === 'system' ? 'bg-transparent text-textMuted' : 'bg-primary/10'}`}>
               <p className="mb-1 text-xs font-medium text-textMuted">
-                {m.author_kind === 'user' ? user?.full_name ?? 'Seller' : m.author_kind === 'system' ? 'System' : `${m.staff_name ?? 'Staff'} (shown to seller as “Suuqiye Support Team”)`}
+                {m.author_kind === 'user' ? user?.full_name ?? 'Seller' : m.author_kind === 'system' ? 'System' : m.agent_name ? `${m.agent_name} (agent)` : `${m.staff_name ?? 'Staff'} (shown to seller as “Suuqiye Support Team”)`}
                 {m.internal && ' · internal note'} · {formatWhen(m.created_at)}
               </p>
               <p className="whitespace-pre-wrap break-words text-textPrimary">{m.body}</p>
@@ -137,14 +164,38 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
         </div>
       </Card>
 
+      {rating?.comment && (
+        <p className="mt-3 rounded-md bg-warning/10 p-3 text-sm text-textSecondary">
+          <span className="font-medium text-textPrimary">User feedback:</span> {rating.comment}
+        </p>
+      )}
+
+      {otherTyping && (
+        <div className="mt-3 flex items-center gap-2 text-sm text-textSecondary" role="status">
+          <span className="rounded-full bg-inputBackground px-3">
+            <TypingDots />
+          </span>
+          {user?.full_name ?? 'The user'} is typing…
+        </div>
+      )}
+
+      {!closed && heldByOther && (
+        <p className="mt-3 rounded-md bg-surface p-3 text-sm text-textSecondary shadow-sm">
+          This chat is handled by <strong>{agent?.display_name}</strong>. You can read it and add internal notes; only they can reply to the user{role === 'admin' ? ', or you can take it over' : ''}.
+        </p>
+      )}
+
       {!closed && (
         <div className="mt-4">
           <textarea
             value={body}
-            onChange={(e) => setBody(e.target.value)}
+            onChange={(e) => {
+              setBody(e.target.value);
+              if (c.live && !internal && !heldByOther) (e.target.value.trim() ? notifyTyping() : stopTyping());
+            }}
             rows={4}
             maxLength={4000}
-            placeholder={internal ? 'Internal note (the seller will not see this)' : 'Reply to the seller (sent as “Suuqiye Support Team”)'}
+            placeholder={internal || heldByOther ? 'Internal note (the user will not see this)' : c.live ? 'Reply to the user' : 'Reply to the seller (sent as “Suuqiye Support Team”)'}
             className="w-full rounded-md border border-border bg-inputBackground p-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
             aria-label="Reply"
           />
@@ -155,11 +206,11 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           )}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <label className="flex items-center gap-2 text-sm text-textSecondary">
-              <input type="checkbox" checked={internal} onChange={(e) => setInternal(e.target.checked)} />
+              <input type="checkbox" checked={internal || heldByOther} disabled={heldByOther} onChange={(e) => setInternal(e.target.checked)} />
               Internal note
             </label>
             <Button size="sm" loading={sending} disabled={!body.trim()} onClick={send}>
-              {internal ? 'Add note' : 'Send reply'}
+              {internal || heldByOther ? 'Add note' : 'Send reply'}
             </Button>
           </div>
         </div>

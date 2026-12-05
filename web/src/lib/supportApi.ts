@@ -27,6 +27,8 @@ export function friendlySupportError(message: string | undefined): string {
   if (/unique|duplicate|already.*pending/i.test(m)) return tx('You already have an appeal waiting for review.');
   if (/case is closed/i.test(m)) return tx('This case is closed. Please open a new one.');
   if (/10-2000/.test(m)) return tx('Please explain your appeal in at least 10 characters.');
+  if (/Invalid topic/i.test(m)) return tx('Please choose a topic.');
+  if (/once it has ended/i.test(m)) return tx('You can rate a chat once it has ended.');
   if (/1-4000/.test(m)) return tx('Messages must be between 1 and 4000 characters.');
   if (/sign in/i.test(m)) return tx('Please sign in to contact support.');
   return m || tx('Something went wrong. Please try again.');
@@ -107,4 +109,44 @@ export async function openAppeal(input: { kind: 'listing' | 'suspension' | 'ban'
 export async function withdrawAppeal(appealId: string): Promise<ActionResult<null>> {
   const { error } = await supabase.rpc('support_withdraw_appeal', { p_appeal_id: appealId });
   return error ? { ok: false, error: friendlySupportError(error.message) } : { ok: true, value: null };
+}
+
+// ── Live support (migration 0092) ─────────────────────────────────────────────────────────────────────────────
+// A user only ever learns an agent's chosen name and photo (plus an opaque id). Routing, assignment and who gets
+// notified are decided by the database; the app just starts a chat and shows who is on it.
+export type ChatTopic = 'account' | 'listing' | 'payment' | 'report' | 'other';
+export const CHAT_TOPICS: ChatTopic[] = ['account', 'listing', 'payment', 'report', 'other'];
+export type OnlineAgent = { id: string; name: string; avatarUrl: string | null };
+export type CaseAgent = OnlineAgent & { online: boolean; current: boolean };
+
+export async function fetchOnlineAgents(): Promise<OnlineAgent[]> {
+  const { data, error } = await supabase.rpc('support_online_agents');
+  if (error) return [];
+  return ((data ?? []) as any[]).map((r) => ({ id: r.agent_id, name: r.display_name, avatarUrl: r.avatar_url ?? null }));
+}
+
+export async function fetchCaseAgents(caseId: string): Promise<CaseAgent[]> {
+  const { data, error } = await supabase.rpc('support_case_agents', { p_case_id: caseId });
+  if (error) return [];
+  return ((data ?? []) as any[]).map((r) => ({ id: r.agent_id, name: r.display_name, avatarUrl: r.avatar_url ?? null, online: r.online === true, current: r.is_current === true }));
+}
+
+/** Ends chats the user abandoned (the server decides; calling it is always safe). */
+export async function expireIdleChats(): Promise<void> {
+  await supabase.rpc('support_expire_idle');
+}
+
+export async function startChat(input: { topic: ChatTopic; body: string; listingId?: string | null }): Promise<ActionResult<string>> {
+  const { data, error } = await supabase.rpc('support_start_chat', { p_topic: input.topic, p_body: input.body, p_listing_id: input.listingId ?? null });
+  return error ? { ok: false, error: friendlySupportError(error.message) } : { ok: true, value: data as string };
+}
+
+export async function rateCase(caseId: string, up: boolean, comment?: string): Promise<ActionResult<null>> {
+  const { error } = await supabase.rpc('support_rate_case', { p_case_id: caseId, p_up: up, p_comment: comment?.trim() || null });
+  return error ? { ok: false, error: friendlySupportError(error.message) } : { ok: true, value: null };
+}
+
+export async function fetchMyRating(caseId: string): Promise<{ up: boolean; comment: string | null } | null> {
+  const { data } = await supabase.from('support_ratings').select('up, comment').eq('case_id', caseId).maybeSingle();
+  return data ? { up: (data as any).up === true, comment: (data as any).comment ?? null } : null;
 }

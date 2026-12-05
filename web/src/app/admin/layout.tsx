@@ -6,6 +6,7 @@ import { notFound, usePathname } from 'next/navigation';
 import { useAuthStore } from '@/store/auth';
 import { getStaffRole, StaffRole, STAFF_CAN } from '@/services/admin';
 import { StaffRoleProvider } from '@/lib/staffRole';
+import { SupportAgentProvider } from '@/lib/supportAgent';
 import { adminGate } from '@/lib/adminGate';
 import { STOREFRONTS_ENABLED } from '@/lib/storefrontFlag';
 import { getStaffUnreadByType, markTypeRead, subscribeToNotifications } from '@/services/notifications';
@@ -138,6 +139,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   return (
     <StaffRoleProvider role={role}>
+      <SupportAgentProvider enabled={STAFF_CAN[role].has('support')}>
       <div className="mx-auto flex max-w-content flex-col gap-4 px-4 py-4 md:flex-row md:gap-6 md:px-6 md:py-8">
         {/* Phone and tablet: one compact bar with a hamburger that opens the whole menu (no sideways-sliding strip). */}
         <div className="relative md:hidden">
@@ -179,6 +181,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
         <main className="min-w-0 flex-1">{children}</main>
       </div>
+      </SupportAgentProvider>
     </StaffRoleProvider>
   );
 }

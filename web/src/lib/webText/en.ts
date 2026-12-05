@@ -91,6 +91,8 @@ const text: Record<string, unknown> = {
   "search": "Search",
   "sell": "Sell",
   "chats": "Chats",
+  "chatsUnread_one": "Chats, {{count}} unread message",
+  "chatsUnread_other": "Chats, {{count}} unread messages",
   "profile": "Profile"
  },
  "onboarding": {
@@ -2707,7 +2709,49 @@ const text: Record<string, unknown> = {
    "signOut": "Sign out",
    "continue": "Continue browsing"
   },
-  "teamLabel": "Suuqiye Support Team"
+  "teamLabel": "Suuqiye Support Team",
+  "live": {
+   "heroTitle": "Suuqiye Support",
+   "online": "Online now",
+   "onlineNames": "{{names}} is online",
+   "away": "We’re away right now",
+   "awayHint": "Leave a message. The first agent to come online will pick it up and reply here.",
+   "chatNow": "Chat with support",
+   "continueChat": "Continue your chat",
+   "leaveMessage": "Leave a message",
+   "topicTitle": "What do you need help with?",
+   "topics": {
+    "account": "My account",
+    "listing": "A listing",
+    "payment": "Boost or payment",
+    "report": "Report someone",
+    "other": "Something else"
+   },
+   "startPlaceholder": "Tell us what’s happening…",
+   "startSend": "Start chat",
+   "leaveSend": "Send message",
+   "agentOnline": "Online",
+   "agentAway": "Away",
+   "waiting": "Waiting for an agent",
+   "waitingHint": "You’re in the queue. We’ll notify you as soon as an agent joins.",
+   "connecting": "Connecting you to an agent…",
+   "typing": "{{name}} is typing…",
+   "supportBadge": "Support",
+   "ended": "This chat has ended",
+   "newChat": "Start a new chat",
+   "rateTitle": "How was {{name}}?",
+   "rateTitleTeam": "How was your chat?",
+   "rateUp": "Helpful",
+   "rateDown": "Not helpful",
+   "rateNote": "What went wrong? (optional)",
+   "rateSend": "Send feedback",
+   "rateThanks": "Thanks for your feedback!",
+   "pastChats": "Chats with support",
+   "noChats": "No chats yet. Tap “Chat with support” if you need a hand.",
+   "joinedBy": "Chatting with {{name}}",
+   "reply": "Write a message…",
+   "appeals": "Appeals and decisions"
+  }
  },
  "verification": {
   "status": {

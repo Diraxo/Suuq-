@@ -1,11 +1,14 @@
 'use client';
 
-import { use, useCallback, useEffect, useState } from 'react';
+import { use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Clock, Headphones, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Badge } from '@/components/Badge';
+import { AgentAvatar, TypingDots } from '@/components/support/AgentAvatar';
 import { useRequireAuthPage } from '@/hooks/useRequireAuthPage';
-import { CaseThread, fetchCaseThread, replyToCase, withdrawAppeal } from '@/lib/supportApi';
+import { CaseThread, expireIdleChats, fetchCaseThread, fetchMyRating, rateCase, replyToCase, withdrawAppeal } from '@/lib/supportApi';
+import { useCaseAgents, useSupportTyping } from '@/lib/useSupportLive';
 import { useModerationStore } from '@/store/moderation';
 import { canReply, SUPPORT_TEAM_LABEL } from '@/lib/moderationClient';
 import { formatRelativeTime } from '@/lib/time';
@@ -22,6 +25,10 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [rating, setRating] = useState<{ up: boolean; comment: string | null } | null | undefined>(undefined);
+  const [pendingDown, setPendingDown] = useState(false);
+  const [note, setNote] = useState('');
+  const endRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
     try {
@@ -33,20 +40,41 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
 
   // `nonce` changes when a support message arrives over Realtime, so replies from staff appear without a refresh.
   useEffect(() => {
-    if (authed) void load();
+    if (!authed) return;
+    void (async () => {
+      await expireIdleChats();
+      await load();
+    })();
   }, [authed, load, nonce]);
+
+  const live = thread?.case.live === true;
+  const open = thread ? canReply(thread.case) : false;
+  const agents = useCaseAgents(authed && live ? id : undefined, nonce);
+  const current = agents.find((a) => a.current) ?? null;
+  const lastStaff = useMemo(() => [...(thread?.messages ?? [])].reverse().find((m) => m.authorKind === 'staff' && m.agentId), [thread]);
+  const answeredBy = agents.find((a) => a.id === lastStaff?.agentId) ?? current;
+  const { otherTyping, notifyTyping, stopTyping } = useSupportTyping(authed && live && open ? id : undefined, 'user');
+
+  useEffect(() => {
+    if (!authed || !live || open || !thread) return;
+    void fetchMyRating(id).then(setRating);
+  }, [authed, live, open, thread, id]);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [thread?.messages.length, otherTyping]);
 
   if (!authed) return <div className="min-h-[50vh]" />;
   if (thread === undefined) return <p className="px-4 py-10 text-center text-sm text-textSecondary">{error ?? t('common.loading')}</p>;
   if (thread === null) return <p className="px-4 py-10 text-center text-sm text-textSecondary">{t('support.thread.notFound')}</p>;
 
   const { case: c, messages, appeal } = thread;
-  const open = canReply(c);
 
   const send = async () => {
     if (!body.trim() || busy) return;
     setBusy(true);
     setError(null);
+    stopTyping();
     const r = await replyToCase(id, body.trim());
     setBusy(false);
     if (!r.ok) return setError(r.error);
@@ -54,16 +82,44 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
     void load();
   };
 
+  const submitRating = async (up: boolean, comment?: string) => {
+    const r = await rateCase(id, up, comment);
+    if (!r.ok) return setError(r.error);
+    setRating({ up, comment: comment?.trim() || null });
+    setPendingDown(false);
+  };
+
+  const queued = live && open && !current;
+  const sub = !live ? null : !open ? t('support.live.ended') : current ? (current.online ? t('support.live.agentOnline') : t('support.live.agentAway')) : t('support.live.waiting');
+
   return (
     <div className="px-4 pt-4 md:px-6 md:pt-8">
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto flex max-w-2xl flex-col">
         <Link href="/support" className="mb-3 inline-block text-sm text-primary">
           {t('web.t.noticesSupport')}
         </Link>
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-lg font-bold text-textPrimary">{c.subject}</h1>
-          <Badge label={STATUS_LABEL[c.status] ? t.text(STATUS_LABEL[c.status]) : c.status} tone={c.status === 'awaiting_user' ? 'accent' : 'neutral'} />
-        </div>
+
+        {live ? (
+          <div className="flex items-center gap-3 border-b border-border pb-3">
+            {current ? (
+              <AgentAvatar name={current.name} url={current.avatarUrl} size={44} online={open ? current.online : null} />
+            ) : (
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primaryText">
+                <Headphones size={20} aria-hidden="true" />
+              </span>
+            )}
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-bold text-textPrimary">{current?.name ?? t('support.live.heroTitle')}</h1>
+              <p className={`text-sm ${current?.online && open ? 'text-success' : 'text-textSecondary'}`}>{current ? `${t('support.live.supportBadge')} · ${sub}` : sub}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-lg font-bold text-textPrimary">{c.subject}</h1>
+            <Badge label={STATUS_LABEL[c.status] ? t.text(STATUS_LABEL[c.status]) : c.status} tone={c.status === 'awaiting_user' ? 'accent' : 'neutral'} />
+          </div>
+        )}
+
         {appeal && (
           <p className="mt-1 text-sm text-textSecondary">
             {t('support.thread.appealStatus', { status: t(`web.m.appeal_${appeal.status}`, { defaultValue: appeal.status }) })}
@@ -85,36 +141,139 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           </p>
         )}
 
-        {c.status === 'awaiting_staff' && (
-          <p className="mt-3 rounded-md bg-surface p-3 text-sm text-textSecondary shadow-sm">
-            {t('web.m.thanksContacting', { team: SUPPORT_TEAM_LABEL })}
-          </p>
+        {!live && c.status === 'awaiting_staff' && (
+          <p className="mt-3 rounded-md bg-surface p-3 text-sm text-textSecondary shadow-sm">{t('web.m.thanksContacting', { team: SUPPORT_TEAM_LABEL })}</p>
         )}
 
-        <div className="mt-4 flex flex-col gap-3" aria-live="polite">
-          {messages.map((m) => (
-            <div key={m.id} className={`max-w-[85%] rounded-lg p-3 text-sm ${m.authorKind === 'user' ? 'self-end bg-primary text-primaryText' : m.authorKind === 'system' ? 'self-center bg-transparent text-xs text-textMuted' : 'self-start bg-surface shadow-sm'}`}>
-              {m.authorKind === 'staff' && <p className="mb-1 text-xs font-semibold text-primary">{SUPPORT_TEAM_LABEL}</p>}
-              {m.authorKind === 'user' && <p className="mb-1 text-xs font-semibold opacity-80">{t('common.you')}</p>}
-              <p className="whitespace-pre-wrap">{m.body}</p>
-              <p className="mt-1 text-[11px] opacity-70">{formatRelativeTime(new Date(m.createdAt).getTime())}</p>
+        <div className="mt-4 flex flex-col gap-1" aria-live="polite">
+          {messages.map((m, i) => {
+            if (m.authorKind === 'system') {
+              return (
+                <p key={m.id} className="my-1 self-center rounded-full bg-surface px-3 py-1.5 text-center text-xs text-textSecondary">
+                  {m.body}
+                </p>
+              );
+            }
+            const mine = m.authorKind === 'user';
+            const prev = messages[i - 1];
+            const first = !prev || prev.authorKind !== m.authorKind || prev.agentId !== m.agentId;
+            const agent = agents.find((a) => a.id === m.agentId) ?? null;
+            return (
+              <div key={m.id} className={`flex max-w-[86%] items-end gap-2 ${mine ? 'self-end' : 'self-start'} ${first ? 'mt-2' : ''}`}>
+                {!mine && (first ? <AgentAvatar name={agent?.name ?? SUPPORT_TEAM_LABEL} url={agent?.avatarUrl} size={28} /> : <span className="w-7 shrink-0" />)}
+                <div className="min-w-0">
+                  {!mine && first && <p className="mb-0.5 ml-1 text-[11px] text-textMuted">{agent?.name ?? SUPPORT_TEAM_LABEL}</p>}
+                  <div className={`rounded-[20px] px-3.5 py-2 text-sm ${mine ? 'rounded-br-md bg-primary text-primaryText' : 'rounded-bl-md bg-surface text-textPrimary shadow-sm'}`}>
+                    <p className="whitespace-pre-wrap break-words">{m.body}</p>
+                    <p className="mt-0.5 text-right text-[11px] opacity-70">{formatRelativeTime(new Date(m.createdAt).getTime())}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          {otherTyping && (
+            <div className="mt-1 flex items-end gap-2 self-start" role="status" aria-label={t('support.live.typing', { name: current?.name ?? SUPPORT_TEAM_LABEL })}>
+              <AgentAvatar name={current?.name ?? SUPPORT_TEAM_LABEL} url={current?.avatarUrl} size={28} />
+              <div className="rounded-[20px] rounded-bl-md bg-surface px-3 shadow-sm">
+                <TypingDots />
+              </div>
             </div>
-          ))}
+          )}
+          <div ref={endRef} />
         </div>
 
+        {queued && (
+          <div className="mt-3 flex items-center gap-3 rounded-lg bg-surface p-3 shadow-sm">
+            <Clock size={22} className="shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-medium text-textPrimary">{t('support.live.waiting')}</p>
+              <p className="text-sm text-textSecondary">{t('support.live.waitingHint')}</p>
+            </div>
+          </div>
+        )}
+
         {open ? (
-          <div className="mt-4">
-            <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} maxLength={4000} placeholder={t('support.thread.reply')} aria-label={t('chat.reply')} className="w-full rounded-md border border-border bg-inputBackground p-3 text-sm outline-none focus:border-primary" />
+          <div className="sticky bottom-20 mt-4 bg-background pb-2 md:bottom-0">
             {error && (
-              <p className="mt-1 text-sm text-error" role="alert">
+              <p className="mb-1 text-sm text-error" role="alert">
                 {t.text(error)}
               </p>
             )}
-            <div className="mt-2 flex justify-end">
-              <Button size="sm" loading={busy} disabled={!body.trim()} onClick={send}>
-                {t('common.send')}
-              </Button>
+            <div className="flex items-end gap-2">
+              <textarea
+                value={body}
+                onChange={(e) => {
+                  setBody(e.target.value);
+                  if (live) (e.target.value.trim() ? notifyTyping() : stopTyping());
+                }}
+                onBlur={() => live && stopTyping()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    void send();
+                  }
+                }}
+                rows={1}
+                maxLength={4000}
+                placeholder={live ? t('support.live.reply') : t('support.thread.reply')}
+                aria-label={t('chat.reply')}
+                className="max-h-36 min-h-[46px] flex-1 resize-none rounded-3xl border border-transparent bg-inputBackground px-4 py-3 text-base outline-none focus:border-primary md:text-sm"
+              />
+              <button
+                type="button"
+                onClick={send}
+                disabled={!body.trim() || busy}
+                aria-label={t('support.thread.send')}
+                className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-primary text-primaryText transition-opacity disabled:bg-inputBackground disabled:text-textMuted"
+              >
+                <Send size={18} aria-hidden="true" />
+              </button>
             </div>
+          </div>
+        ) : live ? (
+          <div className="mt-6 flex flex-col gap-3">
+            {rating === undefined ? null : rating ? (
+              <p className="text-center text-sm font-medium text-textPrimary">{t('support.live.rateThanks')}</p>
+            ) : lastStaff ? (
+              <div className="rounded-2xl bg-surface p-4 shadow-sm">
+                <p className="text-center text-base font-bold text-textPrimary">{answeredBy ? t('support.live.rateTitle', { name: answeredBy.name }) : t('support.live.rateTitleTeam')}</p>
+                {pendingDown ? (
+                  <div className="mt-3 flex flex-col gap-2">
+                    <textarea
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      rows={3}
+                      maxLength={500}
+                      placeholder={t('support.live.rateNote')}
+                      aria-label={t('support.live.rateNote')}
+                      className="w-full rounded-lg border border-border bg-inputBackground p-3 text-base outline-none focus:border-primary md:text-sm"
+                    />
+                    <Button fullWidth onClick={() => submitRating(false, note)}>
+                      {t('support.live.rateSend')}
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    <button type="button" onClick={() => submitRating(true)} className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-background py-4 text-sm text-textSecondary transition-colors hover:bg-inputBackground">
+                      <ThumbsUp size={26} className="text-success" aria-hidden="true" />
+                      {t('support.live.rateUp')}
+                    </button>
+                    <button type="button" onClick={() => setPendingDown(true)} className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-background py-4 text-sm text-textSecondary transition-colors hover:bg-inputBackground">
+                      <ThumbsDown size={26} className="text-error" aria-hidden="true" />
+                      {t('support.live.rateDown')}
+                    </button>
+                  </div>
+                )}
+                {error && (
+                  <p className="mt-2 text-center text-sm text-error" role="alert">
+                    {t.text(error)}
+                  </p>
+                )}
+              </div>
+            ) : null}
+            <Link href="/support/new" className="rounded-full border border-primary py-3 text-center text-sm font-semibold text-primary">
+              {t('support.live.newChat')}
+            </Link>
           </div>
         ) : (
           <p className="mt-6 text-center text-sm text-textMuted">
