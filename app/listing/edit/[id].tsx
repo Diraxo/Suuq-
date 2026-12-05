@@ -24,7 +24,7 @@ import { regionForCity, useLocationsStore } from '@/store/locations';
 import { effectiveFor, findByName } from '@/lib/locationTree';
 import { currencyLabel } from '@/lib/currency';
 import { activeDiscount } from '@/lib/discount';
-import { getCategoryFields, visibleFields } from '@/data/categoryFields';
+import { getCategoryFields, normalizeLegacyValues, visibleFields, withStoredValues } from '@/data/categoryFields';
 import { categoryLabel, subcategoryLabel } from '@/data/categoryNames';
 import { localizeSellError, groupBySection, sectionText } from '@/lib/sellText';
 import { amountInputToDigits, formatAmountInput, isContactPrice, publishedPrice } from '@/data/serviceConfig';
@@ -152,7 +152,7 @@ function EditListingForm({ original }: { original: Listing }) {
     const base = pickedCurrencies ?? (node ? effectiveFor(locIndex, node.id).currencies : []);
     return Array.from(new Set([...base, original.currency ?? currency]));
   }, [locIndex, city, pickedCurrencies, original.currency, currency]);
-  const [attributes, setAttributes] = useState<Record<string, string>>(original?.attributes ?? {});
+  const [attributes, setAttributes] = useState<Record<string, string>>(normalizeLegacyValues(getCategoryFields(original?.category ?? '', original?.subcategory), original?.attributes) ?? {});
   const [features, setFeatures] = useState<string[]>(original?.features ?? []);
   const [sellerNotes, setSellerNotes] = useState((original?.sellerNotes ?? []).join('\n'));
   const [saving, setSaving] = useState(false);
@@ -167,7 +167,7 @@ function EditListingForm({ original }: { original: Listing }) {
   const [categoryModalParent, setCategoryModalParent] = useState<string | null>(null);
 
   const activeCategory = categories.find((c) => c.id === category);
-  const allFields = getCategoryFields(category, subcategory);
+  const allFields = withStoredValues(getCategoryFields(category, subcategory), original?.attributes);
   // Questions that only apply to rentals (or sales) show once that answer is chosen.
   const extraFields = visibleFields(allFields, attributes);
   // Only the conditions that fit this category — plus the one the listing already has, so editing never forces a change.

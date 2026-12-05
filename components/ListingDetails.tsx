@@ -28,7 +28,7 @@ function FactTiles({ facts }: { facts: ListingDetail['facts'] }) {
             <Text variant="bodyMedium" numberOfLines={2}>
               {f.value}
             </Text>
-            <Text variant="tiny" color="muted" numberOfLines={1}>
+            <Text variant="tiny" color="muted" numberOfLines={2}>
               {f.label}
             </Text>
           </View>

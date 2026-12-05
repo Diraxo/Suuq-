@@ -19,6 +19,9 @@ export type CatalogSet = {
   models: Record<string, string[]>;
 };
 
+// Brand-only helper for the sets below: every brand is listed, the model stays a plain choice/typed field.
+const brandOnly = (names: string[]): Record<string, string[]> => Object.fromEntries(names.map((b) => [b, [] as string[]]));
+
 export const CATALOGS: Record<string, CatalogSet> = {
   // Cars and SUVs share one set: many models (RAV4, Prado, X-Trail) are sold under both subcategories.
   cars: {
@@ -155,6 +158,17 @@ export const CATALOGS: Record<string, CatalogSet> = {
       Google: ['Pixel 10 Pro XL', 'Pixel 10 Pro', 'Pixel 10', 'Pixel 9 Pro XL', 'Pixel 9 Pro', 'Pixel 9', 'Pixel 9a', 'Pixel 8 Pro', 'Pixel 8', 'Pixel 7', 'Pixel 6a', 'Pixel 6'],
       OnePlus: ['13', '12', '11', 'Nord CE 3', 'Nord N30'],
       Motorola: ['Moto G84', 'Moto G54', 'Moto G24', 'Edge 40'],
+      Honor: [],
+      ZTE: [],
+      Sony: [],
+      Asus: [],
+      Lenovo: [],
+      Alcatel: [],
+      Nothing: [],
+      Sharp: [],
+      Oukitel: [],
+      Ulefone: [],
+      Doogee: [],
     },
   },
 
@@ -307,6 +321,120 @@ export const CATALOGS: Record<string, CatalogSet> = {
       ['Giant', 'Trek', 'Specialized', 'Scott', 'Cannondale', 'Merida', 'Bianchi', 'Cube', 'Decathlon', 'Raleigh', 'Hero', 'Phoenix', 'Avon', 'Atlas', 'Bergamont', 'Xiaomi', 'Generic / No brand'].map((b) => [b, [] as string[]])
     ),
   },
+
+  // ───────── Added with the marketplace category expansion (brand-only unless noted) ─────────
+  shoes: {
+    popular: ['Nike', 'Adidas', 'Puma', 'Bata', 'Skechers', 'New Balance', 'Clarks', 'Generic / No brand'],
+    models: brandOnly(['Nike', 'Adidas', 'Puma', 'Reebok', 'Bata', 'Skechers', 'New Balance', 'Converse', 'Vans', 'Fila', 'Under Armour', 'Asics', 'Clarks', 'Timberland', 'Crocs', 'Hush Puppies', 'Dr. Martens', 'Lacoste', 'Tommy Hilfiger', 'Gucci', 'Louis Vuitton', 'Aldo', 'Zara', 'Decathlon', 'Generic / No brand']),
+  },
+  watches: {
+    popular: ['Casio', 'Rolex', 'Citizen', 'Seiko', 'Apple', 'Samsung', 'Rado', 'Generic / No brand'],
+    models: brandOnly(['Casio', 'G-Shock', 'Rolex', 'Omega', 'Citizen', 'Seiko', 'Orient', 'Tissot', 'Rado', 'Swatch', 'Fossil', 'Michael Kors', 'Tommy Hilfiger', 'Guess', 'Armani', 'Diesel', 'Naviforce', 'Curren', 'Skmei', 'Apple', 'Samsung', 'Huawei', 'Xiaomi', 'Garmin', 'Fitbit', 'Amazfit', 'Generic / No brand']),
+  },
+  beautyBrands: {
+    popular: ['Nivea', 'Vaseline', 'Dove', 'L\'Oreal', 'Maybelline', 'Garnier', 'Ponds', 'Generic / No brand'],
+    models: brandOnly(['Nivea', 'Vaseline', 'Dove', 'L\'Oreal', 'Maybelline', 'Garnier', 'Ponds', 'Olay', 'Neutrogena', 'Cetaphil', 'CeraVe', 'The Ordinary', 'Aveeno', 'Fair & Lovely / Glow & Lovely', 'Clean & Clear', 'Palmer\'s', 'Shea Moisture', 'Cantu', 'Pantene', 'Head & Shoulders', 'Sunsilk', 'TRESemmé', 'Black Opal', 'MAC', 'NYX', 'Revlon', 'Max Factor', 'Rimmel', 'Flormar', 'Huda Beauty', 'Fenty Beauty', 'Kylie Cosmetics', 'Lancôme', 'Estée Lauder', 'Dior', 'Chanel', 'Gucci', 'Versace', 'Yves Saint Laurent', 'Paco Rabanne', 'Giorgio Armani', 'Hugo Boss', 'Calvin Klein', 'Davidoff', 'Lattafa', 'Rasasi', 'Ajmal', 'Swiss Arabian', 'Arabian Oud', 'Al Haramain', 'Afnan', 'Armaf', 'Axe', 'Rexona', 'Gillette', 'Philips', 'Braun', 'Wahl', 'Colgate', 'Oral-B', 'Sensodyne', 'Signal', 'Always', 'Kotex', 'Pampers', 'Generic / No brand']),
+  },
+  fitness: {
+    popular: ['Life Fitness', 'Technogym', 'Kettler', 'Bodytone', 'Everlast', 'Decathlon', 'Generic / No brand'],
+    models: brandOnly(['Life Fitness', 'Technogym', 'Kettler', 'Bodytone', 'Precor', 'Cybex', 'NordicTrack', 'Horizon', 'Sole', 'Bowflex', 'Everlast', 'Decathlon', 'Domyos', 'Adidas', 'Nike', 'Reebok', 'Yonex', 'Spalding', 'Wilson', 'Molten', 'Mikasa', 'Generic / No brand']),
+  },
+  sportsWear: {
+    popular: ['Nike', 'Adidas', 'Puma', 'Under Armour', 'Reebok', 'Umbro', 'Decathlon', 'Generic / No brand'],
+    models: brandOnly(['Nike', 'Adidas', 'Puma', 'Under Armour', 'Reebok', 'New Balance', 'Umbro', 'Kappa', 'Lotto', 'Joma', 'Asics', 'Fila', 'Speedo', 'Arena', 'Decathlon', 'Domyos', 'Everlast', 'Generic / No brand']),
+  },
+  appliances: {
+    popular: ['LG', 'Samsung', 'Hisense', 'TCL', 'Midea', 'Haier', 'Bosch', 'Generic / No brand'],
+    models: brandOnly(['LG', 'Samsung', 'Hisense', 'TCL', 'Midea', 'Haier', 'Hotpoint', 'Ariston', 'Indesit', 'Beko', 'Bosch', 'Siemens', 'Whirlpool', 'Electrolux', 'Panasonic', 'Sharp', 'Toshiba', 'Daikin', 'Gree', 'Carrier', 'Mitsubishi Electric', 'Nasco', 'Von', 'Ramtons', 'Sayona', 'Kenwood', 'Philips', 'Tefal', 'Moulinex', 'Black+Decker', 'Binatone', 'Geepas', 'Sonashi', 'Mika', 'Sanford', 'Olsenmark', 'Vitron', 'Xiaomi', 'Dyson', 'Karcher', 'Zanussi', 'Ferre', 'Generic / No brand']),
+  },
+  tools: {
+    popular: ['Bosch', 'Makita', 'DeWalt', 'Stanley', 'Total', 'Ingco', 'Black+Decker', 'Generic / No brand'],
+    models: brandOnly(['Bosch', 'Makita', 'DeWalt', 'Stanley', 'Total', 'Ingco', 'Black+Decker', 'Milwaukee', 'Hilti', 'Hikoki / Hitachi', 'Metabo', 'Einhell', 'Ryobi', 'Kawasaki', 'Stihl', 'Honda', 'Lincoln Electric', 'ESAB', 'Fluke', 'Kreator', 'Tolsen', 'Crown', 'Worx', 'Dongcheng', 'Generic / No brand']),
+  },
+  paints: {
+    popular: ['Sadolin', 'Crown', 'Dulux', 'Berger', 'Jotun', 'Generic / No brand'],
+    models: brandOnly(['Sadolin', 'Crown', 'Dulux', 'Berger', 'Jotun', 'Nippon', 'Sika', 'Hempel', 'Sayerlack', 'Kansai Plascon', 'Duracoat', 'Sherwin-Williams', 'Generic / No brand']),
+  },
+  pumps: {
+    popular: ['Pedrollo', 'Grundfos', 'DAB', 'Lorentz', 'Total', 'Ingco', 'Generic / No brand'],
+    models: brandOnly(['Pedrollo', 'Grundfos', 'DAB', 'Lorentz', 'Lowara', 'Wilo', 'Davey', 'Total', 'Ingco', 'Kirloskar', 'Crompton', 'Honda', 'Kawasaki', 'Yamaha', 'Rotoplas', 'Sintex', 'Generic / No brand']),
+  },
+  locks: {
+    popular: ['Yale', 'Kale', 'Dorma', 'Union', 'Generic / No brand'],
+    models: brandOnly(['Yale', 'Kale', 'Dorma', 'Union', 'Mul-T-Lock', 'Abus', 'Assa Abloy', 'Samsung', 'Hikvision', 'Zkteco', 'Generic / No brand']),
+  },
+  lighting: {
+    popular: ['Philips', 'Osram', 'Ledvance', 'Panasonic', 'Generic / No brand'],
+    models: brandOnly(['Philips', 'Osram', 'Ledvance', 'Panasonic', 'Eaton', 'Schneider Electric', 'Legrand', 'Opple', 'Xiaomi', 'Geepas', 'Olsenmark', 'Sanford', 'Vitron', 'Generic / No brand']),
+  },
+  electrical: {
+    popular: ['Schneider Electric', 'Legrand', 'ABB', 'Siemens', 'Eaton', 'Generic / No brand'],
+    models: brandOnly(['Schneider Electric', 'Legrand', 'ABB', 'Siemens', 'Eaton', 'Hager', 'Chint', 'Delixi', 'Mitsubishi Electric', 'Clipsal', 'Philips', 'Ritar', 'Elsewedy', 'Ducab', 'Prysmian', 'Southwire', 'Nexans', 'Generic / No brand']),
+  },
+  generators: {
+    popular: ['Perkins', 'Cummins', 'Honda', 'Yamaha', 'Kipor', 'FG Wilson', 'Generic / No brand'],
+    models: brandOnly(['Perkins', 'Cummins', 'Honda', 'Yamaha', 'Kipor', 'FG Wilson', 'Lister Petter', 'Caterpillar', 'Mitsubishi', 'Doosan', 'Volvo Penta', 'Kohler', 'SDMO', 'Atlas Copco', 'Generac', 'Ruixing', 'Weichai', 'Yanmar', 'Kubota', 'Elemax', 'Sumec Firman', 'Tiger', 'Total', 'Ingco', 'Hyundai', 'Generic / No brand']),
+  },
+  solarPower: {
+    popular: ['Jinko', 'Canadian Solar', 'Trina', 'LONGi', 'Growatt', 'Deye', 'Felicity', 'Must', 'Generic / No brand'],
+    models: brandOnly(['Jinko', 'Canadian Solar', 'Trina', 'LONGi', 'JA Solar', 'Risen', 'Growatt', 'Deye', 'Felicity', 'Must', 'Victron', 'Huawei', 'SMA', 'Fronius', 'Sungrow', 'Luminous', 'Anern', 'Pylontech', 'Tesla', 'Exide', 'Yuasa', 'Lead-acid (generic)', 'Lithium (generic)', 'Genius', 'Sukam', 'APC', 'Mercury', 'Generic / No brand']),
+  },
+  farm: {
+    popular: ['John Deere', 'Massey Ferguson', 'New Holland', 'Kubota', 'Mahindra', 'Generic / No brand'],
+    models: brandOnly(['John Deere', 'Massey Ferguson', 'New Holland', 'Kubota', 'Mahindra', 'Fiat / Fiatagri', 'Landini', 'Ford', 'Yanmar', 'Claas', 'Case IH', 'Sonalika', 'Swaraj', 'Shaktiman', 'Belarus', 'Foton', 'YTO', 'Generic / No brand']),
+  },
+  heavyMachinery: {
+    popular: ['Caterpillar', 'Komatsu', 'JCB', 'Hitachi', 'Volvo', 'Hyundai', 'Sany', 'XCMG', 'Generic / No brand'],
+    models: brandOnly(['Caterpillar', 'Komatsu', 'JCB', 'Hitachi', 'Volvo', 'Hyundai', 'Doosan', 'Sany', 'XCMG', 'Liugong', 'Zoomlion', 'SDLG', 'Case', 'New Holland', 'Bobcat', 'Kubota', 'Toyota', 'Hyster', 'Bomag', 'Dynapac', 'Terex', 'Generic / No brand']),
+  },
+  tires: {
+    popular: ['Michelin', 'Bridgestone', 'Goodyear', 'Dunlop', 'Yokohama', 'Hankook', 'Generic / No brand'],
+    models: brandOnly(['Michelin', 'Bridgestone', 'Goodyear', 'Pirelli', 'Continental', 'Dunlop', 'Yokohama', 'Hankook', 'Toyo', 'Kumho', 'Maxxis', 'Falken', 'Linglong', 'Triangle', 'Double Coin', 'Sailun', 'Westlake', 'Roadstone / Nexen', 'Apollo', 'MRF', 'CEAT', 'Generic / No brand']),
+  },
+  carBatteries: {
+    popular: ['Exide', 'Yuasa', 'Bosch', 'Varta', 'Panasonic', 'Generic / No brand'],
+    models: brandOnly(['Exide', 'Yuasa', 'Bosch', 'Varta', 'Panasonic', 'Amaron', 'Luminous', 'Chloride', 'Rocket', 'Tudor', 'Banner', 'Odyssey', 'Delkor', 'Generic / No brand']),
+  },
+  carAudio: {
+    popular: ['Pioneer', 'Kenwood', 'JVC', 'Sony', 'JBL', 'Alpine', 'Generic / No brand'],
+    models: brandOnly(['Pioneer', 'Kenwood', 'JVC', 'Sony', 'JBL', 'Alpine', 'Blaupunkt', 'Panasonic', 'Boss Audio', 'Clarion', 'Hertz', 'Focal', 'Rockford Fosgate', 'Generic / No brand']),
+  },
+  scooters: {
+    popular: ['Honda', 'Yamaha', 'Vespa', 'Bajaj', 'TVS', 'Yadea', 'Generic / No brand'],
+    models: brandOnly(['Honda', 'Yamaha', 'Vespa', 'Piaggio', 'Suzuki', 'Bajaj', 'TVS', 'Hero', 'Kymco', 'SYM', 'Yadea', 'NIU', 'Segway', 'Xiaomi', 'Ninebot', 'Sunra', 'Ather', 'Generic / No brand']),
+  },
+  chargers: {
+    popular: ['Anker', 'Baseus', 'Ugreen', 'Oraimo', 'Samsung', 'Apple', 'Generic / No brand'],
+    models: brandOnly(['Anker', 'Baseus', 'Ugreen', 'Oraimo', 'Samsung', 'Apple', 'Xiaomi', 'Huawei', 'Belkin', 'Aukey', 'Romoss', 'Tecno', 'Infinix', 'Itel', 'Vention', 'Mi', 'Generic / No brand']),
+  },
+  storage: {
+    popular: ['SanDisk', 'Kingston', 'Samsung', 'Western Digital', 'Seagate', 'Generic / No brand'],
+    models: brandOnly(['SanDisk', 'Kingston', 'Samsung', 'Western Digital', 'Seagate', 'Transcend', 'Lexar', 'Toshiba', 'Verbatim', 'HP', 'Crucial', 'ADATA', 'Silicon Power', 'Generic / No brand']),
+  },
+  wearables: {
+    popular: ['Apple', 'Samsung', 'Huawei', 'Xiaomi', 'Amazfit', 'Garmin', 'Generic / No brand'],
+    models: brandOnly(['Apple', 'Samsung', 'Huawei', 'Xiaomi', 'Amazfit', 'Garmin', 'Fitbit', 'Oraimo', 'Honor', 'Oppo', 'Realme', 'Haylou', 'Soundpeats', 'Fossil', 'Polar', 'Suunto', 'Generic / No brand']),
+  },
+  projectors: {
+    popular: ['Epson', 'BenQ', 'Optoma', 'ViewSonic', 'Acer', 'Sony', 'Generic / No brand'],
+    models: brandOnly(['Epson', 'BenQ', 'Optoma', 'ViewSonic', 'Acer', 'Sony', 'LG', 'Samsung', 'Xiaomi', 'Anker / Nebula', 'Hisense', 'Panasonic', 'NEC', 'Casio', 'XGIMI', 'Wanbo', 'Generic / No brand']),
+  },
+  otherElectronics: {
+    popular: ['DJI', 'Sony', 'Samsung', 'Xiaomi', 'Casio', 'Generic / No brand'],
+    models: brandOnly(['DJI', 'Sony', 'Samsung', 'Xiaomi', 'Casio', 'Amazon (Kindle)', 'Motorola', 'Baofeng', 'Yamaha', 'Roland', 'Korg', 'Philips', 'LG', 'Canon', 'Generic / No brand']),
+  },
+  kitchenBrands: {
+    popular: ['Tefal', 'Pyrex', 'Prestige', 'Hascevher', 'Generic / No brand'],
+    models: brandOnly(['Tefal', 'Pyrex', 'Prestige', 'Tramontina', 'Lock & Lock', 'Luminarc', 'Rosle', 'Bergner', 'Neoflam', 'Silit', 'Zwilling', 'Hascevher', 'Kenwood', 'Black+Decker', 'Philips', 'Generic / No brand']),
+  },
+  babyBrands: {
+    popular: ['Pampers', 'Chicco', 'Philips Avent', 'Johnson\'s', 'Generic / No brand'],
+    models: brandOnly(['Pampers', 'Huggies', 'Molfix', 'Chicco', 'Philips Avent', 'Tommee Tippee', 'MAM', 'Pigeon', 'Johnson\'s', 'Fisher-Price', 'Graco', 'Joie', 'Cybex', 'Mothercare', 'Nuk', 'Generic / No brand']),
+  },
+  phoneAccessories: {
+    popular: ['Anker', 'Baseus', 'Oraimo', 'Samsung', 'Apple', 'Generic / No brand'],
+    models: brandOnly(['Anker', 'Baseus', 'Ugreen', 'Oraimo', 'Samsung', 'Apple', 'Xiaomi', 'Huawei', 'JBL', 'Sony', 'Belkin', 'Spigen', 'OtterBox', 'Tecno', 'Infinix', 'Itel', 'Generic / No brand']),
+  },
 };
 
 /** Which catalog set serves which category/subcategory scope (same scope keys as categoryFields). */
@@ -330,6 +458,82 @@ export const CATALOG_SCOPES: Record<string, string> = {
   'sports/Bicycles': 'bicycles',
   'electronics/Tablets': 'tablets',
   'electronics/TVs': 'tvs',
+  'fashion/Shoes': 'shoes',
+  'fashion/Watches': 'watches',
+  'fashion/Sportswear': 'sportsWear',
+  'beauty/Skincare': 'beautyBrands',
+  'beauty/Makeup': 'beautyBrands',
+  'beauty/Haircare': 'beautyBrands',
+  'beauty/Fragrances': 'beautyBrands',
+  'beauty/Nails': 'beautyBrands',
+  'beauty/Traditional & Henna': 'beautyBrands',
+  "beauty/Men's Grooming & Shaving": 'beautyBrands',
+  'beauty/Bath & Body': 'beautyBrands',
+  'beauty/Oral Care': 'beautyBrands',
+  'beauty/Personal Hygiene': 'beautyBrands',
+  'beauty/Beauty Tools & Devices': 'beautyBrands',
+  'sports/Fitness Equipment': 'fitness',
+  'sports/Gym Machines': 'fitness',
+  'sports/Weights & Dumbbells': 'fitness',
+  'sports/Boxing & Martial Arts': 'fitness',
+  'sports/Yoga & Exercise Accessories': 'fitness',
+  'sports/Swimming': 'sportsWear',
+  'sports/Running & Athletics': 'sportsWear',
+  'sports/Outdoor & Camping': 'fitness',
+  'kitchen/Appliances': 'appliances',
+  'kitchen/Cookware': 'kitchenBrands',
+  'kitchen/Utensils': 'kitchenBrands',
+  'kitchen/Storage': 'kitchenBrands',
+  'kitchen/Bakeware': 'kitchenBrands',
+  'appliances/Refrigerators & Freezers': 'appliances',
+  'appliances/Washing Machines & Dryers': 'appliances',
+  'appliances/Air Conditioners': 'appliances',
+  'appliances/Fans & Heaters': 'appliances',
+  'appliances/Water Dispensers & Heaters': 'appliances',
+  'appliances/Cookers & Ovens': 'appliances',
+  'appliances/Microwaves': 'appliances',
+  'appliances/Blenders & Mixers': 'appliances',
+  'appliances/Kettles, Coffee & Rice Cookers': 'appliances',
+  'appliances/Vacuum Cleaners & Irons': 'appliances',
+  'appliances/Other Home Appliances': 'appliances',
+  'construction/Tools & Equipment': 'tools',
+  'construction/Hand Tools': 'tools',
+  'construction/Power Tools': 'tools',
+  'construction/Measuring & Testing Tools': 'tools',
+  'construction/Welding & Workshop Equipment': 'tools',
+  'construction/Paints & Coatings': 'paints',
+  'construction/Water Pumps & Tanks': 'pumps',
+  'construction/Locks & Door Hardware': 'locks',
+  'construction/Construction Machinery': 'heavyMachinery',
+  'electrical/Light Bulbs & LED Lights': 'lighting',
+  'electrical/Chandeliers & Ceiling Lights': 'lighting',
+  'electrical/Indoor Lighting': 'lighting',
+  'electrical/Outdoor & Street Lighting': 'lighting',
+  'electrical/Cables & Wires': 'electrical',
+  'electrical/Switches & Sockets': 'electrical',
+  'electrical/Circuit Breakers & Distribution Boards': 'electrical',
+  'electrical/Transformers & Voltage Regulators': 'electrical',
+  'electrical/Other Electrical Equipment': 'electrical',
+  'business/Generators': 'generators',
+  'business/Solar & Power Backup': 'solarPower',
+  'agriculture/Farm Equipment': 'farm',
+  'agriculture/Tractors': 'farm',
+  'vehicles/Pickups & Vans': 'trucks',
+  'vehicles/Scooters & Electric Bikes': 'scooters',
+  'vehicles/Tires & Wheels': 'tires',
+  'vehicles/Car Batteries': 'carBatteries',
+  'vehicles/Car Electronics & Audio': 'carAudio',
+  'electronics/Smart Watches & Wearables': 'wearables',
+  'electronics/Projectors': 'projectors',
+  'electronics/Chargers, Cables & Power Banks': 'chargers',
+  'electronics/Storage Devices': 'storage',
+  'electronics/Other Electronics': 'otherElectronics',
+  'phones/Accessories': 'phoneAccessories',
+  'baby/Baby Gear': 'babyBrands',
+  'baby/Toys': 'babyBrands',
+  'baby/Feeding': 'babyBrands',
+  'baby/Baby Safety': 'babyBrands',
+  'baby/Diapers & Baby Care': 'babyBrands',
 };
 
 /** A picker field's link to its catalog. `role: 'model'` fields list the models of whatever brand is chosen in the `brand` field. */

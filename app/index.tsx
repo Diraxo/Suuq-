@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { Image } from 'expo-image';
 import { Redirect } from 'expo-router';
@@ -24,6 +24,8 @@ import { useAuthStore } from '@/store/auth';
 import { useLanguageStore } from '@/store/language';
 import { useAppUpdateStatus } from '@/store/appUpdate';
 import { ONBOARDED_KEY } from '@/data/onboarding';
+import { homeFeed } from '@/store/homeFeed';
+import { coversSettled, feedSettled, startHomeWarmup } from '@/lib/homeWarmup';
 
 // Total time the animated splash stays on screen before navigating away,
 // even if auth/onboarding state resolves sooner — gives the logo/glow/name
@@ -131,6 +133,11 @@ function OrbitIcon({ item, index }: { item: (typeof ORBIT_ITEMS)[number]; index:
 }
 
 const SPLASH_HANDOFF_FALLBACK_MS = 1500;
+// Hard ceiling on how long the splash waits for Home's first page and covers. Past it the app opens anyway
+// (slow/offline network) and Home shows its own loading/retry state — the splash can never hang on the network.
+const WARMUP_CAP_MS = 5000;
+// How often the splash re-checks whether the first covers have finished downloading.
+const COVER_POLL_MS = 150;
 
 export default function Splash() {
   const { spacing } = useTheme();
@@ -145,6 +152,11 @@ export default function Splash() {
   // plays with glyphs already drawn (no blank chips). The fonts are bundled, so
   // this resolves in milliseconds and never gates the splash timer or navigation;
   // on a load error the chips mount anyway rather than leaving the ring empty.
+  // Home's first page + first covers are fetched while the splash plays (lib/homeWarmup.ts), so Home opens filled in.
+  // Subscribing re-renders when the feed changes; the poll below catches cover downloads finishing (no event for those).
+  useSyncExternalStore(homeFeed.subscribe, homeFeed.getState, homeFeed.getState);
+  const [, setPoll] = useState(0);
+  const [warmupCapped, setWarmupCapped] = useState(false);
   const [fontsLoaded, fontError] = useFonts({ ...Ionicons.font, ...MaterialCommunityIcons.font });
 
   // The logo starts fully visible at its final size/opacity (matching the
@@ -164,6 +176,9 @@ export default function Splash() {
     // wait (the native splash shows the same logo, so nothing visibly changes) instead of holding the app on it until _layout's 6 s failsafe.
     const handoffFallback = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), SPLASH_HANDOFF_FALLBACK_MS);
     const t = setTimeout(() => setMinDelayDone(true), MIN_SPLASH_MS);
+    startHomeWarmup();
+    const cap = setTimeout(() => setWarmupCapped(true), WARMUP_CAP_MS);
+    const poll = setInterval(() => setPoll((n) => n + 1), COVER_POLL_MS);
     AsyncStorage.getItem(ONBOARDED_KEY).then((v) => setOnboarded(v === 'true'));
 
     nameOpacity.value = withDelay(550, withTiming(1, { duration: 500, easing: Easing.out(Easing.cubic), ...NO_REDUCE }), ReduceMotion.Never);
@@ -172,6 +187,8 @@ export default function Splash() {
     return () => {
       clearTimeout(t);
       clearTimeout(handoffFallback);
+      clearTimeout(cap);
+      clearInterval(poll);
     };
   }, []);
 
@@ -179,7 +196,8 @@ export default function Splash() {
   const nameStyle = useAnimatedStyle(() => ({ opacity: nameOpacity.value }));
   const taglineStyle = useAnimatedStyle(() => ({ opacity: taglineOpacity.value }));
 
-  const ready = minDelayDone && !authInitializing && languageHydrated && onboarded !== null && updateChecked;
+  const homeWarm = warmupCapped || (feedSettled() && coversSettled());
+  const ready = minDelayDone && !authInitializing && languageHydrated && onboarded !== null && updateChecked && homeWarm;
   // A real restored session means this device has already been through
   // onboarding before — never re-show the first-launch onboarding for it.
   const skipOnboarding = onboarded === true || !!session;

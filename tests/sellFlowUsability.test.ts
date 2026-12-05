@@ -234,7 +234,7 @@ test('a rental is valid without a product condition; a product still needs one',
   assert.equal(validateListingDraft({ ...phone, condition: 'used' }).ok, true);
 
   // a condition from a previous category that this one does not offer is rejected, not silently kept
-  const shoes = baseDraft({ category: 'fashion', subcategory: 'Shoes', attributes: { size: '42' }, condition: 'for-parts', fields: getCategoryFields('fashion', 'Shoes') });
+  const shoes = baseDraft({ category: 'fashion', subcategory: 'Shoes', attributes: { size: '42', shoeType: 'Sneakers' }, condition: 'for-parts', fields: getCategoryFields('fashion', 'Shoes') });
   assert.ok(validateListingDraft(shoes).errors.condition);
   assert.equal(validateListingDraft({ ...shoes, condition: 'like-new' }).ok, true);
 

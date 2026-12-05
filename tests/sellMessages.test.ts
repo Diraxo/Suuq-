@@ -165,7 +165,7 @@ test('the website’s Sell page, step header and fields use the translator inste
   const field = read('web/src/components/SellField.tsx');
   assert.match(field, /localizeSellError\(t, /);
   assert.match(field, /fieldLabelText\(t, field\)/);
-  assert.match(field, /optionText\(t, opt\)/);
+  assert.match(field, /(fieldOptionText\(t, field, opt\)|optionText\(t, opt\))/); // option labels are translated (through the field's own display labels)
   assert.ok(!/\(required\)/.test(field));
   // the hook uses the website's existing language store, not a second selector
   assert.match(read('web/src/lib/i18n.ts'), /useLanguageStore/);

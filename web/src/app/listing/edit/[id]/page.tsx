@@ -29,7 +29,7 @@ import { ImageScanDialog, type ImageScanDialogState } from '@/components/ImageSc
 import { decidePublishPath, peekScanPolicy, scanListingPhotos, ImageScanError } from '@/services/imageScan';
 import { publishableUrls, keyFromUrl, type ScanResult } from '@/lib/imageScanState';
 import { reviewPublishAllowed, scanBlockFromDbError } from '@/lib/imageScanPolicy';
-import { getCategoryFields, visibleFields } from '@/lib/categoryFields';
+import { getCategoryFields, normalizeLegacyValues, visibleFields, withStoredValues } from '@/lib/categoryFields';
 import { SellField } from '@/components/SellField';
 import { dependentKeysToClear } from '@/lib/brandCatalog';
 import { isContactPrice, publishedPrice } from '@/lib/serviceConfig';
@@ -119,7 +119,8 @@ export default function EditListingPage({ params }: { params: Promise<{ id: stri
         setCategory(listing.category);
         setSubcategory(listing.subcategory);
         setNegotiable(listing.negotiable);
-        setAttributes(Object.fromEntries(Object.entries(listing.attributes ?? {}).filter((e): e is [string, string] => typeof e[1] === 'string')));
+        const stored = Object.fromEntries(Object.entries(listing.attributes ?? {}).filter((e): e is [string, string] => typeof e[1] === 'string'));
+        setAttributes(normalizeLegacyValues(getCategoryFields(listing.category, listing.subcategory), stored) ?? stored);
         setCity(listing.city);
         setRegion(listing.region);
       }
@@ -218,7 +219,7 @@ export default function EditListingPage({ params }: { params: Promise<{ id: stri
   const conditionChoices = allowedConditions.length === 0 ? [] : CONDITIONS.filter((c) => allowedConditions.includes(c.value) || c.value === original?.condition);
   // A service listed as "Contact for price" is stored as 0 with its mode in the attributes: there is no amount to edit or check.
   // Only when this form actually asks the question (it is off until the database allows a 0 price): a stored priceMode alone never skips the price check.
-  const allFields = getCategoryFields(category, subcategory);
+  const allFields = withStoredValues(getCategoryFields(category, subcategory), original?.attributes);
   const editsAttributes = category === 'services';
   const serviceFields = editsAttributes ? visibleFields(allFields, attributes) : [];
   const attributeErrors = editsAttributes ? validateAttributes(allFields, attributes) : {};

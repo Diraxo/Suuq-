@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { CategoryField } from '@/lib/categoryFields';
 import { ATTRIBUTE_TEXT_MAX_LENGTH, numericRuleFor, validateAttribute, yearOptions } from '@/lib/sellRules';
-import { fieldHintText, fieldLabelText, fieldPlaceholderText, localizeSellError, numericHintText, optionText } from '@/lib/sellText';
+import { fieldHintText, fieldLabelText, fieldPlaceholderText, localizeSellError, numericHintText, fieldOptionText } from '@/lib/sellText';
 import { useSellT } from '@/lib/sellI18n';
 import { catalogBrands, catalogModels } from '@/lib/brandCatalog';
 import { CatalogPicker } from './CatalogPicker';
@@ -21,7 +21,7 @@ export function focusSellField(key: string) {
 
 const INPUT =
   'w-full rounded-md border bg-inputBackground px-4 py-3 text-sm text-textPrimary placeholder:text-textMuted focus:outline-none focus:ring-2 focus:ring-primary';
-const pill = (selected: boolean) => `rounded-pill px-3 py-1.5 text-sm ${selected ? 'bg-primary text-primaryText' : 'bg-surface text-textSecondary shadow-sm'}`;
+const pill = (selected: boolean) => `max-w-full break-words rounded-pill px-3 py-1.5 text-left text-sm ${selected ? 'bg-primary text-primaryText' : 'bg-surface text-textSecondary shadow-sm'}`;
 
 // Next year down to 1950: new model years go on sale before January, and nothing is pre-selected.
 const YEARS = yearOptions();
@@ -118,7 +118,7 @@ export function SellField({
               }}
               className={pill(chosen.includes(opt))}
             >
-              {optionText(t, opt)}
+              {fieldOptionText(t, field, opt)}
             </button>
           ))}
         </div>
@@ -146,7 +146,7 @@ export function SellField({
           <option value="">{t('post.catalog.choose')}</option>
           {(field.options ?? []).map((opt) => (
             <option key={opt} value={opt}>
-              {optionText(t, opt)}
+              {fieldOptionText(t, field, opt)}
             </option>
           ))}
         </select>
@@ -175,7 +175,7 @@ export function SellField({
                   setTouched(true);
                 }}
               />
-              {optionText(t, opt)}
+              {fieldOptionText(t, field, opt)}
             </label>
           ))}
         </div>
@@ -205,7 +205,7 @@ export function SellField({
               }}
               className={pill(value === opt)}
             >
-              {field.type === 'year' ? opt : optionText(t, opt)}
+              {field.type === 'year' ? opt : fieldOptionText(t, field, opt)}
             </button>
           ))}
         </div>

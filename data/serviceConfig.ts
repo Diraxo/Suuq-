@@ -223,6 +223,55 @@ export const SERVICE_DEFS: Record<string, ServiceDef> = {
     units: ['Per service', 'Per hour', 'Per project', 'Per month', 'Per session'],
     booking: true,
   },
+  // ── trades added with the marketplace category expansion ──
+  Carpenter: {
+    specialties: ['Doors & windows', 'Furniture making', 'Cupboards & kitchens', 'Roof carpentry', 'Repairs', 'Other carpentry'],
+    workFor: true,
+    workPlace: PLACE_ONSITE,
+    units: ['Per project', 'Per day', 'Per hour', 'Per item', 'Per service'],
+  },
+  'Welding & Metalwork': {
+    specialties: ['Gates & grilles', 'Metal doors & windows', 'Roof frames', 'Tanks & containers', 'Repairs', 'Other welding'],
+    workFor: true,
+    workPlace: PLACE_ONSITE,
+    units: ['Per project', 'Per day', 'Per hour', 'Per item', 'Per service'],
+  },
+  'Phone Repair': {
+    specialties: ['Screen repair', 'Battery replacement', 'Charging port', 'Software & unlocking', 'Water damage', 'Other phone repair'],
+    workPlace: PLACE_ONSITE,
+    units: ['Per service', 'Per item', 'Per visit'],
+  },
+  Tailoring: {
+    specialties: ['Dresses & abayas', 'Suits & shirts', 'School uniforms', 'Alterations', 'Traditional clothing', 'Curtains & bedding', 'Other tailoring'],
+    workPlace: PLACE_ONSITE,
+    units: ['Per item', 'Per service', 'Per project', 'Per package'],
+    booking: true,
+  },
+  'Printing & Copying': {
+    specialties: ['Document copying', 'Banners & posters', 'Business cards & flyers', 'T-shirts & mugs', 'Stickers & signs', 'Other printing'],
+    workPlace: [AT_MY_PLACE, DELIVERY],
+    units: ['Per item', 'Per project', 'Per package', 'Per service'],
+  },
+  'Real Estate & Property': {
+    specialties: ['House sales', 'Rentals', 'Land sales', 'Property management', 'Valuation', 'Other property services'],
+    workPlace: PLACE_ONSITE,
+    units: ['Per service', 'Per project', 'Per month', 'Per session'],
+    booking: true,
+  },
+  'Handyman & Home Repair': {
+    specialties: ['Leaks & small plumbing', 'Small electrical fixes', 'Doors & locks', 'Furniture assembly', 'Tiling & plastering', 'Painting touch-ups', 'Other home repairs'],
+    workFor: true,
+    workPlace: [I_TRAVEL],
+    units: ['Per visit', 'Per hour', 'Per day', 'Per project', 'Per service'],
+    emergency: true,
+  },
+  'Car Wash': {
+    specialties: ['Exterior wash', 'Interior cleaning', 'Full detailing', 'Engine wash', 'Polishing', 'Other car care'],
+    workPlace: PLACE_ONSITE,
+    units: ['Per service', 'Per item', 'Per package', 'Per month'],
+    sameDay: true,
+    booking: true,
+  },
   'Other Services': {
     specialties: ['Other service'],
     workPlace: PLACE_REMOTE,

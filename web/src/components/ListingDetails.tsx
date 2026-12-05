@@ -19,7 +19,7 @@ function FactTiles({ facts }: { facts: ListingDetail['facts'] }) {
           </span>
           <span className="min-w-0">
             <span className="block break-words text-sm font-medium leading-tight text-textPrimary">{f.value}</span>
-            <span className="block truncate text-[11px] text-textMuted">{f.label}</span>
+            <span className="block break-words text-[11px] leading-tight text-textMuted">{f.label}</span>
           </span>
         </div>
       ))}

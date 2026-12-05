@@ -96,7 +96,8 @@ test('text fields stay text — numeric rules are not applied to names, models o
   assert.ok(clothingSizes.length > 0);
   for (const f of clothingSizes) {
     assert.equal(numericRuleFor(f), undefined);
-    assert.equal(validateAttribute(f, 'XL'), undefined);
+    // clothing sizes are pick-lists now (the seller never types one); a list accepts its own first choice, a typed size field still accepts 'XL'
+    assert.equal(validateAttribute(f, f.type === 'select' ? f.options![0] : 'XL'), undefined);
   }
   const model = field('model');
   assert.equal(validateAttribute(model, 'SM-A546B/DS'), undefined);

@@ -39,6 +39,7 @@ export function ChoiceChips({ label, required, options, optionLabel, value, onCh
               accessibilityRole="button"
               accessibilityState={{ selected }}
               style={{
+                maxWidth: '100%', // a long (translated) label wraps inside the chip instead of running off a narrow screen
                 paddingHorizontal: spacing.sm,
                 paddingVertical: 8,
                 borderRadius: radius.pill,

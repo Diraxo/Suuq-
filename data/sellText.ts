@@ -24,6 +24,9 @@ export const fieldLabelText = (t: Translate, field: Pick<CategoryField, 'label'>
 /** The label of one option of a select field (the stored value stays the English option). */
 export const optionText = (t: Translate, option: string): string => lookup(t, 'fieldOptions', option);
 
+/** The label of one option of a select field, honouring the field's own display labels (gears "1" → "Single speed"); the stored value is still the English option. */
+export const fieldOptionText = (t: Translate, field: Pick<CategoryField, 'optionLabels'>, option: string): string => optionText(t, field.optionLabels?.[option] ?? option);
+
 /** The field's own helper line ("Optional — …"), translated; undefined when it has none. */
 export const fieldHintText = (t: Translate, field: Pick<CategoryField, 'hint'>): string | undefined => (field.hint ? lookup(t, 'fieldHints', field.hint) : undefined);
 
@@ -118,7 +121,7 @@ export function attributeRows(t: Translate, category: string | undefined, subcat
       if (hours) rows.push({ key: f.key, label: t('post.serviceDisplay.hours', { defaultValue: 'Working hours' }), value: hours });
       continue;
     }
-    const value = f.type === 'select' ? optionText(t, raw) : f.type === 'multi' ? parseMulti(raw).map((v) => optionText(t, v)).join(', ') : raw;
+    const value = f.type === 'select' ? fieldOptionText(t, f, raw) : f.type === 'multi' ? parseMulti(raw).map((v) => fieldOptionText(t, f, v)).join(', ') : raw;
     rows.push({ key: f.key, label: fieldLabelText(t, f), value });
   }
   return rows;

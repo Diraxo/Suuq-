@@ -78,6 +78,32 @@ const CONDITION_RULES: Record<string, readonly ListingCondition[]> = {
   'sports/Outdoor & Camping': NO_REPAIR,
   'sports/Swimming': NO_REPAIR,
   'sports/Running & Athletics': NO_REPAIR,
+  // Added with the marketplace category expansion: things that cannot sensibly be "for parts" / consumables.
+  'agriculture/Fertilizers & Pesticides': NONE,
+  'agriculture/Animal Feed': NONE,
+  'agriculture/Agricultural Tools': NO_REPAIR,
+  'baby/Diapers & Baby Care': NO_REPAIR,
+  'baby/Baby Furniture': NO_REPAIR,
+  'furniture/Mattresses': NO_REPAIR,
+  'furniture/Curtains & Blinds': NO_REPAIR,
+  'furniture/Carpets & Rugs': NO_REPAIR,
+  'furniture/Bedding & Linen': NO_REPAIR,
+  'furniture/Home Decor & Mirrors': NO_REPAIR,
+  'furniture/Storage & Organizers': NO_REPAIR,
+  'construction/Locks & Door Hardware': NO_REPAIR,
+  'construction/Gates, Fences & Security Grilles': NO_REPAIR,
+  'construction/Tiles & Flooring': NO_REPAIR,
+  'construction/Paints & Coatings': NO_REPAIR,
+  'construction/Wood & Timber': NO_REPAIR,
+  'construction/Gypsum & Ceiling Materials': NO_REPAIR,
+  'construction/Insulation, Adhesives & Sealants': NO_REPAIR,
+  'construction/Hardware & Fasteners': NO_REPAIR,
+  'construction/Safety Equipment': NO_REPAIR,
+  'electrical/Light Bulbs & LED Lights': NO_REPAIR,
+  'electrical/Cables & Wires': NO_REPAIR,
+  'electrical/Switches & Sockets': NO_REPAIR,
+  'electrical/Electrical Installation Materials': NO_REPAIR,
+  'vehicles/Car Accessories': NO_REPAIR,
 };
 
 /** The conditions a seller may choose for this category/subcategory. Empty when a product condition does not apply. */
@@ -96,7 +122,7 @@ export function conditionApplies(category?: string | null, subcategory?: string 
  * question (property business types, vehicles, equipment) was answered "For rent".
  */
 export function isRentalListing(category?: string | null, subcategory?: string | null, attributes?: Record<string, string | undefined>): boolean {
-  if (category === 'property' && subcategory && /for rent$/i.test(subcategory)) return true;
+  if (category === 'property' && subcategory && (/for rent$/i.test(subcategory) || subcategory === 'Shared Accommodation')) return true;
   if ((attributes?.offer ?? '').trim() !== 'For rent') return false;
   // Only forms that actually ask the question can be rentals (property business types, vehicles, equipment).
   return category === 'property' || RENTABLE.has(`${category}/${subcategory}`);
@@ -225,10 +251,10 @@ export const NUMERIC_RULES: Record<string, NumericRule> = {
   engineCC: { kind: 'integer', min: 50, max: 20_000 },
   quantity: { kind: 'integer', min: 1, max: 1_000_000 },
   setPieces: { kind: 'integer', min: 1, max: 1000 },
-  lengthMeters: { kind: 'decimal', min: 0.1, max: 500, decimals: 2 },
-  ceilingHeight: { kind: 'decimal', min: 1, max: 20, decimals: 2 },
   voltage: { kind: 'decimal', min: 0.1, max: 100_000, decimals: 1 },
   weightCapacity: { kind: 'decimal', min: 0.1, max: 10_000_000, decimals: 1 },
+  lengthMeters: { kind: 'decimal', min: 0.1, max: 500, decimals: 2 },
+  ceilingHeight: { kind: 'decimal', min: 1, max: 20, decimals: 2 },
 };
 
 const NUMERIC_RULES_BY_KEY_AND_LABEL: Record<string, NumericRule> = {

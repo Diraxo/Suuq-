@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { CategoryField } from '@/data/categoryFields';
 import { keyboardFor, validateAttribute, ATTRIBUTE_TEXT_MAX_LENGTH, numericRuleFor } from '@/data/sellRules';
-import { fieldHintText, fieldLabelText, fieldPlaceholderText, localizeSellError, numericHintText, optionText } from '@/lib/sellText';
+import { fieldHintText, fieldLabelText, fieldPlaceholderText, localizeSellError, numericHintText, fieldOptionText } from '@/lib/sellText';
 import { Input } from './Input';
 import { ChoiceChips } from './ChoiceChips';
 import { YearPicker } from './YearPicker';
@@ -61,7 +61,7 @@ export function DynamicField({ field, value, onChange, error, onFocus, isNew, br
   }
   if (field.type === 'multi') {
     // Several choices can be ticked; the answer is stored as one text value ("Monday, Tuesday").
-    const options = (field.options ?? []).map((o) => ({ value: o, label: optionText(t, o) }));
+    const options = (field.options ?? []).map((o) => ({ value: o, label: fieldOptionText(t, field, o) }));
     return (
       <View>
         <MultiSelectField
@@ -86,7 +86,7 @@ export function DynamicField({ field, value, onChange, error, onFocus, isNew, br
         <SelectField
           label={required ? `${label} *` : label}
           placeholder={t('post.catalog.choose')}
-          options={(field.options ?? []).map((o) => ({ value: o, label: /^\d{2}:\d{2}$/.test(o) ? clockLabel(o) : optionText(t, o) }))}
+          options={(field.options ?? []).map((o) => ({ value: o, label: /^\d{2}:\d{2}$/.test(o) ? clockLabel(o) : fieldOptionText(t, field, o) }))}
           value={value || undefined}
           onChange={(v) => onChange(v === value && !required ? '' : v)}
         />
@@ -102,7 +102,7 @@ export function DynamicField({ field, value, onChange, error, onFocus, isNew, br
     return (
       <RadioGroup
         label={required ? `${label} *` : label}
-        options={(field.options ?? []).map((o) => ({ value: o, label: optionText(t, o) }))}
+        options={(field.options ?? []).map((o) => ({ value: o, label: fieldOptionText(t, field, o) }))}
         value={value || undefined}
         onChange={onChange}
         error={shownError}
@@ -115,7 +115,7 @@ export function DynamicField({ field, value, onChange, error, onFocus, isNew, br
         label={label}
         required={required}
         options={field.options ?? []}
-        optionLabel={(opt) => optionText(t, opt)}
+        optionLabel={(opt) => fieldOptionText(t, field, opt)}
         value={value || undefined}
         onChange={onChange}
         error={shownError}

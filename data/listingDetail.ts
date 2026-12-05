@@ -54,8 +54,8 @@ type Layout = { facts: string[]; sections: [id: string, keys: string[]][] };
 const VEHICLES: Layout = {
   facts: ['year', 'mileage', 'transmission', 'fuel', 'engineCC', 'engineSize', 'seats', 'payload', 'boatType', '_condition'],
   sections: [
-    ['vehicle', ['brand', 'model', 'year', 'color', 'seats', 'boatType', 'partType', 'compatibleBrand', 'compatibleModel', 'lengthMeters', 'material']],
-    ['performance', ['mileage', 'transmission', 'fuel', 'engineSize', 'engineCC', 'drivetrain', 'payload', 'engineType']],
+    ['vehicle', ['itemType', 'scooterType', 'bodyType', 'vehicleType', 'brand', 'model', 'year', 'color', 'seats', 'boatType', 'partType', 'compatibleBrand', 'compatibleModel', 'vehicleFit', 'tireSize', 'voltage', 'capacity', 'lengthMeters', 'material']],
+    ['performance', ['mileage', 'transmission', 'fuel', 'engineSize', 'engineCC', 'drivetrain', 'payload', 'engineType', 'batteryRange', 'powerSource']],
     ['papers', ['registration', 'importStatus']],
     ['rental', ['offer', 'rentPeriod']],
   ],
@@ -64,8 +64,8 @@ const VEHICLES: Layout = {
 const DEVICES: Layout = {
   facts: ['_condition', 'storage', 'ram', 'battery', 'screenSize', 'processor', 'resolution', 'connectivity'],
   sections: [
-    ['overview', ['brand', 'model', 'color', 'accessoryType', 'compatibleBrand', 'platform', 'cameraType', 'deviceType', 'printType']],
-    ['specs', ['ram', 'storage', 'processor', 'screenSize', 'resolution', 'graphics', 'smartTv', 'hdmiPorts', 'battery', 'power', 'connectivity', 'network', 'sim', 'accessories']],
+    ['overview', ['itemType', 'projectorType', 'brand', 'model', 'color', 'accessoryType', 'compatibleBrand', 'platform', 'cameraType', 'deviceType', 'printType']],
+    ['specs', ['ram', 'storage', 'processor', 'screenSize', 'resolution', 'graphics', 'smartTv', 'hdmiPorts', 'battery', 'power', 'connectivity', 'network', 'sim', 'accessories', 'capacity', 'powerBankCapacity', 'brightness']],
     ['warranty', ['warranty']],
   ],
 };
@@ -73,7 +73,7 @@ const DEVICES: Layout = {
 const PROPERTY: Layout = {
   facts: ['bedrooms', 'bathrooms', 'size', 'furnished', 'floor', 'landType', 'rentalKind', 'offer'],
   sections: [
-    ['property', ['rentalKind', 'offer', 'landType', 'size', 'floor', 'yearBuilt', 'ceilingHeight', 'loadingDock', 'pool', 'furnished']],
+    ['property', ['roomType', 'sharedWith', 'rentalKind', 'offer', 'landType', 'size', 'floor', 'yearBuilt', 'ceilingHeight', 'loadingDock', 'pool', 'furnished']],
     ['rooms', ['bedrooms', 'bathrooms', 'bathroomType']],
     ['utilities', ['electricity', 'water', 'parking', 'utilitiesIncluded', 'roadAccess']],
     ['terms', ['rentPeriod', 'availability', 'leaseTerm']],
