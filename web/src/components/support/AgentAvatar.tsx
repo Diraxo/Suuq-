@@ -37,7 +37,7 @@ export function TypingDots() {
   return (
     <span className="flex items-center gap-1 px-1 py-2" aria-hidden="true">
       {[0, 1, 2].map((i) => (
-        <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-textMuted" style={{ animationDelay: `${i * 140}ms`, animationDuration: '900ms' }} />
+        <span key={i} className="h-1.5 w-1.5 rounded-full bg-textMuted motion-safe:animate-bounce" style={{ animationDelay: `${i * 140}ms`, animationDuration: '900ms' }} />
       ))}
     </span>
   );

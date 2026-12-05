@@ -43,12 +43,14 @@ export default function SupportPage() {
   if (!authed) return <div className="min-h-[50vh]" />;
 
   return (
-    <div className="px-4 pt-4 md:px-6 md:pt-8">
+    <div className="px-3 pt-3 min-[400px]:px-4 md:px-6 md:pt-8">
       <div className="mx-auto max-w-2xl">
         <h1 className="mb-4 text-xl font-bold text-textPrimary">{t('profile.menu.support')}</h1>
 
-        <div className="mb-6 rounded-3xl bg-primary p-5 text-primaryText shadow-md">
-          <div className="flex items-center gap-3">
+        <div className="relative mb-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-primary to-primary/80 p-5 text-primaryText shadow-lg shadow-primary/25 min-[400px]:p-6">
+          <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" aria-hidden="true" />
+          <span className="pointer-events-none absolute -bottom-12 left-10 h-28 w-28 rounded-full bg-white/10" aria-hidden="true" />
+          <div className="relative flex items-center gap-3">
             {online ? (
               <AgentStack agents={agents!} size={40} />
             ) : (
@@ -64,7 +66,7 @@ export default function SupportPage() {
               </p>
             </div>
           </div>
-          <Link href={liveOpen ? `/support/${liveOpen.id}` : '/support/new'} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-surface py-3 text-sm font-bold text-primary transition-transform active:scale-[0.98]">
+          <Link href={liveOpen ? `/support/${liveOpen.id}` : '/support/new'} className="relative mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-surface px-4 py-3 text-center text-sm font-bold text-primary shadow-md transition-transform active:scale-[0.98]">
             <MessagesSquare size={18} aria-hidden="true" />
             {liveOpen ? t('support.live.continueChat') : online ? t('support.live.chatNow') : t('support.live.leaveMessage')}
           </Link>

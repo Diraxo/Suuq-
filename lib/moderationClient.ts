@@ -167,6 +167,15 @@ export function rowToMessage(r: Record<string, any>): SupportMessage {
   return { id: r.id, authorKind: r.author_kind, body: r.body, createdAt: r.created_at, agentId: r.agent_id ?? null };
 }
 
+/** System lines in a chat are stored in English by the database; this shows them in the reader's language. Unknown lines stay as written. */
+export function localizeSupportSystem(body: string, t: Translate): string {
+  const joined = /^(.{1,60}) from Suuqiye Support joined the chat.$/.exec(body);
+  if (joined) return t('support.live.sys.joined', { name: joined[1] });
+  if (body === 'This chat has ended. Thanks for contacting Suuqiye Support.') return t('support.live.sys.ended');
+  if (body === 'This chat ended because there was no reply for 30 minutes. You can start a new chat any time.') return t('support.live.sys.idle');
+  return body;
+}
+
 /** A reply can be added unless the case is closed, or resolved for more than 14 days (the server enforces it). A live chat that has ended is final: the user starts a new one. */
 export function canReply(c: Pick<SupportCase, 'status'> & { resolvedAt?: string | null; live?: boolean }, now: Date = new Date()): boolean {
   if (c.status === 'closed') return false;

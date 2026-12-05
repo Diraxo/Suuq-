@@ -69,7 +69,7 @@ function NewInner() {
   };
 
   return (
-    <div className="px-4 pt-4 md:px-6 md:pt-8">
+    <div className="px-3 pt-3 min-[400px]:px-4 md:px-6 md:pt-8">
       <div className="mx-auto max-w-xl">
         <Link href="/support" className="mb-3 inline-block text-sm text-primary">
           {t('web.t.noticesSupport')}
@@ -80,7 +80,7 @@ function NewInner() {
           <p className="mt-1 text-sm text-textSecondary">{t('support.new.appealIntro')}</p>
         ) : (
           <>
-            <div className="mt-4 flex items-center gap-3 rounded-lg bg-surface p-4 shadow-sm" aria-live="polite">
+            <div className="mt-4 flex items-center gap-3 rounded-3xl bg-surface p-4 shadow-md ring-1 ring-border/60" aria-live="polite">
               {online ? (
                 <AgentStack agents={agents!} />
               ) : (
@@ -96,14 +96,14 @@ function NewInner() {
             </div>
 
             <p className="mt-5 text-sm font-bold text-textPrimary">{t('support.live.topicTitle')}</p>
-            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('support.live.topicTitle')}>
+            <div className="mt-2 grid grid-cols-2 gap-2 min-[480px]:flex min-[480px]:flex-wrap" role="group" aria-label={t('support.live.topicTitle')}>
               {CHAT_TOPICS.map((k) => (
                 <button
                   key={k}
                   type="button"
                   aria-pressed={topic === k}
                   onClick={() => setTopic(k)}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${topic === k ? 'border-primary bg-primary text-primaryText' : 'border-border bg-surface text-textPrimary hover:bg-inputBackground'}`}
+                  className={`min-h-[44px] rounded-2xl border px-4 py-2 text-sm font-medium leading-snug transition-all active:scale-[0.97] min-[480px]:rounded-full ${topic === k ? 'border-primary bg-primary text-primaryText shadow-md shadow-primary/25' : 'border-border bg-surface text-textPrimary hover:bg-inputBackground'}`}
                 >
                   {t(`support.live.topics.${k}`)}
                 </button>
@@ -120,7 +120,7 @@ function NewInner() {
             rows={6}
             maxLength={max}
             placeholder={isAppeal ? undefined : t('support.live.startPlaceholder')}
-            className="mt-1 w-full rounded-lg border border-border bg-inputBackground p-3 text-base outline-none focus:border-primary md:text-sm"
+            className="mt-1 w-full rounded-2xl border border-border bg-surface p-4 text-base leading-relaxed outline-none transition-shadow focus:border-primary focus:shadow-md md:text-sm"
           />
         </label>
         {isAppeal && (

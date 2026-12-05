@@ -2,11 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { canReply, rowToCase, rowToMessage } from '../lib/moderationClient';
+import { canReply, localizeSupportSystem, rowToCase, rowToMessage } from '../lib/moderationClient';
+
 
 // __dirname is .test-build/tests when compiled; the repo root is two levels up (same trick as tests/pending.ts).
 const root = path.join(__dirname, '..', '..');
 const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
+const so = JSON.parse(read('locales/so/translation.json'));
+const en = JSON.parse(read('locales/en/translation.json'));
+const tr = (dict: any) => (key: string, o?: Record<string, unknown>) =>
+  String(key.split('.').reduce((a: any, k) => a?.[k], dict)).replace(/\{\{(\w+)\}\}/g, (_m, n) => String(o?.[n]));
 
 test('a live chat that has ended is final; old-style cases keep their 14-day reopening window', () => {
   const now = new Date('2026-12-05T12:00:00Z');
@@ -46,4 +51,17 @@ test('routing internals are never granted to clients and only the assigned agent
   assert.match(sql, /revoke execute on function public\._support_agent_online[\s\S]*?_support_route[\s\S]*?_support_drain[\s\S]*?from public, anon, authenticated/);
   assert.match(sql, /This chat is handled by another agent/);
   assert.match(sql, /pg_advisory_xact_lock\(920092\)/);
+});
+
+test('the three system lines the database writes are translated, with the agent name kept; other lines are untouched', () => {
+  assert.equal(localizeSupportSystem('Amina from Suuqiye Support joined the chat.', tr(so)), 'Amina oo ka tirsan Taageerada Suuqiye ayaa ku soo biiray wadahadalka.');
+  assert.equal(localizeSupportSystem('Amina from Suuqiye Support joined the chat.', tr(en)), 'Amina from Suuqiye Support joined the chat.');
+  assert.match(localizeSupportSystem('This chat has ended. Thanks for contacting Suuqiye Support.', tr(so)), /^Wadahadalkan wuu dhammaaday/);
+  assert.match(localizeSupportSystem('This chat ended because there was no reply for 30 minutes. You can start a new chat any time.', tr(so)), /30 daqiiqo/);
+  assert.equal(localizeSupportSystem('Your appeal was approved.', tr(so)), 'Your appeal was approved.');
+});
+
+test('the database wording the app matches on has not drifted', () => {
+  const sql = fs.readFileSync(path.join(root, 'supabase/proposed/0092_live_support.sql'), 'utf8');
+  for (const line of [' from Suuqiye Support joined the chat.', 'This chat has ended. Thanks for contacting Suuqiye Support.', 'This chat ended because there was no reply for 30 minutes. You can start a new chat any time.']) assert.ok(sql.includes(line), line);
 });

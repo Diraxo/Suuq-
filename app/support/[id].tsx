@@ -17,7 +17,7 @@ import { useRequireAuthScreen } from '@/hooks/useRequireAuthScreen';
 import { CaseThread, expireIdleChats, fetchCaseThread, fetchMyRating, rateCase, replyToCase, withdrawAppeal } from '@/lib/supportApi';
 import { useCaseAgents, useSupportTyping } from '@/lib/useSupportLive';
 import { useModerationStore } from '@/store/moderation';
-import { canReply, SupportMessage } from '@/lib/moderationClient';
+import { canReply, localizeSupportSystem, SupportMessage } from '@/lib/moderationClient';
 import { formatRelativeTime } from '@/data/time';
 
 // A render error in this route shows a friendly retry screen instead of closing the app.
@@ -162,7 +162,7 @@ export default function SupportThread() {
       return (
         <View style={{ alignSelf: 'center', backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 6, marginVertical: 4, maxWidth: '90%' }}>
           <Text variant="caption" color="secondary" align="center">
-            {m.body}
+            {localizeSupportSystem(m.body, t)}
           </Text>
         </View>
       );

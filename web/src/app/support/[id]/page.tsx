@@ -10,7 +10,7 @@ import { useRequireAuthPage } from '@/hooks/useRequireAuthPage';
 import { CaseThread, expireIdleChats, fetchCaseThread, fetchMyRating, rateCase, replyToCase, withdrawAppeal } from '@/lib/supportApi';
 import { useCaseAgents, useSupportTyping } from '@/lib/useSupportLive';
 import { useModerationStore } from '@/store/moderation';
-import { canReply, SUPPORT_TEAM_LABEL } from '@/lib/moderationClient';
+import { canReply, localizeSupportSystem, SUPPORT_TEAM_LABEL } from '@/lib/moderationClient';
 import { formatRelativeTime } from '@/lib/time';
 import { useT } from '@/lib/i18n';
 
@@ -93,24 +93,24 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   const sub = !live ? null : !open ? t('support.live.ended') : current ? (current.online ? t('support.live.agentOnline') : t('support.live.agentAway')) : t('support.live.waiting');
 
   return (
-    <div className="px-4 pt-4 md:px-6 md:pt-8">
+    <div className="px-3 pt-3 min-[400px]:px-4 md:px-6 md:pt-8">
       <div className="mx-auto flex max-w-2xl flex-col">
         <Link href="/support" className="mb-3 inline-block text-sm text-primary">
           {t('web.t.noticesSupport')}
         </Link>
 
         {live ? (
-          <div className="flex items-center gap-3 border-b border-border pb-3">
+          <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-sm ring-1 ring-border/60">
             {current ? (
-              <AgentAvatar name={current.name} url={current.avatarUrl} size={44} online={open ? current.online : null} />
+              <AgentAvatar name={current.name} url={current.avatarUrl} size={48} online={open ? current.online : null} />
             ) : (
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primaryText">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 text-primaryText shadow-md shadow-primary/30">
                 <Headphones size={20} aria-hidden="true" />
               </span>
             )}
             <div className="min-w-0">
-              <h1 className="truncate text-base font-bold text-textPrimary">{current?.name ?? t('support.live.heroTitle')}</h1>
-              <p className={`text-sm ${current?.online && open ? 'text-success' : 'text-textSecondary'}`}>{current ? `${t('support.live.supportBadge')} · ${sub}` : sub}</p>
+              <h1 className="truncate text-base font-bold leading-tight text-textPrimary">{current?.name ?? t('support.live.heroTitle')}</h1>
+              <p className={`mt-0.5 truncate text-sm ${current?.online && open ? 'font-medium text-success' : 'text-textSecondary'}`}>{current ? `${t('support.live.supportBadge')} · ${sub}` : sub}</p>
             </div>
           </div>
         ) : (
@@ -145,12 +145,12 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           <p className="mt-3 rounded-md bg-surface p-3 text-sm text-textSecondary shadow-sm">{t('web.m.thanksContacting', { team: SUPPORT_TEAM_LABEL })}</p>
         )}
 
-        <div className="mt-4 flex flex-col gap-1" aria-live="polite">
+        <div className="mt-4 flex min-h-[40vh] flex-col gap-1 pb-2" aria-live="polite">
           {messages.map((m, i) => {
             if (m.authorKind === 'system') {
               return (
-                <p key={m.id} className="my-1 self-center rounded-full bg-surface px-3 py-1.5 text-center text-xs text-textSecondary">
-                  {m.body}
+                <p key={m.id} className="my-2 max-w-[92%] self-center rounded-full bg-surface px-3.5 py-1.5 text-center text-xs leading-snug text-textSecondary ring-1 ring-border/60">
+                  {localizeSupportSystem(m.body, t)}
                 </p>
               );
             }
@@ -159,13 +159,13 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             const first = !prev || prev.authorKind !== m.authorKind || prev.agentId !== m.agentId;
             const agent = agents.find((a) => a.id === m.agentId) ?? null;
             return (
-              <div key={m.id} className={`flex max-w-[86%] items-end gap-2 ${mine ? 'self-end' : 'self-start'} ${first ? 'mt-2' : ''}`}>
+              <div key={m.id} className={`flex max-w-[90%] items-end gap-2 sm:max-w-[78%] ${mine ? 'self-end' : 'self-start'} ${first ? 'mt-3' : ''}`}>
                 {!mine && (first ? <AgentAvatar name={agent?.name ?? SUPPORT_TEAM_LABEL} url={agent?.avatarUrl} size={28} /> : <span className="w-7 shrink-0" />)}
                 <div className="min-w-0">
                   {!mine && first && <p className="mb-0.5 ml-1 text-[11px] text-textMuted">{agent?.name ?? SUPPORT_TEAM_LABEL}</p>}
-                  <div className={`rounded-[20px] px-3.5 py-2 text-sm ${mine ? 'rounded-br-md bg-primary text-primaryText' : 'rounded-bl-md bg-surface text-textPrimary shadow-sm'}`}>
-                    <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                    <p className="mt-0.5 text-right text-[11px] opacity-70">{formatRelativeTime(new Date(m.createdAt).getTime())}</p>
+                  <div className={`rounded-[22px] px-4 py-2.5 text-[15px] leading-relaxed ${mine ? 'rounded-br-md bg-gradient-to-br from-primary to-primary/85 text-primaryText shadow-md shadow-primary/20' : 'rounded-bl-md bg-surface text-textPrimary shadow-sm ring-1 ring-border/60'}`}>
+                    <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{m.body}</p>
+                    <p className="mt-1 text-right text-[11px] leading-none opacity-70">{formatRelativeTime(new Date(m.createdAt).getTime())}</p>
                   </div>
                 </div>
               </div>
@@ -183,8 +183,8 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         </div>
 
         {queued && (
-          <div className="mt-3 flex items-center gap-3 rounded-lg bg-surface p-3 shadow-sm">
-            <Clock size={22} className="shrink-0 text-primary" aria-hidden="true" />
+          <div className="mt-3 flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-border/60">
+            <Clock size={22} className="shrink-0 text-primary motion-safe:animate-pulse" aria-hidden="true" />
             <div>
               <p className="text-sm font-medium text-textPrimary">{t('support.live.waiting')}</p>
               <p className="text-sm text-textSecondary">{t('support.live.waitingHint')}</p>
@@ -193,13 +193,13 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         )}
 
         {open ? (
-          <div className="sticky bottom-20 mt-4 bg-background pb-2 md:bottom-0">
+          <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] mt-4 bg-gradient-to-t from-background via-background to-background/0 pb-2 pt-3 md:bottom-0">
             {error && (
               <p className="mb-1 text-sm text-error" role="alert">
                 {t.text(error)}
               </p>
             )}
-            <div className="flex items-end gap-2">
+            <div className="flex items-end gap-1.5 rounded-[28px] bg-surface p-1.5 shadow-lg ring-1 ring-border/70 focus-within:ring-primary/50">
               <textarea
                 value={body}
                 onChange={(e) => {
@@ -217,14 +217,14 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
                 maxLength={4000}
                 placeholder={live ? t('support.live.reply') : t('support.thread.reply')}
                 aria-label={t('chat.reply')}
-                className="max-h-36 min-h-[46px] flex-1 resize-none rounded-3xl border border-transparent bg-inputBackground px-4 py-3 text-base outline-none focus:border-primary md:text-sm"
+                className="max-h-36 min-h-[44px] min-w-0 flex-1 resize-none bg-transparent px-3.5 py-2.5 text-base leading-snug outline-none placeholder:text-textMuted md:text-sm"
               />
               <button
                 type="button"
                 onClick={send}
                 disabled={!body.trim() || busy}
                 aria-label={t('support.thread.send')}
-                className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-primary text-primaryText transition-opacity disabled:bg-inputBackground disabled:text-textMuted"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/85 text-primaryText shadow-md shadow-primary/30 transition-transform active:scale-95 disabled:bg-none disabled:bg-inputBackground disabled:text-textMuted disabled:shadow-none"
               >
                 <Send size={18} aria-hidden="true" />
               </button>
@@ -235,8 +235,8 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             {rating === undefined ? null : rating ? (
               <p className="text-center text-sm font-medium text-textPrimary">{t('support.live.rateThanks')}</p>
             ) : lastStaff ? (
-              <div className="rounded-2xl bg-surface p-4 shadow-sm">
-                <p className="text-center text-base font-bold text-textPrimary">{answeredBy ? t('support.live.rateTitle', { name: answeredBy.name }) : t('support.live.rateTitleTeam')}</p>
+              <div className="rounded-3xl bg-surface p-5 shadow-md ring-1 ring-border/60">
+                <p className="text-center text-lg font-bold leading-snug text-textPrimary">{answeredBy ? t('support.live.rateTitle', { name: answeredBy.name }) : t('support.live.rateTitleTeam')}</p>
                 {pendingDown ? (
                   <div className="mt-3 flex flex-col gap-2">
                     <textarea
@@ -254,11 +254,11 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
                   </div>
                 ) : (
                   <div className="mt-3 grid grid-cols-2 gap-3">
-                    <button type="button" onClick={() => submitRating(true)} className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-background py-4 text-sm text-textSecondary transition-colors hover:bg-inputBackground">
+                    <button type="button" onClick={() => submitRating(true)} className="flex min-h-[96px] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-background px-2 py-4 text-center text-sm font-medium text-textSecondary transition-all hover:bg-inputBackground active:scale-[0.97]">
                       <ThumbsUp size={26} className="text-success" aria-hidden="true" />
                       {t('support.live.rateUp')}
                     </button>
-                    <button type="button" onClick={() => setPendingDown(true)} className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-background py-4 text-sm text-textSecondary transition-colors hover:bg-inputBackground">
+                    <button type="button" onClick={() => setPendingDown(true)} className="flex min-h-[96px] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-background px-2 py-4 text-center text-sm font-medium text-textSecondary transition-all hover:bg-inputBackground active:scale-[0.97]">
                       <ThumbsDown size={26} className="text-error" aria-hidden="true" />
                       {t('support.live.rateDown')}
                     </button>
@@ -271,7 +271,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
                 )}
               </div>
             ) : null}
-            <Link href="/support/new" className="rounded-full border border-primary py-3 text-center text-sm font-semibold text-primary">
+            <Link href="/support/new" className="rounded-full border border-primary py-3.5 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary/5">
               {t('support.live.newChat')}
             </Link>
           </div>

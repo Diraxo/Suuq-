@@ -4760,7 +4760,14 @@
       "noChats": "No chats yet. Tap “Chat with support” if you need a hand.",
       "joinedBy": "Chatting with {{name}}",
       "reply": "Write a message…",
-      "appeals": "Appeals and decisions"
+      "appeals": "Appeals and decisions",
+      "sys": {
+        "joined": "{{name}} from Suuqiye Support joined the chat.",
+        "ended": "This chat has ended. Thanks for contacting Suuqiye Support.",
+        "idle": "This chat ended because there was no reply for 30 minutes. You can start a new chat any time."
+      },
+      "errTopic": "Please choose a topic.",
+      "errRate": "You can rate a chat once it has ended."
     }
   },
   "verification": {
