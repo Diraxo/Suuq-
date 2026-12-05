@@ -5160,7 +5160,7 @@ const text: Record<string, unknown> = {
  },
  "web": {
   "t": {
-   "version100": "Version 1.0.0",
+   "version100": "Version 1.2.0",
    "suuqiyeIsAMarketplaceBuilt": "SUUQIYE is a marketplace built around how people already do business. Browse listings by category, search for exactly what you need, and message sellers directly to ask questions, negotiate, and arrange a meetup. List an item in minutes with photos, a price, and a description, then track offers and messages from interested buyers. Follow sellers you trust, save your favorite listings, and leave reviews to help others shop with confidence.",
    "thatFileIsTooLarge": "That file is too large. Keep each CSV under 2 MB and split big inventories into several files.",
    "chooseACsvFileExport": "Choose a .csv file. Export your spreadsheet as “CSV (comma delimited)”.",

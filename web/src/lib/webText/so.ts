@@ -5160,7 +5160,7 @@ const text: Record<string, unknown> = {
  },
  "web": {
   "t": {
-   "version100": "Nooca 1.0.0",
+   "version100": "Nooca 1.2.0",
    "suuqiyeIsAMarketplaceBuilt": "SUUQIYE waa suuq lagu dhisay sida dadku horeba ugu ganacsan jireen. Alaabta ku baadh qayb-qayb, ku raadi wixii aad rabto, oo si toos ah ula hadal iibiyaasha si aad wax u weydiiso, u xaajooto, oo aad ballan ugu samaysato. Alaab ku dar daqiiqado gudahood adigoo isticmaalaya sawirro, qiime iyo sharaxaad, kadibna la soco dalabaadka iyo fariimaha iibsadayaasha xiiseynaya. La soco iibiyaasha aad aamminsan tahay, keydso alaabta aad jeceshahay, oo faallo ka tag si dadka kale ugu iibsadaan kalsooni.",
    "thatFileIsTooLarge": "Faylkaasi aad buu u weyn yahay. Fayl CSV kasta ka dhig mid ka yar 2 MB, kuna qaybi alaabta badan dhowr fayl.",
    "chooseACsvFileExport": "Dooro fayl .csv ah. Xaashidaada u dhoofi sida “CSV (comma delimited)”.",
