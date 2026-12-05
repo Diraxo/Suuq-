@@ -177,9 +177,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   signOut: async () => {
     const userId = get().session?.user.id;
-    if (userId) await push.unregister(userId);
-    await supabase.auth.signOut();
+    // Removing this device's push token needs the live session (RLS), so it runs first,
+    // but a slow network must not hold the sign-out hostage: cap the wait at 2s.
+    if (userId) {
+      await Promise.race([push.unregister(userId), new Promise<void>((r) => setTimeout(r, 2000))]).catch(() => {});
+    }
+    // Sign out locally right away; the server-side session revoke finishes in the background.
     set({ session: null, profile: null });
+    supabase.auth.signOut().catch(() => {});
   },
 
   refreshProfile: async () => {

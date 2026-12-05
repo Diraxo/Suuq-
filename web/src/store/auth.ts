@@ -99,8 +99,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
-    await signOutService();
+    // Clear the UI immediately; the server-side revoke finishes in the background.
     set({ session: null, profile: null });
+    signOutService().catch(() => {});
   },
 
   refreshProfile: async () => {
