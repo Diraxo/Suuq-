@@ -88,6 +88,8 @@
     "search": "ፈልግ",
     "sell": "ሽጥ",
     "chats": "መልእክቶች",
+    "chatsUnread_one": "መልእክቶች፣ {{count}} ያልተነበበ መልእክት",
+    "chatsUnread_other": "መልእክቶች፣ {{count}} ያልተነበቡ መልእክቶች",
     "profile": "መገለጫ"
   },
   "onboarding": {

@@ -1,3 +1,4 @@
+import { useTabBarHeight } from '@/components/tabbar/useTabBarHeight';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { View, FlatList, Pressable, ScrollView, RefreshControl, Modal, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -64,6 +65,7 @@ const DISCOVERY_TAB_KEYS: Record<string, string> = {
 
 export default function Home() {
   const { colors, spacing, radius } = useTheme();
+  const tabBarHeight = useTabBarHeight();
   const { t, i18n } = useTranslation();
   const numColumns = useResponsiveColumns();
   const router = useRouter();
@@ -587,7 +589,7 @@ export default function Home() {
             onRetry={() => void homeFeed.loadMore()}
           />
         }
-        contentContainerStyle={{ paddingBottom: spacing.xxl }}
+        contentContainerStyle={{ paddingBottom: spacing.xxl + tabBarHeight }}
       />
     </Screen>
   );

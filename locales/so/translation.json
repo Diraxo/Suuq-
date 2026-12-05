@@ -88,6 +88,8 @@
     "search": "Raadi",
     "sell": "Iibi",
     "chats": "Fariimaha",
+    "chatsUnread_one": "Fariimaha, {{count}} fariin oo aan la akhriyin",
+    "chatsUnread_other": "Fariimaha, {{count}} fariimood oo aan la akhriyin",
     "profile": "Astaanta"
   },
   "onboarding": {

@@ -1,3 +1,4 @@
+import { useTabBarHeight } from '@/components/tabbar/useTabBarHeight';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { View, FlatList, Pressable, ScrollView, RefreshControl, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -53,6 +54,7 @@ const FILTER_LABEL_KEYS: Record<FilterId, string> = {
 
 export default function Search() {
   const { colors, spacing, radius } = useTheme();
+  const tabBarHeight = useTabBarHeight();
   const { t, i18n } = useTranslation();
   const lang = toLang(i18n.language);
   const router = useRouter();
@@ -330,7 +332,7 @@ export default function Search() {
             keyExtractor={(item) => item.id}
             numColumns={numColumns}
             columnWrapperStyle={numColumns > 1 ? { gap: spacing.sm } : undefined}
-            contentContainerStyle={{ paddingTop: spacing.md, paddingBottom: spacing.xxl, opacity: session.status === 'loading' && !loadingFirst ? 0.6 : 1 }}
+            contentContainerStyle={{ paddingTop: spacing.md, paddingBottom: spacing.xxl + tabBarHeight, opacity: session.status === 'loading' && !loadingFirst ? 0.6 : 1 }}
             onEndReached={loadMore}
             onEndReachedThreshold={0.6}
             refreshControl={

@@ -1,3 +1,4 @@
+import { useTabBarHeight } from '@/components/tabbar/useTabBarHeight';
 import { useState } from 'react';
 import { View, Pressable, ScrollView, ActivityIndicator, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -55,6 +56,7 @@ const MENU: { icon: keyof typeof Ionicons.glyphMap; labelKey: string; href: stri
 
 export default function Profile() {
   const { colors, spacing } = useTheme();
+  const tabBarHeight = useTabBarHeight();
   const { t } = useTranslation();
   const router = useRouter();
   const profile = useAuthStore((s) => s.profile);
@@ -148,7 +150,7 @@ export default function Profile() {
 
   return (
     <Screen>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: spacing.xxl }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: spacing.xxl + tabBarHeight }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.xs }}>
           <Pressable
             onPress={() => setSearching(true)}

@@ -8,6 +8,7 @@ import { ChatUnreadBadge } from '@/components/ChatUnreadBadge';
 import { requireAuth } from '@/store/authPrompt';
 import { guardCall } from '@/lib/navGuard';
 import { homeRefresh } from '@/store/homeRefresh';
+import { FloatingTabBar } from '@/components/tabbar/FloatingTabBar';
 
 // A render error in this route shows a friendly retry screen instead of closing the app.
 export { ErrorFallback as ErrorBoundary } from '@/components/ErrorFallback';
@@ -20,22 +21,21 @@ export default function TabsLayout() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <OfflineBanner />
     <Tabs
+      tabBar={(props) => <FloatingTabBar {...props} centerRoute="post-tab" badges={{ chats: <ChatUnreadBadge /> }} />}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: {
-          backgroundColor: colors.tabBarBackground,
-          borderTopColor: colors.border,
-        },
+        // The custom bar floats over the screen so content scrolls under the glass; screens pad by useTabBarHeight() (components/tabbar),
+        // which uses the same geometry as FloatingTabBar.
       }}
     >
       <Tabs.Screen
       name="home"
       options={{
       title: t('nav.home'),
-       tabBarIcon: ({ color, size }) => (
-      <Ionicons name="home" color={color} size={size} />
+       tabBarIcon: ({ color, size, focused }) => (
+      <Ionicons name={focused ? 'home' : 'home-outline'} color={color} size={size} />
     ),
   }}
   listeners={({ navigation }) => ({
@@ -55,13 +55,14 @@ export default function TabsLayout() {
           title: t('nav.search'),
           // Without this the tab bar rides up on top of the keyboard and eats the room the results need.
           tabBarHideOnKeyboard: true,
-          tabBarIcon: ({ color, size }) => <Ionicons name="search" color={color} size={size} />,
+          tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? 'search' : 'search-outline'} color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="post-tab"
         options={{
           title: t('nav.sell'),
+          // Rendered as the raised Sell button by FloatingTabBar (centerRoute); this icon is the fallback for the default bar.
           tabBarIcon: ({ color, size }) => <Ionicons name="add-circle" color={color} size={size + 4} />,
         }}
         listeners={({ navigation }) => ({
@@ -75,11 +76,9 @@ export default function TabsLayout() {
         name="chats"
         options={{
           title: t('nav.chats'),
-          tabBarIcon: ({ color, size }) => (
-            <View>
-              <Ionicons name="chatbubbles" color={color} size={size} />
-              <ChatUnreadBadge />
-            </View>
+          // The unread badge is attached by FloatingTabBar (badges prop) so it is not duplicated by the active/inactive icon pair.
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons name={focused ? 'chatbubbles' : 'chatbubbles-outline'} color={color} size={size} />
           ),
         }}
         listeners={({ navigation }) => ({
@@ -93,7 +92,7 @@ export default function TabsLayout() {
         name="profile"
         options={{
           title: t('nav.profile'),
-          tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color} size={size} />,
+          tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? 'person' : 'person-outline'} color={color} size={size} />,
         }}
       />
     </Tabs>

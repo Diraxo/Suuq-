@@ -1,3 +1,4 @@
+import { useTabBarHeight } from '@/components/tabbar/useTabBarHeight';
 import { useEffect, useState } from 'react';
 import { View, FlatList, Pressable, RefreshControl, LayoutAnimation, Platform, UIManager } from 'react-native';
 import { Image } from 'expo-image';
@@ -27,6 +28,7 @@ const ROW_LAYOUT_ANIMATION = {
 
 export default function Chats() {
   const { colors, spacing } = useTheme();
+  const tabBarHeight = useTabBarHeight();
   const { t } = useTranslation();
   const router = useRouter();
   const authed = useRequireAuthScreen();
@@ -72,6 +74,7 @@ export default function Chats() {
         <FlatList
           data={visibleRows}
           keyExtractor={(r) => r.id}
+          contentContainerStyle={{ paddingBottom: tabBarHeight }}
           ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
           renderItem={({ item }: { item: ChatListRow }) => (

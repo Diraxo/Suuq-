@@ -88,6 +88,8 @@
     "search": "Search",
     "sell": "Sell",
     "chats": "Chats",
+    "chatsUnread_one": "Chats, {{count}} unread message",
+    "chatsUnread_other": "Chats, {{count}} unread messages",
     "profile": "Profile"
   },
   "onboarding": {
