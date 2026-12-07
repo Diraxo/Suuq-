@@ -275,7 +275,7 @@ test('duplicates: similar photo in another listing → review (still published a
 });
 
 test('own watermark and other-marketplace watermark are rejected with the friendly code', async () => {
-  const h = harness({ vision: async (seed) => ({ ...phone, text: seed === 10 ? 'Suuqiye Suuqiye' : 'jiji.so jiji.so' }) });
+  const h = harness({ vision: async (seed) => ({ ...phone, text: seed === 10 ? 'Suuqeeye Suuqeeye' : 'jiji.so jiji.so' }) });
   const r = await runScan(req([jpeg(10), jpeg(50)]), h.deps);
   assert.deepEqual(r.issues.map((i) => i.code).sort(), ['watermark_other', 'watermark_own']);
   assert.equal(h.log.publicPuts.length, 0);
@@ -306,14 +306,14 @@ test('promoteHeld publishes only approved, well-formed keys and removes the priv
 test('Vision response mapping', () => {
   const s = mapVisionResponse({
     labelAnnotations: [{ description: 'Mobile phone', score: 0.97 }],
-    textAnnotations: [{ description: 'Suuqiye\nSuuqiye' }],
+    textAnnotations: [{ description: 'Suuqeeye\nSuuqiye' }],
     safeSearchAnnotation: { adult: 'VERY_UNLIKELY', violence: 'UNLIKELY', racy: 'WEIRD' },
     localizedObjectAnnotations: [{ name: 'Phone', score: 0.9, boundingPoly: { normalizedVertices: [{ x: 0.1, y: 0.1 }, { x: 0.5, y: 0.1 }, { x: 0.5, y: 0.6 }, { x: 0.1, y: 0.6 }] } }],
   });
   assert.equal(s.safeSearch?.racy, 'UNKNOWN');
   assert.equal(s.labels[0].name, 'Mobile phone');
   assert.ok(Math.abs((s.objects?.[0].area ?? 0) - 0.2) < 1e-9);
-  assert.equal(s.text.includes('Suuqiye'), true);
+  assert.equal(s.text.includes('Suuqeeye'), true);
   assert.deepEqual(mapVisionResponse({}).labels, []);
   assert.throws(() => mapVisionResponse({ error: { code: 429 } }), /vision error/);
 });

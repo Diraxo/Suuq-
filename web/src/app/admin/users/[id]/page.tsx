@@ -87,10 +87,10 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
 
       <div className="rounded-xl border border-border bg-surface p-4 shadow-sm">
         <div className="flex min-w-0 items-start gap-3 sm:gap-4">
-          <AdminAvatar name={profile.full_name ?? 'SUUQIYE user'} url={profile.avatar_url} size={64} />
+          <AdminAvatar name={profile.full_name ?? 'SUUQEEYE user'} url={profile.avatar_url} size={64} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="break-words text-xl font-bold text-textPrimary sm:text-2xl">{profile.full_name ?? 'SUUQIYE user'}</h1>
+            <h1 className="break-words text-xl font-bold text-textPrimary sm:text-2xl">{profile.full_name ?? 'SUUQEEYE user'}</h1>
             {verified && <Badge label="Verified" tone="success" />}
             {suspended && <Badge label={suspendedUntil ? `Suspended · ends ${formatDateTime(profile.suspended_until)}` : 'Suspended'} tone="warning" />}
             {banned && <Badge label="Banned" tone="sale" />}
@@ -246,7 +246,7 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
       <AdminActionModal
         open={modal === 'warn'}
         title="Warn user"
-        description="The user is notified (as “Suuqiye Support Team”) and it is recorded in their moderation history."
+        description="The user is notified (as “Suuqeeye Support Team”) and it is recorded in their moderation history."
         confirmLabel="Send warning"
         showMessage
         onClose={() => setModal(null)}

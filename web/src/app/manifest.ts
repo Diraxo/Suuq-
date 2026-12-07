@@ -3,9 +3,9 @@ import type { MetadataRoute } from 'next';
 // Makes the site installable ("Add to Home Screen"), which is also what lets iOS deliver web push to it.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'SUUQIYE',
-    short_name: 'SUUQIYE',
-    description: 'SUUQIYE marketplace',
+    name: 'SUUQEEYE',
+    short_name: 'SUUQEEYE',
+    description: 'SUUQEEYE marketplace',
     start_url: '/',
     scope: '/',
     display: 'standalone',

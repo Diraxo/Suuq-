@@ -24,7 +24,7 @@ function lightLayout(width: number, height: number) {
   return { fontSize, items, cornerSize: Math.max(16, Math.round(base * 0.05)), margin: Math.round(base * 0.035) };
 }
 
-/** Repeating diagonal "Suuqiye" mark drawn over the picture itself (not the screen), from the same layout
+/** Repeating diagonal "Suuqeeye" mark drawn over the picture itself (not the screen), from the same layout
  *  the scan Worker bakes into published photos — so an ordinary screenshot of the viewer carries it. It is
  *  a deterrent, not protection: a determined person can crop or paint over it. Sized in the image's own
  *  coordinate space and scaled to the displayed rectangle, so zoom/pan (applied by the parent layer) can

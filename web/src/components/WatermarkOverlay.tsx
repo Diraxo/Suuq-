@@ -1,7 +1,7 @@
 'use client';
 
 // LEGACY FALLBACK ONLY. Photos published before the scan pipeline have no mark in their pixels; this draws a light,
-// repeating diagonal "Suuqiye" mark ON THE PHOTO so an ordinary screenshot of the page carries it. It is a deterrent, not
+// repeating diagonal "Suuqeeye" mark ON THE PHOTO so an ordinary screenshot of the page carries it. It is a deterrent, not
 // protection: the file itself stays unmarked. New photos arrive already watermarked (isWatermarkedDerivative) and never get
 // this overlay, so nothing is marked twice.
 //

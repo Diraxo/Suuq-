@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "SUUQIYE",
+    "name": "SUUQEEYE",
     "slug": "suuqplus-clean",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "orientation": "portrait",
     "icon": "./assets/images/fursad-icon.png",
     "scheme": "suuqplus",
@@ -66,7 +66,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "SUUQIYE uses your location once, when you tap Find listings near me, to suggest your country and city. It is not stored or shared.",
+          "locationWhenInUsePermission": "SUUQEEYE uses your location once, when you tap Find listings near me, to suggest your country and city. It is not stored or shared.",
           "isAndroidBackgroundLocationEnabled": false,
           "isIosBackgroundLocationEnabled": false
         }
@@ -74,8 +74,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "SUUQIYE needs access to your photos so you can add them to a listing.",
-          "cameraPermission": "SUUQIYE needs access to your camera so you can take photos for a listing.",
+          "photosPermission": "SUUQEEYE needs access to your photos so you can add them to a listing.",
+          "cameraPermission": "SUUQEEYE needs access to your camera so you can take photos for a listing.",
           "microphonePermission": false
         }
       ],

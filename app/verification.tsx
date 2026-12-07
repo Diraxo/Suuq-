@@ -47,7 +47,7 @@ export default function Verification() {
       </View>
 
       <View style={{ gap: spacing.sm }}>
-        {/* The only real verification state: granted by the SUUQIYE team (profiles.verified_at), never self-service. */}
+        {/* The only real verification state: granted by the SUUQEEYE team (profiles.verified_at), never self-service. */}
         <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Ionicons name={verifiedAt ? 'shield-checkmark' : 'shield-outline'} size={22} color={verifiedAt ? colors.success : colors.textMuted} />
           <View style={{ flex: 1, marginLeft: spacing.sm }}>

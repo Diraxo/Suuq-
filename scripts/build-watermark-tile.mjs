@@ -1,4 +1,4 @@
-// Pre-renders the seamless "Suuqiye" watermark tile used by the scan Worker's PNG-tile fallback
+// Pre-renders the seamless "Suuqeeye" watermark tile used by the scan Worker's PNG-tile fallback
 // (workers/image-scan/src/cloudflare.ts, WATERMARK_MODE=tile). Run when the mark's look changes:
 //   node scripts/build-watermark-tile.mjs
 // Needs `sharp` (a dependency of web/). Output is committed so the Worker never depends on fonts at runtime:
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sharp = createRequire(path.join(root, 'web', 'package.json'))('sharp');
 
-export const TILE = { w: 600, h: 360, fontSize: 54, angle: -30, opacity: 0.32, text: 'Suuqiye' };
+export const TILE = { w: 600, h: 360, fontSize: 54, angle: -30, opacity: 0.32, text: 'Suuqeeye' };
 // Two marks per tile, staggered like a brick wall.
 const MARKS = [[TILE.w / 4, TILE.h / 4], [(TILE.w * 3) / 4, (TILE.h * 3) / 4]];
 

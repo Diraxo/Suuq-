@@ -54,14 +54,18 @@ test('routing internals are never granted to clients and only the assigned agent
 });
 
 test('the three system lines the database writes are translated, with the agent name kept; other lines are untouched', () => {
-  assert.equal(localizeSupportSystem('Amina from Suuqiye Support joined the chat.', tr(so)), 'Amina oo ka tirsan Taageerada Suuqiye ayaa ku soo biiray wadahadalka.');
-  assert.equal(localizeSupportSystem('Amina from Suuqiye Support joined the chat.', tr(en)), 'Amina from Suuqiye Support joined the chat.');
-  assert.match(localizeSupportSystem('This chat has ended. Thanks for contacting Suuqiye Support.', tr(so)), /^Wadahadalkan wuu dhammaaday/);
+  assert.equal(localizeSupportSystem('Amina from Suuqeeye Support joined the chat.', tr(so)), 'Amina oo ka tirsan Taageerada Suuqeeye ayaa ku soo biiray wadahadalka.');
+  assert.equal(localizeSupportSystem('Amina from Suuqeeye Support joined the chat.', tr(en)), 'Amina from Suuqeeye Support joined the chat.');
+  assert.match(localizeSupportSystem('This chat has ended. Thanks for contacting Suuqeeye Support.', tr(so)), /^Wadahadalkan wuu dhammaaday/);
   assert.match(localizeSupportSystem('This chat ended because there was no reply for 30 minutes. You can start a new chat any time.', tr(so)), /30 daqiiqo/);
+  // lines stored before the rename are still recognised
+  assert.match(localizeSupportSystem('Amina from Suuqiye Support joined the chat.', tr(so)), /Taageerada Suuqeeye/);
+  assert.match(localizeSupportSystem('This chat has ended. Thanks for contacting Suuqiye Support.', tr(so)), /^Wadahadalkan wuu dhammaaday/);
   assert.equal(localizeSupportSystem('Your appeal was approved.', tr(so)), 'Your appeal was approved.');
 });
 
 test('the database wording the app matches on has not drifted', () => {
-  const sql = fs.readFileSync(path.join(root, 'supabase/proposed/0092_live_support.sql'), 'utf8');
-  for (const line of [' from Suuqiye Support joined the chat.', 'This chat has ended. Thanks for contacting Suuqiye Support.', 'This chat ended because there was no reply for 30 minutes. You can start a new chat any time.']) assert.ok(sql.includes(line), line);
+  // 0094 renames the brand inside whatever the database already has, so compare against the renamed wording.
+  const sql = fs.readFileSync(path.join(root, 'supabase/proposed/0092_live_support.sql'), 'utf8').replace(/Suuqiye/g, 'Suuqeeye');
+  for (const line of [' from Suuqeeye Support joined the chat.', 'This chat has ended. Thanks for contacting Suuqeeye Support.', 'This chat ended because there was no reply for 30 minutes. You can start a new chat any time.']) assert.ok(sql.includes(line), line);
 });

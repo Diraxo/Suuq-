@@ -13,8 +13,8 @@ const COPY: Record<WebPushState, string> = {
   on: 'Push notifications are on for this device.',
   off: 'Get a notification for new messages, offers and replies from support.',
   denied: 'Notifications are blocked for this site. Allow them in your browser or phone settings, then come back here.',
-  unsupported: 'This browser does not support push notifications. On iPhone, add SUUQIYE to your Home Screen first.',
-  unconfigured: 'Push notifications are not available yet on the web. Use the SUUQIYE app to receive them.',
+  unsupported: 'This browser does not support push notifications. On iPhone, add SUUQEEYE to your Home Screen first.',
+  unconfigured: 'Push notifications are not available yet on the web. Use the SUUQEEYE app to receive them.',
 };
 
 export default function PushNotificationsPage() {

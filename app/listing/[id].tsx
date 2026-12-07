@@ -346,7 +346,7 @@ export default function ListingDetail() {
   const marketStats = comparables.data ? getMarketPriceStats(listing, comparables.data) : null;
 
   const shareListing = () => {
-    Share.share({ message: `${t('listing.shareMessage', { title: listing.title, price: listingPriceText(t, listing, formatBirr), brand: 'SUUQIYE' })}
+    Share.share({ message: `${t('listing.shareMessage', { title: listing.title, price: listingPriceText(t, listing, formatBirr), brand: 'SUUQEEYE' })}
 https://suuqiye.online/listing/${listing.id}` }).catch(() => {});
   };
 

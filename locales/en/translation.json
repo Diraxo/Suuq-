@@ -12,11 +12,11 @@
   },
   "appUpdate": {
     "title": "Update required",
-    "body": "A newer version of SUUQIYE is available and is required to continue. Update now to keep buying and selling.",
+    "body": "A newer version of SUUQEEYE is available and is required to continue. Update now to keep buying and selling.",
     "cta": "Update now",
     "checking": "Checking for updates…",
     "offline": "We couldn't check for updates. Check your connection and try again.",
-    "openFailed": "Couldn't open the store. Open the store app and search for SUUQIYE.",
+    "openFailed": "Couldn't open the store. Open the store app and search for SUUQEEYE.",
     "retry": "Try again",
     "version": "Your version: {{version}}",
     "ios": "App Store",
@@ -33,7 +33,7 @@
     },
     "normal": {
       "title": "A new version is available",
-      "body": "A new version of SUUQIYE is available with improvements and bug fixes."
+      "body": "A new version of SUUQEEYE is available with improvements and bug fixes."
     },
     "important": {
       "title": "A major update is available",
@@ -235,7 +235,7 @@
     },
     "notificationPreferences": {
       "title": "Push Notifications",
-      "disabledTitle": "Notifications are turned off for SUUQIYE",
+      "disabledTitle": "Notifications are turned off for SUUQEEYE",
       "disabledMessage": "Enable notifications in your device settings to receive pushes for the categories below.",
       "openDeviceSettingsA11y": "Open device notification settings",
       "openSettings": "Open Settings",
@@ -527,7 +527,7 @@
       "subtitle": "Buyers nearby can find it right now. We'll notify you the moment someone messages.",
       "viewListing": "View listing",
       "shareListing": "Share listing",
-      "shareMessage": "Check out my new listing on SUUQIYE!",
+      "shareMessage": "Check out my new listing on SUUQEEYE!",
       "postAnotherItem": "Post another item"
     },
     "titleExamples": {
@@ -3559,7 +3559,7 @@
       "previewSubtitle": "This is how buyers will see your listing.",
       "noCitySelected": "No city selected",
       "publishedTitle": "Listing published",
-      "publishedBody": "Your listing is live on SUUQIYE — visible in the app and on the web, right alongside everyone else’s.",
+      "publishedBody": "Your listing is live on SUUQEEYE — visible in the app and on the web, right alongside everyone else’s.",
       "backHome": "Back to home",
       "requiredSr": "(required)"
     },
@@ -3612,7 +3612,7 @@
         "message": "The request timed out. Check your connection and try again."
       },
       "unreachable": {
-        "title": "Can't reach SUUQIYE right now",
+        "title": "Can't reach SUUQEEYE right now",
         "message": "We couldn't reach our servers. Please try again in a moment."
       },
       "authExpired": {
@@ -3653,7 +3653,7 @@
     "failed": "Could not delete your account. Check your connection and try again."
   },
   "authFlow": {
-    "welcomeMessage": "🎉 Welcome to SUUQIYE! You're all set. Start exploring nearby listings or post your first item.",
+    "welcomeMessage": "🎉 Welcome to SUUQEEYE! You're all set. Start exploring nearby listings or post your first item.",
     "loggedInSuccess": "Logged in successfully"
   },
   "bulkUpload": {
@@ -3737,7 +3737,7 @@
         "doneTitle_one": "{{count}} listing published",
         "doneTitle_other": "{{count}} listings published",
         "canLeave": "You can leave this screen. Processing continues, and ready listings are published when you come back.",
-        "offline": "Can’t reach Suuqiye right now. Retrying…",
+        "offline": "Can’t reach Suuqeeye right now. Retrying…",
         "rowFailed": "We couldn’t fetch or check these photos. You can retry.",
         "rowNeedsChanges": "A photo wasn’t accepted. Please use different photos and upload this listing again.",
         "publishFailed": "This listing couldn’t be published yet. We’ll try again.",
@@ -3790,10 +3790,10 @@
     "showLess": "Show less",
     "message": "Message",
     "share": "Share",
-    "shareMessage": "{{name}} on SUUQIYE",
+    "shareMessage": "{{name}} on SUUQEEYE",
     "rating": "Rating",
     "ratingNew": "New",
-    "since": "On SUUQIYE since {{date}}",
+    "since": "On SUUQEEYE since {{date}}",
     "noListingsTitle": "No active listings yet",
     "noListingsMessage": "New items from this business will show up here.",
     "noListingsSelf": "Post your first listing to start selling.",
@@ -3895,7 +3895,7 @@
   },
   "nearMe": {
     "title": "Find what's near you",
-    "message": "SUUQIYE can use your location once to suggest your country and city. Your location isn't stored or shared, and you can always choose manually.",
+    "message": "SUUQEEYE can use your location once to suggest your country and city. Your location isn't stored or shared, and you can always choose manually.",
     "findNear": "Find listings near me",
     "chooseManually": "Choose manually",
     "locating": "Finding your location…",
@@ -3905,7 +3905,7 @@
     "noMatchTitle": "We couldn't match a city",
     "noMatchMessage": "Your location isn't close to a city we list yet. Choose your country and city instead.",
     "borderMessage": "You seem to be near a border, so we won't guess your country. Pick the right place below or choose manually.",
-    "outsideMessage": "Your location is outside the countries SUUQIYE currently covers. You can still browse by choosing a place.",
+    "outsideMessage": "Your location is outside the countries SUUQEEYE currently covers. You can still browse by choosing a place.",
     "nearbyMarkets": "Nearby places:",
     "deniedTitle": "Location is off",
     "deniedMessage": "No problem — you can still browse by choosing your country and city. You can turn location on in Settings anytime.",
@@ -3967,7 +3967,7 @@
     "fallbackWider": "Explore nearby areas: more from {{place}}",
     "fallbackOther": "You may also like",
     "fallbackOtherPlace": "You may also like in {{place}}",
-    "fallbackMarketplace": "More from Suuqiye",
+    "fallbackMarketplace": "More from Suuqeeye",
     "fallbackNote": "These don't match {{selection}}, so they're shown separately.",
     "backToSelection": "Back to {{selection}}",
     "updating": "Updating…",
@@ -4035,7 +4035,7 @@
       "notifications": "Notifications",
       "settings": "Settings",
       "help": "Help & Support",
-      "about": "About SUUQIYE"
+      "about": "About SUUQEEYE"
     },
     "newSeller": "New Seller",
     "editProfile": "Edit Profile",
@@ -4049,7 +4049,7 @@
     "viewSold": "View sold listings",
     "viewFollowers": "View followers",
     "viewReviews": "View reviews",
-    "defaultUserName": "SUUQIYE user",
+    "defaultUserName": "SUUQEEYE user",
     "guestUser": "Guest User",
     "guestPrompt": "Sign in to access your listings, favorites, reviews and seller dashboard.",
     "avatarOptions": "Profile photo options",
@@ -4126,7 +4126,7 @@
       "tooMany": "Too many location requests today. Please try again tomorrow.",
       "submitFailed": "Couldn't submit the location. Please try again.",
       "pendingNote": "Awaiting admin review",
-      "activeHeader": "Where SUUQIYE is active",
+      "activeHeader": "Where SUUQEEYE is active",
       "allCountriesHeader": "All countries",
       "allCountries": "All countries",
       "useWhole": "Use all of {{name}}"
@@ -4177,7 +4177,7 @@
     "signOutConfirm": {
       "dismiss": "Dismiss",
       "title": "Sign Out",
-      "message": "Are you sure you want to sign out of SUUQIYE?",
+      "message": "Are you sure you want to sign out of SUUQEEYE?",
       "confirm": "Sign Out"
     },
     "themeToggle": {
@@ -4361,7 +4361,7 @@
     "reopen": {
       "button": "Mark as available again",
       "confirmTitle": "Make this listing available again?",
-      "confirmMessage": "Marked as sold by mistake? This puts the listing back on SUUQIYE so buyers can see and contact you again.",
+      "confirmMessage": "Marked as sold by mistake? This puts the listing back on SUUQEEYE so buyers can see and contact you again.",
       "confirmYes": "Yes, make available",
       "success": "Listing is available again",
       "errorTitle": "Could not make the listing available"
@@ -4458,13 +4458,13 @@
     "notFoundMessage": "This seller's profile may have been removed or is no longer available.",
     "youBlocked": "You blocked {{name}}",
     "profileUnavailable": "Profile unavailable",
-    "blockedHiddenMessage": "Their profile, listings, and messages are hidden. You won't see each other on SUUQIYE until you unblock them.",
+    "blockedHiddenMessage": "Their profile, listings, and messages are hidden. You won't see each other on SUUQEEYE until you unblock them.",
     "profileUnavailableMessage": "This profile isn't available.",
     "blockThisUser": "Block this user",
     "reportThisUser": "Report this user",
     "memberSince": "{{city}} · Member since {{date}}",
     "ratingBadge": "⭐ {{rating}} ({{count}})",
-    "suuqPlusMember": "SUUQIYE member",
+    "suuqPlusMember": "SUUQEEYE member",
     "businessBadge": "Business",
     "memberSinceOnly": "Member since {{date}}",
     "trustedSeller": "Trusted Seller",
@@ -4603,7 +4603,7 @@
   "support": {
     "title": "Notices & support",
     "contact": "Contact support",
-    "noticesHeading": "Notices from Suuqiye Support Team",
+    "noticesHeading": "Notices from Suuqeeye Support Team",
     "noNotices": "No notices. If we ever take action on your account or a listing, you'll see it here.",
     "conversationsHeading": "Your conversations with support",
     "noConversations": "No conversations yet",
@@ -4631,8 +4631,8 @@
       "appealListing": "Appeal a listing decision",
       "appealSuspension": "Appeal your suspension",
       "appealBan": "Appeal your ban",
-      "contactIntro": "Ask a question or tell us about a problem. A member of the Suuqiye Support Team will reply here.",
-      "appealIntro": "Tell us why the decision should be reversed. A member of the Suuqiye Support Team will review it and reply here.",
+      "contactIntro": "Ask a question or tell us about a problem. A member of the Suuqeeye Support Team will reply here.",
+      "appealIntro": "Tell us why the decision should be reversed. A member of the Suuqeeye Support Team will review it and reply here.",
       "subject": "Subject",
       "message": "Message",
       "yourAppeal": "Your appeal",
@@ -4641,7 +4641,7 @@
       "submitAppeal": "Submit appeal"
     },
     "thread": {
-      "team": "Suuqiye Support Team",
+      "team": "Suuqeeye Support Team",
       "reply": "Write a reply…",
       "send": "Send",
       "closed": "This conversation is closed.",
@@ -4669,7 +4669,7 @@
     "notice": {
       "listing_removed": {
         "title": "Your listing was removed",
-        "body": "Your listing “{{item}}” was removed because it does not follow the SUUQIYE community guidelines. If you think this is a mistake, contact support."
+        "body": "Your listing “{{item}}” was removed because it does not follow the SUUQEEYE community guidelines. If you think this is a mistake, contact support."
       },
       "listing_deactivated": {
         "title": "Your listing was deactivated",
@@ -4681,7 +4681,7 @@
       },
       "warning": {
         "title": "You received a warning",
-        "body": "Your account received a warning for not following the SUUQIYE community guidelines."
+        "body": "Your account received a warning for not following the SUUQEEYE community guidelines."
       },
       "suspension": {
         "title": "Your account is suspended",
@@ -4719,9 +4719,9 @@
       "signOut": "Sign out",
       "continue": "Continue browsing"
     },
-    "teamLabel": "Suuqiye Support Team",
+    "teamLabel": "Suuqeeye Support Team",
     "live": {
-      "heroTitle": "Suuqiye Support",
+      "heroTitle": "Suuqeeye Support",
       "online": "Online now",
       "onlineNames": "{{names}} is online",
       "away": "We’re away right now",
@@ -4762,8 +4762,8 @@
       "reply": "Write a message…",
       "appeals": "Appeals and decisions",
       "sys": {
-        "joined": "{{name}} from Suuqiye Support joined the chat.",
-        "ended": "This chat has ended. Thanks for contacting Suuqiye Support.",
+        "joined": "{{name}} from Suuqeeye Support joined the chat.",
+        "ended": "This chat has ended. Thanks for contacting Suuqeeye Support.",
         "idle": "This chat ended because there was no reply for 30 minutes. You can start a new chat any time."
       },
       "errTopic": "Please choose a topic.",
@@ -4772,10 +4772,10 @@
   },
   "verification": {
     "status": {
-      "verified": "Verified by SUUQIYE",
+      "verified": "Verified by SUUQEEYE",
       "verifiedHint": "Buyers see a Verified badge on your profile and listings.",
       "notVerified": "Not verified yet",
-      "notVerifiedHint": "The SUUQIYE team grants verification after reviewing an account. It is not automatic and cannot be requested from this screen."
+      "notVerifiedHint": "The SUUQEEYE team grants verification after reviewing an account. It is not automatic and cannot be requested from this screen."
     },
     "title": "Verification",
     "googleAccount": "{{provider}} account",
@@ -4824,7 +4824,7 @@
     "server": {
       "verified": {
         "title": "You are now verified",
-        "body": "Your SUUQIYE account has been verified. The verified badge now shows on your profile and listings."
+        "body": "Your SUUQEEYE account has been verified. The verified badge now shows on your profile and listings."
       },
       "verification_revoked": {
         "title": "Your verification was removed",
@@ -4978,19 +4978,19 @@
       "busy": "Your photos are already being checked. Please wait a moment and try again.",
       "unreadable": "One of the photos could not be read. Please replace it and try again.",
       "failed": "We couldn’t finish checking your photos. Your draft is safe. Please try again.",
-      "update_required": "Please update Suuqiye to add photos. This version can no longer upload listing photos.",
+      "update_required": "Please update Suuqeeye to add photos. This version can no longer upload listing photos.",
       "not_verified": "One or more photos couldn’t be verified. Please check your photos again and try publishing.",
-      "photo_rejected": "One of the photos can’t be used on Suuqiye. Please replace it and try again.",
+      "photo_rejected": "One of the photos can’t be used on Suuqeeye. Please replace it and try again.",
       "policy_unavailable": "We couldn’t prepare your photo check right now. Your draft is safe. Please try again."
     },
     "issue": {
       "watermark_own": {
         "title": "Please upload the original photo",
-        "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqiye will add its own watermark when your listing is published."
+        "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqeeye will add its own watermark when your listing is published."
       },
       "watermark_other": {
         "title": "Please upload the original photo",
-        "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqiye will add its own watermark when your listing is published."
+        "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqeeye will add its own watermark when your listing is published."
       },
       "watermark_uncertain": {
         "title": "We couldn’t tell if this photo has a watermark",
@@ -4998,7 +4998,7 @@
       },
       "duplicate_listing": {
         "title": "This photo looks familiar",
-        "message": "This photo looks similar to an image already on Suuqiye. Please use your own original photo, or continue and we will review it."
+        "message": "This photo looks similar to an image already on Suuqeeye. Please use your own original photo, or continue and we will review it."
       },
       "duplicate_in_batch": {
         "title": "Same photo added twice",
@@ -5006,11 +5006,11 @@
       },
       "prohibited_content": {
         "title": "This photo can’t be used",
-        "message": "This photo can’t be used in a Suuqiye listing. Please choose an image that follows our content rules."
+        "message": "This photo can’t be used in a Suuqeeye listing. Please choose an image that follows our content rules."
       },
       "weapon": {
         "title": "This photo can’t be used",
-        "message": "This photo can’t be used in a Suuqiye listing. Please choose an image that follows our content rules."
+        "message": "This photo can’t be used in a Suuqeeye listing. Please choose an image that follows our content rules."
       },
       "weapon_uncertain": {
         "title": "This photo needs a quick review",
@@ -5157,8 +5157,8 @@
   },
   "web": {
     "t": {
-      "version100": "Version 1.0.0",
-      "suuqiyeIsAMarketplaceBuilt": "SUUQIYE is a marketplace built around how people already do business. Browse listings by category, search for exactly what you need, and message sellers directly to ask questions, negotiate, and arrange a meetup. List an item in minutes with photos, a price, and a description, then track offers and messages from interested buyers. Follow sellers you trust, save your favorite listings, and leave reviews to help others shop with confidence.",
+      "version100": "Version 1.2.0",
+      "suuqiyeIsAMarketplaceBuilt": "SUUQEEYE is a marketplace built around how people already do business. Browse listings by category, search for exactly what you need, and message sellers directly to ask questions, negotiate, and arrange a meetup. List an item in minutes with photos, a price, and a description, then track offers and messages from interested buyers. Follow sellers you trust, save your favorite listings, and leave reviews to help others shop with confidence.",
       "thatFileIsTooLarge": "That file is too large. Keep each CSV under 2 MB and split big inventories into several files.",
       "chooseACsvFileExport": "Choose a .csv file. Export your spreadsheet as “CSV (comma delimited)”.",
       "thatDoesnTLookLike": "That doesn’t look like a CSV text file.",
@@ -5167,7 +5167,7 @@
       "chooseCsvFile": "Choose CSV file",
       "couldNotLoadTheList": "Could not load the list of cities. Reload the page and try again.",
       "checkingYourRows": "Checking your rows…",
-      "suuqiyeIsFreeDuringThe": "SUUQIYE is free during the first year. Paid business plans may be added later.",
+      "suuqiyeIsFreeDuringThe": "SUUQEEYE is free during the first year. Paid business plans may be added later.",
       "yourAccountOrStorefrontIs": "Your account or storefront is suspended, so this is not available.",
       "thatImageCannotBeUsed": "That image cannot be used. Choose a different photo.",
       "nameAndAddressCannotChange": "Name and address cannot change while verification is pending.",
@@ -5202,7 +5202,7 @@
       "notFollowingAnyoneYet": "Not following anyone yet",
       "whenSomeoneFollowsYouThey": "When someone follows you, they appear here.",
       "followSellersFromTheirProfile": "Follow sellers from their profile to see them here.",
-      "isSuuqiyeFreeToUse": "Is SUUQIYE free to use?",
+      "isSuuqiyeFreeToUse": "Is SUUQEEYE free to use?",
       "itMayHaveBeenRemoved": "It may have been removed.",
       "pleaseFillInEveryRequired": "Please fill in every required field and keep at least one photo.",
       "deleteThisListingThisCannot": "Delete this listing? This cannot be undone.",
@@ -5222,7 +5222,7 @@
       "postAnItemToSee": "Post an item to see it here.",
       "nothingInThisTabYet": "Nothing in this tab yet.",
       "dropPrice": "Set a discount",
-      "pageNotFoundSuuqiye": "Page not found — SUUQIYE",
+      "pageNotFoundSuuqiye": "Page not found — SUUQEEYE",
       "error404": "Error 404",
       "pageNotFound": "Page not found",
       "thePageYouReLooking": "The page you’re looking for doesn’t exist or may have been moved. Check the address, or head back to the marketplace.",
@@ -5277,9 +5277,9 @@
       "noCounterfeitOrStolenGoods": "No counterfeit or stolen goods",
       "listingCounterfeitReplicaOrStolen": "Listing counterfeit, replica, or stolen items is not allowed and may be reported to local authorities.",
       "noAdultContent": "No adult content",
-      "suuqiyeIsAFamilyFriendly": "SUUQIYE is a family-friendly marketplace. Sexually explicit content, in listings, photos, or messages, is not allowed.",
+      "suuqiyeIsAFamilyFriendly": "SUUQEEYE is a family-friendly marketplace. Sexually explicit content, in listings, photos, or messages, is not allowed.",
       "noScams": "No scams",
-      "neverAskABuyerTo": "Never ask a buyer to pay before they inspect an item, and never send money to a seller you have not met or verified. SUUQIYE never asks for payment through the app.",
+      "neverAskABuyerTo": "Never ask a buyer to pay before they inspect an item, and never send money to a seller you have not met or verified. SUUQEEYE never asks for payment through the app.",
       "beRespectful": "Be respectful",
       "harassmentHateSpeechThreatsAnd": "Harassment, hate speech, threats, and impersonating another person or business are not tolerated in listings, messages, or reviews.",
       "whatHappensIfYouBreak": "What happens if you break these rules",
@@ -5295,29 +5295,29 @@
       "profileSavedCheckYourInbox": "Profile saved. Check your inbox to confirm your new email address.",
       "youDonTHavePermission": "You don't have permission to change this profile.",
       "phoneCountry": "Phone country",
-      "deleteYourSuuqiyeAccountThis": "Delete your SUUQIYE account? This permanently removes your listings, messages, favorites, and profile. This cannot be undone.",
+      "deleteYourSuuqiyeAccountThis": "Delete your SUUQEEYE account? This permanently removes your listings, messages, favorites, and profile. This cannot be undone.",
       "informationWeCollect": "Information we collect",
-      "accountInformationFromGoogleSign": "Account information from Google Sign-In or Sign in with Apple (your name, your email address — which may be an Apple private relay address if you choose to hide your email — and, with Google, your profile photo), used to create your SUUQIYE profile. Profile details you choose to add, such as phone number, city/region, gender, birthday, bio, and — for business accounts — business name, description, address, website, hours, logo, banner, and delivery availability. Listing content you post, including titles, descriptions, categories, prices, condition, city/region, and photos. Content generated by using the app, such as favorites, follows, reviews you give or receive, offers, saved searches, saved addresses, recently viewed listings, chat messages, and reports you file. A device notification token used only to deliver push notifications to your device.",
+      "accountInformationFromGoogleSign": "Account information from Google Sign-In or Sign in with Apple (your name, your email address — which may be an Apple private relay address if you choose to hide your email — and, with Google, your profile photo), used to create your SUUQEEYE profile. Profile details you choose to add, such as phone number, city/region, gender, birthday, bio, and — for business accounts — business name, description, address, website, hours, logo, banner, and delivery availability. Listing content you post, including titles, descriptions, categories, prices, condition, city/region, and photos. Content generated by using the app, such as favorites, follows, reviews you give or receive, offers, saved searches, saved addresses, recently viewed listings, chat messages, and reports you file. A device notification token used only to deliver push notifications to your device.",
       "photosAndFiles": "Photos and files",
       "photosYouUploadListingPhotos": "Photos you upload — listing photos, your profile picture, and business logo/banner — are stored with Cloudflare R2, our image hosting provider. Our database stores only the resulting image addresses, never your raw photo files.",
-      "theSuuqiyeWebsiteDoesNot": "The SUUQIYE website does not access your device location. The SUUQIYE mobile app only uses your device location if you tap \"Find listings near me\" on the home screen. The phone then asks for permission, and the app takes a single approximate reading while it is open to suggest your country and city — never in the background. The reading is matched to our list of cities on your device; the coordinates are not sent to our servers, not stored, and not shared. Only the place you confirm is saved, on your device, as your browsing filter. On Android, the operating system may use Google Play services to determine the position, under Google's own terms. You can decline and choose your country and city manually, or turn location off at any time in your device settings. City and region on your profile, listings, and pickups are values you choose yourself from a list.",
+      "theSuuqiyeWebsiteDoesNot": "The SUUQEEYE website does not access your device location. The SUUQEEYE mobile app only uses your device location if you tap \"Find listings near me\" on the home screen. The phone then asks for permission, and the app takes a single approximate reading while it is open to suggest your country and city — never in the background. The reading is matched to our list of cities on your device; the coordinates are not sent to our servers, not stored, and not shared. Only the place you confirm is saved, on your device, as your browsing filter. On Android, the operating system may use Google Play services to determine the position, under Google's own terms. You can decline and choose your country and city manually, or turn location off at any time in your device settings. City and region on your profile, listings, and pickups are values you choose yourself from a list.",
       "howWeUseYourData": "How we use your data",
       "toOperateTheMarketplaceShow": "To operate the marketplace — show your listings, connect you with buyers and sellers through chat and offers, and send relevant notifications — to keep the platform safe by reviewing reports and blocking abusive accounts, and to improve the app based on aggregate usage patterns. We do not use your data for advertising, and we do not sell it to third parties.",
       "weUsePushNotificationsDelivered": "We use push notifications, delivered through Firebase Cloud Messaging (a Google service) and, on iOS, the Apple Push Notification service, to alert you to new messages, offers, favorites, follows, reviews, discounts, and account activity. You can turn categories of notifications on or off anytime in Settings > Notification Preferences, and revoke notification permission from your device settings.",
       "sharingAndThirdPartyServices": "Sharing and third-party services",
-      "weShareDataOnlyWith": "We share data only with the service providers that run SUUQIYE, solely to provide the app's functionality: Supabase (our database, authentication, and in-app chat), Google (Sign-In and Firebase Cloud Messaging for push delivery), Apple (Sign in with Apple and, on iOS, the Apple Push Notification service), and Cloudflare R2 (image hosting). We do not sell your personal data, and we do not use advertising or analytics services that track you across other apps.",
-      "accessToYourDataIn": "Access to your data in our database is restricted with row-level security policies, so only you can read or change your private information, and only what's meant to be public — like listings and profile info — is visible to others. Photo uploads use short-lived, single-use signed links rather than exposing storage credentials to the app. Data sent to and from SUUQIYE is encrypted in transit.",
+      "weShareDataOnlyWith": "We share data only with the service providers that run SUUQEEYE, solely to provide the app's functionality: Supabase (our database, authentication, and in-app chat), Google (Sign-In and Firebase Cloud Messaging for push delivery), Apple (Sign in with Apple and, on iOS, the Apple Push Notification service), and Cloudflare R2 (image hosting). We do not sell your personal data, and we do not use advertising or analytics services that track you across other apps.",
+      "accessToYourDataIn": "Access to your data in our database is restricted with row-level security policies, so only you can read or change your private information, and only what's meant to be public — like listings and profile info — is visible to others. Photo uploads use short-lived, single-use signed links rather than exposing storage credentials to the app. Data sent to and from SUUQEEYE is encrypted in transit.",
       "dataRetentionAndAccountDeletion": "Data retention and account deletion",
       "youCanEditOrDelete": "You can edit or delete most of your data from Settings at any time, including your profile, listings, favorites, and saved addresses. From Settings > Delete Account, you can permanently delete your account. This is irreversible and immediately removes your profile and business details, listings and photos, favorites, followers/following, reviews, saved searches and addresses, notifications and device tokens, and chat conversations from our systems. Reports you filed are also deleted; reports other users filed about your account may be retained for platform safety, consistent with standard moderation practice.",
-      "suuqiyeIsNotDirectedAt": "SUUQIYE is not directed at children. As stated in our Terms of Use, you must be at least 18 years old, or have a parent or guardian's permission, to create an account.",
+      "suuqiyeIsNotDirectedAt": "SUUQEEYE is not directed at children. As stated in our Terms of Use, you must be at least 18 years old, or have a parent or guardian's permission, to create an account.",
       "changesToThisPolicy": "Changes to this policy",
-      "weMayUpdateThisPolicy": "We may update this policy as SUUQIYE evolves. Material changes will be reflected here with an updated date.",
+      "weMayUpdateThisPolicy": "We may update this policy as SUUQEEYE evolves. Material changes will be reflected here with an updated date.",
       "questionsAboutThisPolicyOr": "Questions about this policy or your data can be sent to suuqiyesupport@gmail.com.",
       "pushNotificationsAreOnFor": "Push notifications are on for this device.",
       "getANotificationForNew": "Get a notification for new messages, offers and replies from support.",
       "notificationsAreBlockedForThis": "Notifications are blocked for this site. Allow them in your browser or phone settings, then come back here.",
-      "thisBrowserDoesNotSupport": "This browser does not support push notifications. On iPhone, add SUUQIYE to your Home Screen first.",
-      "pushNotificationsAreNotAvailable": "Push notifications are not available yet on the web. Use the SUUQIYE app to receive them.",
+      "thisBrowserDoesNotSupport": "This browser does not support push notifications. On iPhone, add SUUQEEYE to your Home Screen first.",
+      "pushNotificationsAreNotAvailable": "Push notifications are not available yet on the web. Use the SUUQEEYE app to receive them.",
       "couldNotTurnNotificationsOn": "Could not turn notifications on. Please try again.",
       "turnOnNotifications": "Turn on notifications",
       "addALabelAndAn": "Add a label and an address.",
@@ -5325,16 +5325,16 @@
       "homeWork": "Home, Work…",
       "cityOptional": "City (optional)",
       "saveThePlacesYouOften": "Save the places you often meet buyers or ship from.",
-      "suuqiyeIsAMarketplaceThat": "SUUQIYE is a marketplace that connects buyers and sellers. You must be at least 18 years old, or have a parent or guardian's permission, to create an account. Accounts are created using Google Sign-In or Sign in with Apple. You are responsible for everything posted or sent from your account.",
-      "sellersMustAccuratelyDescribeItems": "Sellers must accurately describe items, own the right to sell them, and use real photos of the actual item for sale. SUUQIYE is not a party to any transaction between buyers and sellers — we do not handle payments, shipping, or escrow, and we are not responsible for the quality, safety, or legality of items listed.",
-      "youMayNotListStolen": "You may not list stolen, counterfeit, illegal, or dangerous goods, or use SUUQIYE to harass, scam, mislead, or impersonate another person or business — see our Community Guidelines for details. Use the Report button on any listing, profile, or review to flag a violation. We may remove any listing, review, or account that violates these terms, our Community Guidelines, or local law, at our discretion.",
-      "weStronglyRecommendMeetingIn": "We strongly recommend meeting in a public place, inspecting an item before paying, and never sending money in advance to someone you have not met. SUUQIYE cannot reverse a payment made outside the app and is not liable for losses from in-person transactions.",
-      "youKeepOwnershipOfThe": "You keep ownership of the photos, text, and messages you post, but you grant SUUQIYE a license to host and display that content within the app so listings can be browsed, chats can be delivered, and reviews can be shown to other users. You are responsible for having the rights to anything you upload.",
+      "suuqiyeIsAMarketplaceThat": "SUUQEEYE is a marketplace that connects buyers and sellers. You must be at least 18 years old, or have a parent or guardian's permission, to create an account. Accounts are created using Google Sign-In or Sign in with Apple. You are responsible for everything posted or sent from your account.",
+      "sellersMustAccuratelyDescribeItems": "Sellers must accurately describe items, own the right to sell them, and use real photos of the actual item for sale. SUUQEEYE is not a party to any transaction between buyers and sellers — we do not handle payments, shipping, or escrow, and we are not responsible for the quality, safety, or legality of items listed.",
+      "youMayNotListStolen": "You may not list stolen, counterfeit, illegal, or dangerous goods, or use SUUQEEYE to harass, scam, mislead, or impersonate another person or business — see our Community Guidelines for details. Use the Report button on any listing, profile, or review to flag a violation. We may remove any listing, review, or account that violates these terms, our Community Guidelines, or local law, at our discretion.",
+      "weStronglyRecommendMeetingIn": "We strongly recommend meeting in a public place, inspecting an item before paying, and never sending money in advance to someone you have not met. SUUQEEYE cannot reverse a payment made outside the app and is not liable for losses from in-person transactions.",
+      "youKeepOwnershipOfThe": "You keep ownership of the photos, text, and messages you post, but you grant SUUQEEYE a license to host and display that content within the app so listings can be browsed, chats can be delivered, and reviews can be shown to other users. You are responsible for having the rights to anything you upload.",
       "weMaySuspendOrTerminate": "We may suspend or terminate accounts that violate these terms, receive repeated credible reports, or engage in fraudulent activity. You can permanently delete your account at any time from Settings > Delete Account; see our Privacy Policy for what is removed.",
-      "suuqiyeReliesOnThirdParty": "SUUQIYE relies on third-party services to operate, including Google (Sign-In and push notifications), Apple (Sign in with Apple and push notifications on iOS) and cloud hosting and storage providers. Your use of those underlying services may also be subject to their own terms.",
-      "theSuuqiyeNameLogoAnd": "The SUUQIYE name, logo, and app design are owned by SUUQIYE and may not be copied or used without permission. You keep ownership of your own content as described above.",
-      "suuqiyeIsProvidedAsIs": "SUUQIYE is provided \"as is.\" We do not guarantee the accuracy of listings, the conduct of users, or that the app will always be available or error-free. To the extent permitted by law, SUUQIYE is not liable for any indirect, incidental, or consequential damages arising from your use of the app.",
-      "weMayUpdateTheseTerms": "We may update these terms as SUUQIYE evolves. Continued use of the app after a change means you accept the updated terms.",
+      "suuqiyeReliesOnThirdParty": "SUUQEEYE relies on third-party services to operate, including Google (Sign-In and push notifications), Apple (Sign in with Apple and push notifications on iOS) and cloud hosting and storage providers. Your use of those underlying services may also be subject to their own terms.",
+      "theSuuqiyeNameLogoAnd": "The SUUQEEYE name, logo, and app design are owned by SUUQEEYE and may not be copied or used without permission. You keep ownership of your own content as described above.",
+      "suuqiyeIsProvidedAsIs": "SUUQEEYE is provided \"as is.\" We do not guarantee the accuracy of listings, the conduct of users, or that the app will always be available or error-free. To the extent permitted by law, SUUQEEYE is not liable for any indirect, incidental, or consequential damages arising from your use of the app.",
+      "weMayUpdateTheseTerms": "We may update these terms as SUUQEEYE evolves. Continued use of the app after a change means you accept the updated terms.",
       "questionsAboutTheseTermsCan": "Questions about these terms can be sent to suuqiyesupport@gmail.com.",
       "loadingStorefront": "Loading storefront",
       "loadingListings2": "Loading listings",
@@ -5359,7 +5359,7 @@
       "aMarketplaceBuiltAroundHow": "A marketplace built around how people already do business — browse, search, message sellers, and list an item in minutes.",
       "dragToMoveThePicture": "Drag to move the picture. Use the slider to zoom.",
       "usePhoto": "Use photo",
-      "suuqiyeHome": "SUUQIYE home",
+      "suuqiyeHome": "SUUQEEYE home",
       "dropThePrice": "Drop the price",
       "clickOrDropAnImage": "Click or drop an image",
       "removing": "Removing…",
@@ -5403,7 +5403,7 @@
       "thanksContacting": "Thanks for contacting us. The {{team}} will reply here — we’ll send you a notification when they do.",
       "timeTo": "to",
       "legal": "Legal",
-      "allRights": "© {{year}} SUUQIYE. All rights reserved.",
+      "allRights": "© {{year}} SUUQEEYE. All rights reserved.",
       "zoom": "Zoom",
       "live": "Live",
       "view": "View",
@@ -5458,7 +5458,7 @@
       "youReCurrentlyOfflineConnect": "You're currently offline. Connect to Wi-Fi or mobile data and try again.",
       "thatTookTooLong": "That took too long",
       "theRequestTimedOutCheck": "The request timed out. Check your connection and try again.",
-      "canTReachSuuqiyeRight": "Can't reach SUUQIYE right now",
+      "canTReachSuuqiyeRight": "Can't reach SUUQEEYE right now",
       "weCouldnTReachOur": "We couldn't reach our servers. Please try again in a moment.",
       "yourSessionHasExpired": "Your session has expired",
       "pleaseSignInAgainTo": "Please sign in again to continue.",
@@ -5488,7 +5488,7 @@
       "yourBrowserCannotProcessPhotos": "Your browser cannot process photos here. Try a different browser."
     },
     "l": {
-      "locationMobile": "SUUQIYE only uses your device location if you tap \"Find listings near me\" on the home screen. Your phone then asks for permission, and we take a single approximate reading while the app is open to suggest your country and city — never in the background. The reading is matched to our list of cities on your device; the coordinates are not sent to our servers, not stored, and not shared. Only the place you confirm is saved, on your device, as your browsing filter. On Android, the operating system may use Google Play services to determine the position, under Google's own terms. You can decline and choose your country and city manually, or turn location off at any time in your device settings. City and region on your profile, listings, and pickups are values you choose yourself from a list."
+      "locationMobile": "SUUQEEYE only uses your device location if you tap \"Find listings near me\" on the home screen. Your phone then asks for permission, and we take a single approximate reading while the app is open to suggest your country and city — never in the background. The reading is matched to our list of cities on your device; the coordinates are not sent to our servers, not stored, and not shared. Only the place you confirm is saved, on your device, as your browsing filter. On Android, the operating system may use Google Play services to determine the position, under Google's own terms. You can decline and choose your country and city manually, or turn location off at any time in your device settings. City and region on your profile, listings, and pickups are values you choose yourself from a list."
     }
   },
   "categoryNames": {

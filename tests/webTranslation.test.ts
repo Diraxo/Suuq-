@@ -24,7 +24,7 @@ function files(dir: string): string[] {
 // Staff-only consoles stay English, as do brand marks and the static page metadata.
 const STAFF_ONLY = /(\/admin\/|AdminActionModal|AdminUI|AdminBusinessDirectory|PhotoChecksCard|GoogleLogo|WatermarkOverlay)/;
 const TEXT_ATTRS = new Set(['title', 'label', 'placeholder', 'message', 'aria-label', 'alt', 'subtitle', 'description', 'actionLabel', 'emptyTitle', 'emptyMessage', 'heading']);
-const BRAND_OR_SYMBOL = /^(SUUQIYE|Google|Apple|Facebook|Instagram|Telegram|TikTok|WhatsApp|https?:\/\/.*|[^A-Za-z]*)$/;
+const BRAND_OR_SYMBOL = /^(SUUQEEYE|Google|Apple|Facebook|Instagram|Telegram|TikTok|WhatsApp|https?:\/\/.*|[^A-Za-z]*)$/;
 
 test('no visible English is hard-coded in the website’s pages and components', () => {
   const offenders: string[] = [];
@@ -95,7 +95,7 @@ test('t.text() finds the translation of any English sentence the app already has
   const so = makeSellT('so');
   const am = makeSellT('am');
   assert.equal(so.text('Privacy Policy'), locale('so').settings.privacyPolicy.title);
-  assert.notEqual(so.text('Delete your SUUQIYE account? This permanently removes your listings, messages, favorites, and profile. This cannot be undone.'), 'Delete your SUUQIYE account? This permanently removes your listings, messages, favorites, and profile. This cannot be undone.');
+  assert.notEqual(so.text('Delete your SUUQEEYE account? This permanently removes your listings, messages, favorites, and profile. This cannot be undone.'), 'Delete your SUUQEEYE account? This permanently removes your listings, messages, favorites, and profile. This cannot be undone.');
   assert.ok(am.text('Information we collect').includes('መረጃ'));
   assert.equal(so.text('A sentence nobody translated'), 'A sentence nobody translated', 'unknown text is shown as written, never a raw key');
   assert.equal(so.text('Welcome’s  odd   spacing').length > 0, true);

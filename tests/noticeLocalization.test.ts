@@ -36,6 +36,6 @@ test('the standard sentence is translated, the listing name is kept and staff te
 test('an unknown kind keeps the stored English and the team label is translated', () => {
   const t = makeT(am);
   assert.deepEqual(localizeNotice({ kind: 'something_new', title: 'T', body: 'B' }, t), { title: 'T', body: 'B' });
-  assert.equal(localizeFromLabel('Suuqiye Support Team', t), 'የSUUQIYE ድጋፍ ቡድን');
+  assert.equal(localizeFromLabel('Suuqeeye Support Team', t), 'የSUUQEEYE ድጋፍ ቡድን');
   assert.equal(localizeFromLabel('Someone else', t), 'Someone else');
 });

@@ -1,4 +1,4 @@
-// SUUQIYE service worker: shows web pushes and opens the right page when one is tapped.
+// SUUQEEYE service worker: shows web pushes and opens the right page when one is tapped.
 // Offline shell. Two jobs, both so a visitor never sees an unstyled page:
 //  1. /_next/static/* (hashed, immutable CSS/JS/fonts) is kept in a cache and served from it first.
 //  2. Page loads try the network (8s), fall back to the last copy of that page, then to /offline.html (self-contained).
@@ -82,9 +82,9 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch (e) {
-    data = { title: 'SUUQIYE', body: event.data ? event.data.text() : '' };
+    data = { title: 'SUUQEEYE', body: event.data ? event.data.text() : '' };
   }
-  const title = data.title || 'SUUQIYE';
+  const title = data.title || 'SUUQEEYE';
   const badge =
     'setAppBadge' in self.navigator && typeof data.unread === 'number'
       ? self.navigator.setAppBadge(data.unread).catch(() => {})

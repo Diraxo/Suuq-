@@ -30,7 +30,7 @@ export default function Help() {
           <Card key={key}>
             <Text variant="bodyMedium">{t(`help.faq.${key}.question`)}</Text>
             <Text variant="caption" color="secondary" style={{ marginTop: 4 }}>
-              {t(`help.faq.${key}.answer`, { brand: 'SUUQIYE' })}
+              {t(`help.faq.${key}.answer`, { brand: 'SUUQEEYE' })}
             </Text>
           </Card>
         ))}

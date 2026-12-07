@@ -56,7 +56,7 @@ const ORBIT_RADIUS = 100;
 const CHIP_SIZE = 46;
 const RING_SIZE = ORBIT_RADIUS * 2 + CHIP_SIZE;
 
-// SUUQIYE brand indigo — matches app.json's expo-splash-screen backgroundColor
+// SUUQEEYE brand indigo — matches app.json's expo-splash-screen backgroundColor
 // and the adaptive-icon field, so the native (Android 12 system) splash and
 // this JS splash share one background and the white monogram never changes
 // colour across the handoff.
@@ -245,7 +245,7 @@ export default function Splash() {
           style={{ position: 'absolute', left: 0, right: 0, top: '50%', marginTop: RING_SIZE / 2 - spacing.sm, alignItems: 'center' }}
         >
           <Animated.View style={nameStyle}>
-            <Text variant="h2" style={{ color: '#FFFFFF' }}>SUUQIYE</Text>
+            <Text variant="h2" style={{ color: '#FFFFFF' }}>SUUQEEYE</Text>
           </Animated.View>
           <Animated.View style={taglineStyle}>
             <Text variant="body" style={{ marginTop: 4, color: 'rgba(255,255,255,0.85)' }}>

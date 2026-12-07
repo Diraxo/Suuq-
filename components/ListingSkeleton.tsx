@@ -41,7 +41,7 @@ const absoluteFill = { position: 'absolute' as const, top: 0, bottom: 0, left: 0
 
 /**
  * The loading screen of a listing: the same shapes as the real page (photo, price, title, thumbnails, tags, seller card),
- * a soft light sweep over every shape, and the SUUQIYE mark breathing in the middle of the photo.
+ * a soft light sweep over every shape, and the SUUQEEYE mark breathing in the middle of the photo.
  */
 export function ListingSkeleton() {
   const { t } = useTranslation();

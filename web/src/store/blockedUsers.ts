@@ -43,7 +43,7 @@ export const useBlockedUsersStore = create<BlockedUsersState>((set, get) => ({
     const blocked = ((data ?? []) as unknown as { blocked: { id: string; full_name: string | null; avatar_url: string | null; active_mode?: string | null; business_name?: string | null; business_logo_url?: string | null } | null }[])
       .map((row) => row.blocked)
       .filter((p): p is { id: string; full_name: string | null; avatar_url: string | null; active_mode?: string | null; business_name?: string | null; business_logo_url?: string | null } => !!p)
-      .map((p): BlockedPerson => ({ id: p.id, name: accountPerson(p).name ?? 'SUUQIYE user', avatar: accountPerson(p).avatarUrl ?? `https://picsum.photos/seed/${p.id}/200/200` }));
+      .map((p): BlockedPerson => ({ id: p.id, name: accountPerson(p).name ?? 'SUUQEEYE user', avatar: accountPerson(p).avatarUrl ?? `https://picsum.photos/seed/${p.id}/200/200` }));
     const blockedByIds = ((blockedByData ?? []) as { blocker_id: string }[]).map((r) => r.blocker_id);
     set({ blocked, blockedByIds, hasHydrated: true });
   },

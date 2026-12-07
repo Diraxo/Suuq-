@@ -188,7 +188,7 @@ export const useOfferStore = create<OfferState>((set, get) => ({
         updatedAt: row.created_at,
         listingTitle: row.listing?.title ?? 'Listing',
         listingImage: row.listing?.images?.[0] ?? null,
-        counterpartyName: accountPerson(counterparty).name ?? 'SUUQIYE user',
+        counterpartyName: accountPerson(counterparty).name ?? 'SUUQEEYE user',
         counterpartyAvatar: accountPerson(counterparty).avatarUrl ?? null,
       });
     }

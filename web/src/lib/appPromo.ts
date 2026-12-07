@@ -1,4 +1,4 @@
-// Decides which store (if any) to promote the SUUQIYE app to, and builds the
+// Decides which store (if any) to promote the SUUQEEYE app to, and builds the
 // links. Pure functions so they can be unit tested without a browser.
 
 export const IOS_APP_ID = '6826058616';

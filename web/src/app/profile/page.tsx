@@ -39,7 +39,7 @@ const MENU = [
   { icon: Settings, label: 'Settings', href: '/settings', auth: false },
   { icon: HelpCircle, label: 'Help & Support', href: '/help', auth: false },
   { icon: ShieldCheck, label: 'Notices & Support', href: '/support', auth: true },
-  { icon: Info, label: 'About SUUQIYE', href: '/about', auth: false },
+  { icon: Info, label: 'About SUUQEEYE', href: '/about', auth: false },
 ] as const;
 
 // Mirrors app/(tabs)/profile.tsx on mobile: guest state (avatar placeholder +

@@ -74,13 +74,13 @@ export function AppPromoBanner() {
   return (
     <div
       role="dialog"
-      aria-label={t.text('Get the SUUQIYE app')}
+      aria-label={t.text('Get the SUUQEEYE app')}
       className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-50 px-3 pb-2 md:hidden"
     >
       <div className="relative flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-md">
         <Image src="/icon-192.png" alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-md" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-textPrimary">{t.text('SUUQIYE app')}</p>
+          <p className="truncate text-sm font-semibold text-textPrimary">{t.text('SUUQEEYE app')}</p>
           <p className="text-xs leading-snug text-textSecondary">
             {t.text('Faster browsing, instant chat alerts and easy selling.')}
           </p>

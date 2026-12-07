@@ -5,7 +5,7 @@ import { ACTIVE_ACCOUNT, AccountState, ModerationNotice, SupportCase, mergeNotic
 import { fetchAccountState, fetchCases, fetchNotices, markNoticeRead } from '@/lib/supportApi';
 
 // The signed-in seller's moderation state: account restriction (suspended/banned + end date), notices from
-// "Suuqiye Support Team" and support cases. Kept live over Supabase Realtime (RLS limits every subscription to
+// "Suuqeeye Support Team" and support cases. Kept live over Supabase Realtime (RLS limits every subscription to
 // the seller's own rows) and fully reloaded on every (re)connect, so a missed event, a duplicate or an
 // out-of-order delivery can never leave it stale. Identical copy at web/src/store/moderation.ts.
 type ModerationState = {

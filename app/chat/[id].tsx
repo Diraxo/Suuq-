@@ -82,7 +82,7 @@ function rowToResolved(row: ConversationRow, meId: string): ResolvedConversation
     },
     withUser: {
       id: other?.id ?? '',
-      name: accountPerson(other).name ?? 'SUUQIYE user',
+      name: accountPerson(other).name ?? 'SUUQEEYE user',
       avatar: accountPerson(other).avatarUrl ?? `https://picsum.photos/seed/${other?.id ?? 'user'}/200/200`,
       lastSeenAt: other?.last_seen_at ?? null,
     },

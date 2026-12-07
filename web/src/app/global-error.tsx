@@ -7,7 +7,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
       <body style={{ fontFamily: 'system-ui, sans-serif', display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', textAlign: 'center', margin: 0, background: '#f8fafc', color: '#0f172a' }}>
         <div style={{ padding: 24 }} role="alert">
           <h1 style={{ fontSize: 18 }}>Something went wrong</h1>
-          <p style={{ fontSize: 14, color: '#475569' }}>SUUQIYE could not load. Please try again.</p>
+          <p style={{ fontSize: 14, color: '#475569' }}>SUUQEEYE could not load. Please try again.</p>
           <button onClick={() => reset()} style={{ marginTop: 12, padding: '10px 20px', borderRadius: 999, border: 0, background: '#4f46e5', color: '#fff', fontSize: 14 }}>
             Try again
           </button>

@@ -62,8 +62,8 @@ await add('flat-screenshot-like-900x1600.png', 'flat colour, UI-like (low textur
   sharp({ create: { width: 900, height: 1600, channels: 3, background: { r: 240, g: 240, b: 245 } } })
     .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600"><rect x="40" y="80" width="820" height="120" fill="#cfd8e3"/><rect x="40" y="260" width="820" height="900" fill="#ffffff"/></svg>`), top: 0, left: 0 }])
     .png().toBuffer());
-await add('own-brand-text-800x600.jpg', 'contains the word "Suuqiye" as large plain text', 'rejected by the OCR own-watermark rule (watermark_own) — proves a downloaded marked photo cannot be re-uploaded and double-marked', () =>
-  raw(800, 600, 30, 1.2).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><text x="400" y="320" font-size="110" font-weight="700" text-anchor="middle" font-family="Arial" fill="#ffffff" stroke="#000" stroke-width="4">Suuqiye</text></svg>`), top: 0, left: 0 }]).jpeg({ quality: 90 }).toBuffer());
+await add('own-brand-text-800x600.jpg', 'contains the word "Suuqeeye" as large plain text', 'rejected by the OCR own-watermark rule (watermark_own) — proves a downloaded marked photo cannot be re-uploaded and double-marked', () =>
+  raw(800, 600, 30, 1.2).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><text x="400" y="320" font-size="110" font-weight="700" text-anchor="middle" font-family="Arial" fill="#ffffff" stroke="#000" stroke-width="4">Suuqeeye</text></svg>`), top: 0, left: 0 }]).jpeg({ quality: 90 }).toBuffer());
 await add('not-an-image.jpg', 'a text file named .jpg', 'refused (unsupported_image) before any storage or provider call', async () => Buffer.from('<html>this is not an image</html>'));
 await add('truncated.jpg', 'a JPEG cut off mid-file', 'refused (unsupported_image)', async () => (await raw(800, 600, 40).jpeg().toBuffer()).subarray(0, 4000));
 await add('duplicate-of-landscape-1600x1200.jpg', 're-encoded copy of landscape-1600x1200.jpg', 'second listing by ANOTHER test user → duplicate_listing (review); same user → ignored', () =>

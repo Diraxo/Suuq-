@@ -21,7 +21,7 @@ function rowToReview(row: ReviewRow): Review {
     createdAt: row.created_at,
     reviewer: {
       id: row.reviewer?.id ?? '',
-      name: accountPerson(row.reviewer).name ?? 'SUUQIYE user',
+      name: accountPerson(row.reviewer).name ?? 'SUUQEEYE user',
       avatar: accountPerson(row.reviewer).avatarUrl ?? `https://picsum.photos/seed/${row.reviewer?.id ?? 'user'}/200/200`,
     },
   };

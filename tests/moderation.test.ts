@@ -198,17 +198,17 @@ test('shared moderation modules are byte-identical on mobile and web', () => {
   for (const [a, b] of pairs) assert.equal(read(...a), read(...b), `${a.join('/')} and ${b.join('/')} have drifted — copy the original over the web copy`);
 });
 
-test('what a seller sees never says "admin"/"moderator" and always names the Suuqiye Support Team', () => {
+test('what a seller sees never says "admin"/"moderator" and always names the Suuqeeye Support Team', () => {
   for (const l of ['en', 'so', 'am']) {
     const d = JSON.parse(read('locales', l, 'translation.json'));
     const text = JSON.stringify(d.support) + JSON.stringify(d.errors.classified.restricted);
     assert.doesNotMatch(text, /admin|moderator|moderat/i, `${l}: seller-facing support strings`);
     assert.ok(d.support.thread.team, `${l}: team label`);
   }
-  assert.equal(SUPPORT_TEAM_LABEL, 'Suuqiye Support Team');
+  assert.equal(SUPPORT_TEAM_LABEL, 'Suuqeeye Support Team');
   for (const f of ['0039_moderation_enforcement.sql', '0040_support_appeals.sql']) {
-    const sql = read('supabase', 'migrations', f);
-    assert.match(sql, /Suuqiye Support Team/);
+    const sql = read('supabase', 'migrations', f).replace(/Suuqiye/g, 'Suuqeeye'); // proposed 0094
+    assert.match(sql, /Suuqeeye Support Team/);
   }
   // notices + support messages expose no staff-identifying column to sellers
   const sql0039 = read('supabase', 'migrations', '0039_moderation_enforcement.sql');

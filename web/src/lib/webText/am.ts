@@ -15,11 +15,11 @@ const text: Record<string, unknown> = {
  },
  "appUpdate": {
   "title": "ማዘመን ያስፈልጋል",
-  "body": "አዲስ የSUUQIYE ስሪት ወጥቷል፤ መተግበሪያውን መጠቀም ለመቀጠል ማዘመን ያስፈልጋል። መግዛትና መሸጥ ለመቀጠል አሁን ያዘምኑ።",
+  "body": "አዲስ የSUUQEEYE ስሪት ወጥቷል፤ መተግበሪያውን መጠቀም ለመቀጠል ማዘመን ያስፈልጋል። መግዛትና መሸጥ ለመቀጠል አሁን ያዘምኑ።",
   "cta": "አሁን አዘምን",
   "checking": "ዝማኔዎችን በመፈተሽ ላይ…",
   "offline": "ዝማኔዎችን መፈተሽ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
-  "openFailed": "ስቶሩን መክፈት አልተቻለም። የGoogle Play ወይም የApp Store መተግበሪያውን ከፍተው SUUQIYE ይፈልጉ።",
+  "openFailed": "ስቶሩን መክፈት አልተቻለም። የGoogle Play ወይም የApp Store መተግበሪያውን ከፍተው SUUQEEYE ይፈልጉ።",
   "retry": "እንደገና ሞክር",
   "version": "የእርስዎ ስሪት፦ {{version}}",
   "ios": "App Store",
@@ -36,7 +36,7 @@ const text: Record<string, unknown> = {
   },
   "normal": {
    "title": "አዲስ ስሪት አለ",
-   "body": "ማሻሻያዎችና የስህተት ጥገናዎች ያሉት አዲስ የSUUQIYE ስሪት አለ።"
+   "body": "ማሻሻያዎችና የስህተት ጥገናዎች ያሉት አዲስ የSUUQEEYE ስሪት አለ።"
   },
   "important": {
    "title": "ትልቅ ዝማኔ አለ",
@@ -238,7 +238,7 @@ const text: Record<string, unknown> = {
   },
   "notificationPreferences": {
    "title": "የግፊት ማሳወቂያዎች",
-   "disabledTitle": "ማሳወቂያዎች ለ SUUQIYE ጠፍተዋል",
+   "disabledTitle": "ማሳወቂያዎች ለ SUUQEEYE ጠፍተዋል",
    "disabledMessage": "ከዚህ በታች ላሉት ምድቦች ግፊት ማሳወቂያ ለመቀበል በመሳሪያዎ ቅንብሮች ውስጥ ማሳወቂያዎችን ያንቁ።",
    "openDeviceSettingsA11y": "የመሳሪያ ማሳወቂያ ቅንብሮችን ክፈት",
    "openSettings": "ቅንብሮችን ክፈት",
@@ -530,7 +530,7 @@ const text: Record<string, unknown> = {
    "subtitle": "በአካባቢዎ ያሉ ገዢዎች አሁን ማግኘት ይችላሉ። አንድ ሰው መልእክት እንደላከልዎ እናሳውቅዎታለን።",
    "viewListing": "ማስታወቂያ ይመልከቱ",
    "shareListing": "ማስታወቂያ አጋራ",
-   "shareMessage": "አዲሱን ማስታወቂያዬን በ SUUQIYE ላይ ይመልከቱ!",
+   "shareMessage": "አዲሱን ማስታወቂያዬን በ SUUQEEYE ላይ ይመልከቱ!",
    "postAnotherItem": "ሌላ እቃ ለጥፍ"
   },
   "titleExamples": {
@@ -3562,7 +3562,7 @@ const text: Record<string, unknown> = {
    "previewSubtitle": "ገዢዎች ማስታወቂያዎን በዚህ መልኩ ያዩታል።",
    "noCitySelected": "ከተማ አልተመረጠም",
    "publishedTitle": "ማስታወቂያው ታትሟል",
-   "publishedBody": "ማስታወቂያዎ በ SUUQIYE ላይ ታትሟል — በመተግበሪያው እና በድረ ገጹ ላይ ከሌሎች ጋር ይታያል።",
+   "publishedBody": "ማስታወቂያዎ በ SUUQEEYE ላይ ታትሟል — በመተግበሪያው እና በድረ ገጹ ላይ ከሌሎች ጋር ይታያል።",
    "backHome": "ወደ መነሻ ተመለስ",
    "requiredSr": "(የግድ)"
   },
@@ -3615,7 +3615,7 @@ const text: Record<string, unknown> = {
     "message": "ጥያቄው ጊዜው አልፎበታል። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።"
    },
    "unreachable": {
-    "title": "አሁን SUUQIYE ላይ መድረስ አልተቻለም",
+    "title": "አሁን SUUQEEYE ላይ መድረስ አልተቻለም",
     "message": "የእኛን አገልጋዮች ማግኘት አልቻልንም። እባክዎ ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።"
    },
    "authExpired": {
@@ -3656,7 +3656,7 @@ const text: Record<string, unknown> = {
   "failed": "መለያዎን መሰረዝ አልተቻለም። ግንኙነትዎን በማረጋገጥ እንደገና ይሞክሩ።"
  },
  "authFlow": {
-  "welcomeMessage": "🎉 እንኳን ወደ SUUQIYE በደህና መጡ! ሁሉም ነገር ዝግጁ ነው። በአቅራቢያዎ ያሉ ማስታወቂያዎችን ማሰስ ወይም የመጀመሪያ እቃዎን መለጠፍ ይጀምሩ።",
+  "welcomeMessage": "🎉 እንኳን ወደ SUUQEEYE በደህና መጡ! ሁሉም ነገር ዝግጁ ነው። በአቅራቢያዎ ያሉ ማስታወቂያዎችን ማሰስ ወይም የመጀመሪያ እቃዎን መለጠፍ ይጀምሩ።",
   "loggedInSuccess": "በተሳካ ሁኔታ ገብተዋል"
  },
  "bulkUpload": {
@@ -3740,7 +3740,7 @@ const text: Record<string, unknown> = {
     "doneTitle_one": "{{count}} ዝርዝር ታትሟል",
     "doneTitle_other": "{{count}} ዝርዝሮች ታትመዋል",
     "canLeave": "ከዚህ ማያ መውጣት ይችላሉ። ሂደቱ ይቀጥላል፣ የተዘጋጁ ዝርዝሮችም ሲመለሱ ይታተማሉ።",
-    "offline": "አሁን Suuqiyeን ማግኘት አልተቻለም። እንደገና በመሞከር ላይ…",
+    "offline": "አሁን Suuqeeyeን ማግኘት አልተቻለም። እንደገና በመሞከር ላይ…",
     "rowFailed": "እነዚህን ፎቶዎች ማምጣት ወይም መፈተሽ አልተቻለም። እንደገና መሞከር ይችላሉ።",
     "rowNeedsChanges": "አንድ ፎቶ አልተቀበለም። እባክዎ ሌሎች ፎቶዎችን ተጠቅመው ይህን ዝርዝር እንደገና ይስቀሉ።",
     "publishFailed": "ይህ ዝርዝር ገና ሊታተም አልቻለም። እንደገና እንሞክራለን።",
@@ -3793,10 +3793,10 @@ const text: Record<string, unknown> = {
   "showLess": "አሳንስ",
   "message": "መልዕክት",
   "share": "አጋራ",
-  "shareMessage": "{{name}} በSUUQIYE",
+  "shareMessage": "{{name}} በSUUQEEYE",
   "rating": "ደረጃ",
   "ratingNew": "አዲስ",
-  "since": "በSUUQIYE ከ{{date}} ጀምሮ",
+  "since": "በSUUQEEYE ከ{{date}} ጀምሮ",
   "noListingsTitle": "እስካሁን ንቁ ዝርዝር የለም",
   "noListingsMessage": "የዚህ ንግድ አዲስ ዕቃዎች እዚህ ይታያሉ።",
   "noListingsSelf": "መሸጥ ለመጀመር የመጀመሪያ ዝርዝርዎን ይለጥፉ።",
@@ -3898,7 +3898,7 @@ const text: Record<string, unknown> = {
  },
  "nearMe": {
   "title": "በአቅራቢያዎ ያለውን ያግኙ",
-  "message": "SUUQIYE ሀገርዎን እና ከተማዎን ለመጠቆም አካባቢዎን አንድ ጊዜ ሊጠቀም ይችላል። አካባቢዎ አይቀመጥም ወይም አይጋራም፤ ሁልጊዜም በእጅ መምረጥ ይችላሉ።",
+  "message": "SUUQEEYE ሀገርዎን እና ከተማዎን ለመጠቆም አካባቢዎን አንድ ጊዜ ሊጠቀም ይችላል። አካባቢዎ አይቀመጥም ወይም አይጋራም፤ ሁልጊዜም በእጅ መምረጥ ይችላሉ።",
   "findNear": "በአቅራቢያዬ ያሉ ዝርዝሮችን አግኝ",
   "chooseManually": "በእጅ ይምረጡ",
   "locating": "አካባቢዎን በመፈለግ ላይ…",
@@ -3908,7 +3908,7 @@ const text: Record<string, unknown> = {
   "noMatchTitle": "ከተማ ማግኘት አልቻልንም",
   "noMatchMessage": "አካባቢዎ እስካሁን ከዘረዘርናቸው ከተሞች አጠገብ አይደለም። ሀገርዎን እና ከተማዎን ይምረጡ።",
   "borderMessage": "ድንበር አካባቢ ያሉ ይመስላል፣ ስለዚህ ሀገርዎን አንገምትም። ትክክለኛውን ቦታ ከታች ይምረጡ ወይም በእጅ ይምረጡ።",
-  "outsideMessage": "አካባቢዎ SUUQIYE አሁን ከሚሸፍናቸው ሀገራት ውጭ ነው። ቦታ በመምረጥ አሁንም ማሰስ ይችላሉ።",
+  "outsideMessage": "አካባቢዎ SUUQEEYE አሁን ከሚሸፍናቸው ሀገራት ውጭ ነው። ቦታ በመምረጥ አሁንም ማሰስ ይችላሉ።",
   "nearbyMarkets": "በአቅራቢያ ያሉ ቦታዎች፦",
   "deniedTitle": "አካባቢ ጠፍቷል",
   "deniedMessage": "ችግር የለም — ሀገርዎን እና ከተማዎን በመምረጥ አሁንም ማሰስ ይችላሉ። አካባቢን በማንኛውም ጊዜ ከቅንብሮች ማብራት ይችላሉ።",
@@ -3943,7 +3943,7 @@ const text: Record<string, unknown> = {
   "fallbackWider": "አጎራባች አካባቢዎችን ያስሱ፡ ተጨማሪ ከ{{place}}",
   "fallbackOther": "ሊወዷቸው ይችላሉ",
   "fallbackOtherPlace": "በ{{place}} ሊወዷቸው ይችላሉ",
-  "fallbackMarketplace": "ተጨማሪ ከ Suuqiye",
+  "fallbackMarketplace": "ተጨማሪ ከ Suuqeeye",
   "fallbackNote": "እነዚህ ከ{{selection}} ጋር አይዛመዱም፣ ስለዚህ ለብቻ ተቀምጠዋል።",
   "backToSelection": "ወደ {{selection}} ተመለስ",
   "updating": "በማዘመን ላይ…",
@@ -4038,7 +4038,7 @@ const text: Record<string, unknown> = {
    "notifications": "ማሳወቂያዎች",
    "settings": "ቅንብሮች",
    "help": "እገዛ እና ድጋፍ",
-   "about": "ስለ SUUQIYE"
+   "about": "ስለ SUUQEEYE"
   },
   "newSeller": "አዲስ ሻጭ",
   "editProfile": "መገለጫ አርትዕ",
@@ -4052,7 +4052,7 @@ const text: Record<string, unknown> = {
   "viewSold": "የተሸጡ ማስታወቂያዎችን ይመልከቱ",
   "viewFollowers": "ተከታዮችን ይመልከቱ",
   "viewReviews": "ግምገማዎችን ይመልከቱ",
-  "defaultUserName": "የSUUQIYE ተጠቃሚ",
+  "defaultUserName": "የSUUQEEYE ተጠቃሚ",
   "guestUser": "እንግዳ ተጠቃሚ",
   "guestPrompt": "ማስታወቂያዎችዎን፣ ተወዳጆችዎን፣ ግምገማዎችዎን እና የሻጭ ዳሽቦርድዎን ለማግኘት ይግቡ።",
   "avatarOptions": "የመገለጫ ፎቶ አማራጮች",
@@ -4129,7 +4129,7 @@ const text: Record<string, unknown> = {
    "tooMany": "ዛሬ ብዙ የአካባቢ ጥያቄዎች ተልከዋል። እባክዎ ነገ ይሞክሩ።",
    "submitFailed": "አካባቢውን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
    "pendingNote": "የአስተዳዳሪ ግምገማ በመጠባበቅ ላይ",
-   "activeHeader": "SUUQIYE የሚሠራባቸው ቦታዎች",
+   "activeHeader": "SUUQEEYE የሚሠራባቸው ቦታዎች",
    "allCountriesHeader": "ሁሉም ሀገራት",
    "allCountries": "ሁሉም ሀገራት",
    "useWhole": "ሁሉንም የ{{name}} ተጠቀም"
@@ -4180,7 +4180,7 @@ const text: Record<string, unknown> = {
   "signOutConfirm": {
    "dismiss": "አሰናብት",
    "title": "ውጣ",
-   "message": "ከ SUUQIYE መውጣት ይፈልጋሉ?",
+   "message": "ከ SUUQEEYE መውጣት ይፈልጋሉ?",
    "confirm": "ውጣ"
   },
   "themeToggle": {
@@ -4364,7 +4364,7 @@ const text: Record<string, unknown> = {
   "reopen": {
    "button": "እንደገና የሚገኝ አድርግ",
    "confirmTitle": "ይህን ማስታወቂያ እንደገና እንዲገኝ ላድርገው?",
-   "confirmMessage": "በስህተት ተሽጧል ተብሎ ምልክት ተደርጓል? ይህ ማስታወቂያውን ወደ SUUQIYE ይመልሰዋል፤ ገዢዎች እንደገና ያዩታል ያነጋግሩዎታል።",
+   "confirmMessage": "በስህተት ተሽጧል ተብሎ ምልክት ተደርጓል? ይህ ማስታወቂያውን ወደ SUUQEEYE ይመልሰዋል፤ ገዢዎች እንደገና ያዩታል ያነጋግሩዎታል።",
    "confirmYes": "አዎ፣ እንዲገኝ አድርግ",
    "success": "ማስታወቂያው እንደገና ይገኛል",
    "errorTitle": "ማስታወቂያውን እንዲገኝ ማድረግ አልተቻለም"
@@ -4461,13 +4461,13 @@ const text: Record<string, unknown> = {
   "notFoundMessage": "የዚህ ሻጭ መገለጫ ተወግዷል ወይም አሁን አይገኝም።",
   "youBlocked": "{{name}}ን አግደዋል",
   "profileUnavailable": "መገለጫ አይገኝም",
-  "blockedHiddenMessage": "መገለጫቸው፣ ማስታወቂያዎቻቸው እና መልእክቶቻቸው ተደብቀዋል። እገዳውን እስኪያነሱ ድረስ በ SUUQIYE ላይ አንዳችሁ አንዳችሁን አታዩም።",
+  "blockedHiddenMessage": "መገለጫቸው፣ ማስታወቂያዎቻቸው እና መልእክቶቻቸው ተደብቀዋል። እገዳውን እስኪያነሱ ድረስ በ SUUQEEYE ላይ አንዳችሁ አንዳችሁን አታዩም።",
   "profileUnavailableMessage": "ይህ መገለጫ አይገኝም።",
   "blockThisUser": "ይህን ተጠቃሚ አግድ",
   "reportThisUser": "ይህን ተጠቃሚ አሳውቅ",
   "memberSince": "{{city}} · ከ{{date}} ጀምሮ አባል",
   "ratingBadge": "⭐ {{rating}} ({{count}})",
-  "suuqPlusMember": "የSUUQIYE አባል",
+  "suuqPlusMember": "የSUUQEEYE አባል",
   "businessBadge": "ንግድ",
   "memberSinceOnly": "ከ{{date}} ጀምሮ አባል",
   "trustedSeller": "የታመነ ሻጭ",
@@ -4606,7 +4606,7 @@ const text: Record<string, unknown> = {
  "support": {
   "title": "ማሳወቂያዎች እና ድጋፍ",
   "contact": "ድጋፍን ያግኙ",
-  "noticesHeading": "ከSuuqiye የድጋፍ ቡድን የመጡ ማሳወቂያዎች",
+  "noticesHeading": "ከSuuqeeye የድጋፍ ቡድን የመጡ ማሳወቂያዎች",
   "noNotices": "ማሳወቂያ የለም። በመለያዎ ወይም በዝርዝር ላይ እርምጃ ከወሰድን እዚህ ያዩታል።",
   "conversationsHeading": "ከድጋፍ ጋር ያሉ ውይይቶችዎ",
   "noConversations": "እስካሁን ውይይት የለም",
@@ -4634,8 +4634,8 @@ const text: Record<string, unknown> = {
    "appealListing": "በዝርዝር ውሳኔ ላይ ይግባኝ በል",
    "appealSuspension": "በእገዳዎ ላይ ይግባኝ በል",
    "appealBan": "በዘላቂ እገዳዎ ላይ ይግባኝ በል",
-   "contactIntro": "ጥያቄ ይጠይቁ ወይም ችግር ይንገሩን። የSuuqiye የድጋፍ ቡድን አባል እዚህ ይመልሳል።",
-   "appealIntro": "ውሳኔው ለምን መቀልበስ እንዳለበት ይንገሩን። የSuuqiye የድጋፍ ቡድን አባል ይገመግመዋል እና እዚህ ይመልሳል።",
+   "contactIntro": "ጥያቄ ይጠይቁ ወይም ችግር ይንገሩን። የSuuqeeye የድጋፍ ቡድን አባል እዚህ ይመልሳል።",
+   "appealIntro": "ውሳኔው ለምን መቀልበስ እንዳለበት ይንገሩን። የSuuqeeye የድጋፍ ቡድን አባል ይገመግመዋል እና እዚህ ይመልሳል።",
    "subject": "ርዕስ",
    "message": "መልዕክት",
    "yourAppeal": "ይግባኝዎ",
@@ -4644,7 +4644,7 @@ const text: Record<string, unknown> = {
    "submitAppeal": "ይግባኝ አስገባ"
   },
   "thread": {
-   "team": "የSuuqiye የድጋፍ ቡድን",
+   "team": "የSuuqeeye የድጋፍ ቡድን",
    "reply": "መልስ ይጻፉ…",
    "send": "ላክ",
    "closed": "ይህ ውይይት ተዘግቷል።",
@@ -4672,7 +4672,7 @@ const text: Record<string, unknown> = {
   "notice": {
    "listing_removed": {
     "title": "ማስታወቂያዎ ተወግዷል",
-    "body": "ማስታወቂያዎ “{{item}}” የSUUQIYE የማኅበረሰብ መመሪያዎችን ስለማይከተል ተወግዷል። ስህተት ነው ብለው ካሰቡ ድጋፍን ያግኙ።"
+    "body": "ማስታወቂያዎ “{{item}}” የSUUQEEYE የማኅበረሰብ መመሪያዎችን ስለማይከተል ተወግዷል። ስህተት ነው ብለው ካሰቡ ድጋፍን ያግኙ።"
    },
    "listing_deactivated": {
     "title": "ማስታወቂያዎ ተቋርጧል",
@@ -4684,7 +4684,7 @@ const text: Record<string, unknown> = {
    },
    "warning": {
     "title": "ማስጠንቀቂያ ደርሶዎታል",
-    "body": "መለያዎ የSUUQIYE የማኅበረሰብ መመሪያዎችን ባለመከተሉ ማስጠንቀቂያ ተሰጥቶታል።"
+    "body": "መለያዎ የSUUQEEYE የማኅበረሰብ መመሪያዎችን ባለመከተሉ ማስጠንቀቂያ ተሰጥቶታል።"
    },
    "suspension": {
     "title": "መለያዎ ታግዷል",
@@ -4722,9 +4722,9 @@ const text: Record<string, unknown> = {
    "signOut": "ውጣ",
    "continue": "ማሰስ ቀጥል"
   },
-  "teamLabel": "የSUUQIYE ድጋፍ ቡድን",
+  "teamLabel": "የSUUQEEYE ድጋፍ ቡድን",
   "live": {
-   "heroTitle": "Suuqiye Support",
+   "heroTitle": "Suuqeeye Support",
    "online": "Online now",
    "onlineNames": "{{names}} is online",
    "away": "We’re away right now",
@@ -4765,8 +4765,8 @@ const text: Record<string, unknown> = {
    "reply": "Write a message…",
    "appeals": "Appeals and decisions",
    "sys": {
-    "joined": "{{name}} from Suuqiye Support joined the chat.",
-    "ended": "This chat has ended. Thanks for contacting Suuqiye Support.",
+    "joined": "{{name}} from Suuqeeye Support joined the chat.",
+    "ended": "This chat has ended. Thanks for contacting Suuqeeye Support.",
     "idle": "This chat ended because there was no reply for 30 minutes. You can start a new chat any time."
    },
    "errTopic": "Please choose a topic.",
@@ -4775,10 +4775,10 @@ const text: Record<string, unknown> = {
  },
  "verification": {
   "status": {
-   "verified": "በSUUQIYE የተረጋገጠ",
+   "verified": "በSUUQEEYE የተረጋገጠ",
    "verifiedHint": "ገዢዎች በመገለጫዎ እና በዝርዝሮችዎ ላይ የ'የተረጋገጠ' ምልክት ያያሉ።",
    "notVerified": "እስካሁን አልተረጋገጠም",
-   "notVerifiedHint": "ማረጋገጫ የሚሰጠው የSUUQIYE ቡድን መለያን ከገመገመ በኋላ ነው። ራስ-ሰር አይደለም፣ ከዚህ ማያ ገጽ መጠየቅም አይቻልም።"
+   "notVerifiedHint": "ማረጋገጫ የሚሰጠው የSUUQEEYE ቡድን መለያን ከገመገመ በኋላ ነው። ራስ-ሰር አይደለም፣ ከዚህ ማያ ገጽ መጠየቅም አይቻልም።"
   },
   "title": "ማረጋገጫ",
   "googleAccount": "የ{{provider}} መለያ",
@@ -4827,7 +4827,7 @@ const text: Record<string, unknown> = {
   "server": {
    "verified": {
     "title": "አሁን ተረጋግጠዋል",
-    "body": "የSUUQIYE መለያዎ ተረጋግጧል። የማረጋገጫ ምልክቱ አሁን በመገለጫዎ እና በዝርዝሮችዎ ላይ ይታያል።"
+    "body": "የSUUQEEYE መለያዎ ተረጋግጧል። የማረጋገጫ ምልክቱ አሁን በመገለጫዎ እና በዝርዝሮችዎ ላይ ይታያል።"
    },
    "verification_revoked": {
     "title": "ማረጋገጫዎ ተወግዷል",
@@ -4981,9 +4981,9 @@ const text: Record<string, unknown> = {
    "busy": "ፎቶዎችዎ አስቀድሞ እየተረጋገጡ ናቸው። እባክዎ ትንሽ ይጠብቁና እንደገና ይሞክሩ።",
    "unreadable": "ከፎቶዎቹ አንዱን ማንበብ አልተቻለም። እባክዎ ይተኩትና እንደገና ይሞክሩ።",
    "failed": "ፎቶዎችዎን ማረጋገጥ አልቻልንም። ረቂቅዎ ደህንነቱ የተጠበቀ ነው። እባክዎ እንደገና ይሞክሩ።",
-   "update_required": "ፎቶዎችን ለመጨመር እባክዎ Suuqiyeን ያዘምኑ። ይህ ስሪት ከዚህ በኋላ የዝርዝር ፎቶዎችን መስቀል አይችልም።",
+   "update_required": "ፎቶዎችን ለመጨመር እባክዎ Suuqeeyeን ያዘምኑ። ይህ ስሪት ከዚህ በኋላ የዝርዝር ፎቶዎችን መስቀል አይችልም።",
    "not_verified": "አንድ ወይም ከዚያ በላይ ፎቶዎች ሊረጋገጡ አልቻሉም። እባክዎ ፎቶዎችዎን ደግመው ይፈትሹና እንደገና ይሞክሩ።",
-   "photo_rejected": "ይህ ፎቶ በSuuqiye ላይ መጠቀም አይቻልም። እባክዎ ይተኩትና እንደገና ይሞክሩ።",
+   "photo_rejected": "ይህ ፎቶ በSuuqeeye ላይ መጠቀም አይቻልም። እባክዎ ይተኩትና እንደገና ይሞክሩ።",
    "policy_unavailable": "አሁን የፎቶ ፍተሻውን ማዘጋጀት አልተቻለም። ረቂቅዎ ደህንነቱ የተጠበቀ ነው። እባክዎ እንደገና ይሞክሩ።"
   },
   "issue": {
@@ -5161,7 +5161,7 @@ const text: Record<string, unknown> = {
  "web": {
   "t": {
    "version100": "ስሪት 1.2.0",
-   "suuqiyeIsAMarketplaceBuilt": "SUUQIYE ሰዎች አስቀድመው በሚነግዱበት መንገድ ላይ የተገነባ የገበያ መድረክ ነው። ዕቃዎችን በምድብ ያስሱ፣ የሚፈልጉትን በትክክል ይፈልጉ፣ እና ለመጠየቅ፣ ለመደራደር እና ለመገናኘት ከሻጮች ጋር በቀጥታ ይወያዩ። በደቂቃዎች ውስጥ በፎቶ፣ በዋጋ እና በመግለጫ ዕቃ ይለጥፉ፣ ከዚያም የፍላጎት ያላቸውን ገዢዎች ቅናሾችና መልእክቶች ይከታተሉ። የሚተማመኑባቸውን ሻጮች ይከተሉ፣ የሚወዷቸውን ዕቃዎች ያስቀምጡ፣ እና ሌሎች በልበ ሙሉነት እንዲገዙ ግምገማ ይተዉ።",
+   "suuqiyeIsAMarketplaceBuilt": "SUUQEEYE ሰዎች አስቀድመው በሚነግዱበት መንገድ ላይ የተገነባ የገበያ መድረክ ነው። ዕቃዎችን በምድብ ያስሱ፣ የሚፈልጉትን በትክክል ይፈልጉ፣ እና ለመጠየቅ፣ ለመደራደር እና ለመገናኘት ከሻጮች ጋር በቀጥታ ይወያዩ። በደቂቃዎች ውስጥ በፎቶ፣ በዋጋ እና በመግለጫ ዕቃ ይለጥፉ፣ ከዚያም የፍላጎት ያላቸውን ገዢዎች ቅናሾችና መልእክቶች ይከታተሉ። የሚተማመኑባቸውን ሻጮች ይከተሉ፣ የሚወዷቸውን ዕቃዎች ያስቀምጡ፣ እና ሌሎች በልበ ሙሉነት እንዲገዙ ግምገማ ይተዉ።",
    "thatFileIsTooLarge": "ይህ ፋይል በጣም ትልቅ ነው። እያንዳንዱን CSV ከ2 MB በታች ያድርጉ፣ ትላልቅ ዝርዝሮችንም በበርካታ ፋይሎች ይከፋፍሉ።",
    "chooseACsvFileExport": "የ.csv ፋይል ይምረጡ። የተመን ሉህዎን እንደ “CSV (comma delimited)” ይላኩ።",
    "thatDoesnTLookLike": "ይህ የCSV የጽሑፍ ፋይል አይመስልም።",
@@ -5170,7 +5170,7 @@ const text: Record<string, unknown> = {
    "chooseCsvFile": "የCSV ፋይል ይምረጡ",
    "couldNotLoadTheList": "የከተሞችን ዝርዝር መጫን አልተቻለም። ገጹን ያድሱ እና እንደገና ይሞክሩ።",
    "checkingYourRows": "ረድፎችዎ እየተፈተሹ ነው…",
-   "suuqiyeIsFreeDuringThe": "SUUQIYE በመጀመሪያው ዓመት ነፃ ነው። የሚከፈልባቸው የንግድ ዕቅዶች ወደፊት ሊታከሉ ይችላሉ።",
+   "suuqiyeIsFreeDuringThe": "SUUQEEYE በመጀመሪያው ዓመት ነፃ ነው። የሚከፈልባቸው የንግድ ዕቅዶች ወደፊት ሊታከሉ ይችላሉ።",
    "yourAccountOrStorefrontIs": "መለያዎ ወይም ሱቅዎ ታግዷል፣ ስለዚህ ይህ አይገኝም።",
    "thatImageCannotBeUsed": "ይህ ምስል መጠቀም አይቻልም። ሌላ ፎቶ ይምረጡ።",
    "nameAndAddressCannotChange": "ማረጋገጫው በሂደት ላይ እያለ ስም እና አድራሻ መቀየር አይቻልም።",
@@ -5205,7 +5205,7 @@ const text: Record<string, unknown> = {
    "notFollowingAnyoneYet": "እስካሁን ማንንም አልተከተሉም",
    "whenSomeoneFollowsYouThey": "አንድ ሰው ሲከተልዎት እዚህ ይታያል።",
    "followSellersFromTheirProfile": "ሻጮችን ከመገለጫቸው ይከተሉ፣ እዚህ ይታያሉ።",
-   "isSuuqiyeFreeToUse": "SUUQIYE ለመጠቀም ነፃ ነው?",
+   "isSuuqiyeFreeToUse": "SUUQEEYE ለመጠቀም ነፃ ነው?",
    "itMayHaveBeenRemoved": "ተሰርዞ ሊሆን ይችላል።",
    "pleaseFillInEveryRequired": "እባክዎ ሁሉንም አስፈላጊ መስኮች ይሙሉ እና ቢያንስ አንድ ፎቶ ያቆዩ።",
    "deleteThisListingThisCannot": "ይህ ማስታወቂያ ይሰረዝ? ይህ መልሶ አይመለስም።",
@@ -5225,7 +5225,7 @@ const text: Record<string, unknown> = {
    "postAnItemToSee": "እዚህ ለማየት ዕቃ ይለጥፉ።",
    "nothingInThisTabYet": "በዚህ ትር ውስጥ እስካሁን ምንም የለም።",
    "dropPrice": "የዋጋ ቅናሽ ያዘጋጁ",
-   "pageNotFoundSuuqiye": "ገጹ አልተገኘም — SUUQIYE",
+   "pageNotFoundSuuqiye": "ገጹ አልተገኘም — SUUQEEYE",
    "error404": "ስህተት 404",
    "pageNotFound": "ገጹ አልተገኘም",
    "thePageYouReLooking": "የሚፈልጉት ገጽ የለም ወይም ተንቀሳቅሷል። አድራሻውን ያረጋግጡ ወይም ወደ ገበያው ይመለሱ።",
@@ -5280,9 +5280,9 @@ const text: Record<string, unknown> = {
    "noCounterfeitOrStolenGoods": "ሐሰተኛ ወይም የተሰረቁ ዕቃዎች አይፈቀዱም",
    "listingCounterfeitReplicaOrStolen": "ሐሰተኛ፣ ቅጂ ወይም የተሰረቁ ዕቃዎችን መዘርዘር አይፈቀድም፣ ለአካባቢው ባለሥልጣናትም ሊገለጽ ይችላል።",
    "noAdultContent": "የአዋቂዎች ይዘት አይፈቀድም",
-   "suuqiyeIsAFamilyFriendly": "SUUQIYE ለቤተሰብ ተስማሚ የገበያ መድረክ ነው። በማስታወቂያዎች፣ በፎቶዎች ወይም በመልእክቶች ውስጥ የወሲብ ይዘት አይፈቀድም።",
+   "suuqiyeIsAFamilyFriendly": "SUUQEEYE ለቤተሰብ ተስማሚ የገበያ መድረክ ነው። በማስታወቂያዎች፣ በፎቶዎች ወይም በመልእክቶች ውስጥ የወሲብ ይዘት አይፈቀድም።",
    "noScams": "ማጭበርበር አይፈቀድም",
-   "neverAskABuyerTo": "ገዢ ዕቃውን ከመመርመሩ በፊት እንዲከፍል በፍጹም አይጠይቁ፣ ካላገኙት ወይም ካላረጋገጡት ሻጭም ገንዘብ በፍጹም አይላኩ። SUUQIYE በመተግበሪያው ክፍያ በፍጹም አይጠይቅም።",
+   "neverAskABuyerTo": "ገዢ ዕቃውን ከመመርመሩ በፊት እንዲከፍል በፍጹም አይጠይቁ፣ ካላገኙት ወይም ካላረጋገጡት ሻጭም ገንዘብ በፍጹም አይላኩ። SUUQEEYE በመተግበሪያው ክፍያ በፍጹም አይጠይቅም።",
    "beRespectful": "አክብሮት ይኑርዎት",
    "harassmentHateSpeechThreatsAnd": "ትንኮሳ፣ የጥላቻ ንግግር፣ ዛቻ፣ እና ሌላ ሰው ወይም ንግድ መስሎ መቅረብ በማስታወቂያዎች፣ በመልእክቶች ወይም በግምገማዎች ውስጥ አይታገሱም።",
    "whatHappensIfYouBreak": "እነዚህን ደንቦች ቢጥሱ ምን ይሆናል",
@@ -5298,29 +5298,29 @@ const text: Record<string, unknown> = {
    "profileSavedCheckYourInbox": "መገለጫው ተቀምጧል። አዲሱን የኢሜይል አድራሻ ለማረጋገጥ የገቢ መልእክት ሳጥንዎን ይመልከቱ።",
    "youDonTHavePermission": "ይህን መገለጫ ለመቀየር ፈቃድ የለዎትም።",
    "phoneCountry": "የስልክ ሀገር",
-   "deleteYourSuuqiyeAccountThis": "የSUUQIYE መለያዎን ይሰርዙ? ይህ ማስታወቂያዎችዎን፣ መልእክቶችዎን፣ ተወዳጆችዎን እና መገለጫዎን እስከመጨረሻው ያስወግዳል። ይህ መልሶ አይመለስም።",
+   "deleteYourSuuqiyeAccountThis": "የSUUQEEYE መለያዎን ይሰርዙ? ይህ ማስታወቂያዎችዎን፣ መልእክቶችዎን፣ ተወዳጆችዎን እና መገለጫዎን እስከመጨረሻው ያስወግዳል። ይህ መልሶ አይመለስም።",
    "informationWeCollect": "የምንሰበስበው መረጃ",
-   "accountInformationFromGoogleSign": "ከGoogle Sign-In ወይም ከSign in with Apple የሚገኝ የመለያ መረጃ (ስምዎ፣ የኢሜይል አድራሻዎ — ኢሜይልዎን ለመደበቅ ከመረጡ የAppleን የግል ማስተላለፊያ አድራሻ ሊሆን ይችላል — እና በGoogle ሲገቡ የመገለጫ ፎቶዎ)፣ የSUUQIYE መገለጫዎን ለመፍጠር የሚያገለግል። ለመጨመር የሚመርጧቸው የመገለጫ ዝርዝሮች፣ ለምሳሌ ስልክ ቁጥር፣ ከተማ/ክልል፣ ፆታ፣ የልደት ቀን፣ የራስ መግለጫ፣ እና ለንግድ መለያዎች የንግድ ስም፣ መግለጫ፣ አድራሻ፣ ድረ ገጽ፣ የሥራ ሰዓት፣ ሎጎ፣ ባነር እና የማድረስ አገልግሎት። የሚለጥፉት የማስታወቂያ ይዘት፣ ርዕሶችን፣ መግለጫዎችን፣ ምድቦችን፣ ዋጋዎችን፣ ሁኔታን፣ ከተማ/ክልልን እና ፎቶዎችን ጨምሮ። መተግበሪያውን በመጠቀም የሚፈጠር ይዘት፣ ለምሳሌ ተወዳጆች፣ ተከታዮች፣ የሚሰጡ ወይም የሚቀበሏቸው ግምገማዎች፣ ቅናሾች፣ የተቀመጡ ፍለጋዎች፣ የተቀመጡ አድራሻዎች፣ በቅርብ የታዩ ማስታወቂያዎች፣ የውይይት መልእክቶች እና የሚያቀርቧቸው ሪፖርቶች። ማሳወቂያዎችን ወደ መሣሪያዎ ለማድረስ ብቻ የሚያገለግል የመሣሪያ ማሳወቂያ ቶከን።",
+   "accountInformationFromGoogleSign": "ከGoogle Sign-In ወይም ከSign in with Apple የሚገኝ የመለያ መረጃ (ስምዎ፣ የኢሜይል አድራሻዎ — ኢሜይልዎን ለመደበቅ ከመረጡ የAppleን የግል ማስተላለፊያ አድራሻ ሊሆን ይችላል — እና በGoogle ሲገቡ የመገለጫ ፎቶዎ)፣ የSUUQEEYE መገለጫዎን ለመፍጠር የሚያገለግል። ለመጨመር የሚመርጧቸው የመገለጫ ዝርዝሮች፣ ለምሳሌ ስልክ ቁጥር፣ ከተማ/ክልል፣ ፆታ፣ የልደት ቀን፣ የራስ መግለጫ፣ እና ለንግድ መለያዎች የንግድ ስም፣ መግለጫ፣ አድራሻ፣ ድረ ገጽ፣ የሥራ ሰዓት፣ ሎጎ፣ ባነር እና የማድረስ አገልግሎት። የሚለጥፉት የማስታወቂያ ይዘት፣ ርዕሶችን፣ መግለጫዎችን፣ ምድቦችን፣ ዋጋዎችን፣ ሁኔታን፣ ከተማ/ክልልን እና ፎቶዎችን ጨምሮ። መተግበሪያውን በመጠቀም የሚፈጠር ይዘት፣ ለምሳሌ ተወዳጆች፣ ተከታዮች፣ የሚሰጡ ወይም የሚቀበሏቸው ግምገማዎች፣ ቅናሾች፣ የተቀመጡ ፍለጋዎች፣ የተቀመጡ አድራሻዎች፣ በቅርብ የታዩ ማስታወቂያዎች፣ የውይይት መልእክቶች እና የሚያቀርቧቸው ሪፖርቶች። ማሳወቂያዎችን ወደ መሣሪያዎ ለማድረስ ብቻ የሚያገለግል የመሣሪያ ማሳወቂያ ቶከን።",
    "photosAndFiles": "ፎቶዎች እና ፋይሎች",
    "photosYouUploadListingPhotos": "የሚጭኗቸው ፎቶዎች — የማስታወቂያ ፎቶዎች፣ የመገለጫ ፎቶዎ፣ እና የንግድ ሎጎ/ባነር — በምስል ማስተናገጃ አቅራቢያችን Cloudflare R2 ላይ ይቀመጣሉ። የመረጃ ቋታችን የምስሎቹን አድራሻዎች ብቻ ይይዛል፣ ጥሬ የፎቶ ፋይሎችዎን በፍጹም አይይዝም።",
-   "theSuuqiyeWebsiteDoesNot": "የSUUQIYE ድረ ገጽ የመሣሪያዎን አካባቢ አይደርስበትም። የSUUQIYE የሞባይል መተግበሪያ የመሣሪያዎን አካባቢ የሚጠቀመው በመነሻ ገጽ ላይ “በአቅራቢያዬ ያሉ ዝርዝሮችን አግኝ” ሲጫኑ ብቻ ነው። ከዚያ ስልኩ ፈቃድ ይጠይቃል፣ መተግበሪያውም ክፍት ሆኖ ሳለ ሀገርዎንና ከተማዎን ለመጠቆም አንድ ግምታዊ ንባብ ይወስዳል — በጀርባ ፈጽሞ አይደለም። ንባቡ በመሣሪያዎ ላይ ካለው የከተሞች ዝርዝራችን ጋር ይገናኛል፤ መጋጠሚያዎቹ ወደ አገልጋዮቻችን አይላኩም፣ አይቀመጡም፣ አይጋሩም። የሚያረጋግጡት ቦታ ብቻ እንደ ማሰሻ ማጣሪያዎ በመሣሪያዎ ላይ ይቀመጣል። በAndroid ላይ ስርዓተ ክዋኔው ቦታውን ለመወሰን በGoogle ደንቦች መሠረት Google Play servicesን ሊጠቀም ይችላል። እምቢ ብለው ሀገርዎንና ከተማዎን በእጅ መምረጥ፣ ወይም አካባቢን በመሣሪያ ቅንብሮች ውስጥ በማንኛውም ጊዜ ማጥፋት ይችላሉ። በመገለጫዎ፣ በማስታወቂያዎችዎ እና በመገናኛ ቦታዎች ላይ ያሉ ከተማና ክልል ከዝርዝር እራስዎ የሚመርጧቸው እሴቶች ናቸው።",
+   "theSuuqiyeWebsiteDoesNot": "የSUUQEEYE ድረ ገጽ የመሣሪያዎን አካባቢ አይደርስበትም። የSUUQEEYE የሞባይል መተግበሪያ የመሣሪያዎን አካባቢ የሚጠቀመው በመነሻ ገጽ ላይ “በአቅራቢያዬ ያሉ ዝርዝሮችን አግኝ” ሲጫኑ ብቻ ነው። ከዚያ ስልኩ ፈቃድ ይጠይቃል፣ መተግበሪያውም ክፍት ሆኖ ሳለ ሀገርዎንና ከተማዎን ለመጠቆም አንድ ግምታዊ ንባብ ይወስዳል — በጀርባ ፈጽሞ አይደለም። ንባቡ በመሣሪያዎ ላይ ካለው የከተሞች ዝርዝራችን ጋር ይገናኛል፤ መጋጠሚያዎቹ ወደ አገልጋዮቻችን አይላኩም፣ አይቀመጡም፣ አይጋሩም። የሚያረጋግጡት ቦታ ብቻ እንደ ማሰሻ ማጣሪያዎ በመሣሪያዎ ላይ ይቀመጣል። በAndroid ላይ ስርዓተ ክዋኔው ቦታውን ለመወሰን በGoogle ደንቦች መሠረት Google Play servicesን ሊጠቀም ይችላል። እምቢ ብለው ሀገርዎንና ከተማዎን በእጅ መምረጥ፣ ወይም አካባቢን በመሣሪያ ቅንብሮች ውስጥ በማንኛውም ጊዜ ማጥፋት ይችላሉ። በመገለጫዎ፣ በማስታወቂያዎችዎ እና በመገናኛ ቦታዎች ላይ ያሉ ከተማና ክልል ከዝርዝር እራስዎ የሚመርጧቸው እሴቶች ናቸው።",
    "howWeUseYourData": "መረጃዎን እንዴት እንደምንጠቀም",
    "toOperateTheMarketplaceShow": "የገበያ መድረኩን ለማስኬድ — ማስታወቂያዎችዎን ለማሳየት፣ ገዢዎችንና ሻጮችን በውይይትና በቅናሽ ለማገናኘት፣ እና ተገቢ ማሳወቂያዎችን ለመላክ — ሪፖርቶችን በመገምገምና ተሳዳቢ መለያዎችን በማገድ መድረኩን ደህንነቱ የተጠበቀ ለማድረግ፣ እና በጥቅል የአጠቃቀም ሁኔታ ላይ ተመስርተን መተግበሪያውን ለማሻሻል። መረጃዎን ለማስታወቂያ አንጠቀምም፣ ለሦስተኛ ወገኖችም አንሸጥም።",
    "weUsePushNotificationsDelivered": "በFirebase Cloud Messaging (የGoogle አገልግሎት) እና በiOS ላይ በApple Push Notification service አማካኝነት የሚደርሱ ማሳወቂያዎችን እንጠቀማለን፣ አዳዲስ መልእክቶችን፣ ቅናሾችን፣ ተወዳጆችን፣ ተከታዮችን፣ ግምገማዎችን፣ የዋጋ ቅናሾችን እና የመለያ እንቅስቃሴን ለማሳወቅ። የማሳወቂያ ምድቦችን በማንኛውም ጊዜ በቅንብሮች > የግፊት ማሳወቂያዎች ማብራት ወይም ማጥፋት፣ እና የማሳወቂያ ፈቃዱን ከመሣሪያዎ ቅንብሮች መሻር ይችላሉ።",
    "sharingAndThirdPartyServices": "መጋራት እና የሦስተኛ ወገን አገልግሎቶች",
-   "weShareDataOnlyWith": "መረጃን የምናጋራው SUUQIYEን ከሚያስኬዱ አገልግሎት ሰጪዎች ጋር ብቻ ነው፣ የመተግበሪያውን ተግባር ለማቅረብ ብቻ፦ Supabase (የመረጃ ቋታችን፣ ማረጋገጫ እና የመተግበሪያ ውስጥ ውይይት)፣ Google (Sign-In እና ለማሳወቂያ ማድረስ Firebase Cloud Messaging)፣ Apple (Sign in with Apple እና በiOS ላይ Apple Push Notification service) እና Cloudflare R2 (የምስል ማስተናገጃ)። የግል መረጃዎን አንሸጥም፣ በሌሎች መተግበሪያዎች ላይ የሚከታተልዎትን ማስታወቂያ ወይም ትንተና አገልግሎቶችንም አንጠቀምም።",
-   "accessToYourDataIn": "በመረጃ ቋታችን ውስጥ ወዳለው መረጃዎ መድረስ በረድፍ ደረጃ የደህንነት ፖሊሲዎች ተገድቧል፣ ስለዚህ የግል መረጃዎን እርስዎ ብቻ ማንበብ ወይም መቀየር ይችላሉ፣ ለሕዝብ የታሰበው ብቻ — እንደ ማስታወቂያዎችና የመገለጫ መረጃ — ለሌሎች ይታያል። የፎቶ መጫን የማከማቻ ምስክርነቶችን ለመተግበሪያው ከማጋለጥ ይልቅ አጭር ጊዜ የሚቆዩና አንድ ጊዜ የሚያገለግሉ የተፈረሙ አገናኞችን ይጠቀማል። ወደ SUUQIYE የሚላክና ከእሱ የሚመጣ መረጃ በሚተላለፍበት ጊዜ የተመሰጠረ ነው።",
+   "weShareDataOnlyWith": "መረጃን የምናጋራው SUUQEEYEን ከሚያስኬዱ አገልግሎት ሰጪዎች ጋር ብቻ ነው፣ የመተግበሪያውን ተግባር ለማቅረብ ብቻ፦ Supabase (የመረጃ ቋታችን፣ ማረጋገጫ እና የመተግበሪያ ውስጥ ውይይት)፣ Google (Sign-In እና ለማሳወቂያ ማድረስ Firebase Cloud Messaging)፣ Apple (Sign in with Apple እና በiOS ላይ Apple Push Notification service) እና Cloudflare R2 (የምስል ማስተናገጃ)። የግል መረጃዎን አንሸጥም፣ በሌሎች መተግበሪያዎች ላይ የሚከታተልዎትን ማስታወቂያ ወይም ትንተና አገልግሎቶችንም አንጠቀምም።",
+   "accessToYourDataIn": "በመረጃ ቋታችን ውስጥ ወዳለው መረጃዎ መድረስ በረድፍ ደረጃ የደህንነት ፖሊሲዎች ተገድቧል፣ ስለዚህ የግል መረጃዎን እርስዎ ብቻ ማንበብ ወይም መቀየር ይችላሉ፣ ለሕዝብ የታሰበው ብቻ — እንደ ማስታወቂያዎችና የመገለጫ መረጃ — ለሌሎች ይታያል። የፎቶ መጫን የማከማቻ ምስክርነቶችን ለመተግበሪያው ከማጋለጥ ይልቅ አጭር ጊዜ የሚቆዩና አንድ ጊዜ የሚያገለግሉ የተፈረሙ አገናኞችን ይጠቀማል። ወደ SUUQEEYE የሚላክና ከእሱ የሚመጣ መረጃ በሚተላለፍበት ጊዜ የተመሰጠረ ነው።",
    "dataRetentionAndAccountDeletion": "የመረጃ ማቆያ እና የመለያ መሰረዝ",
    "youCanEditOrDelete": "አብዛኛውን መረጃዎን በማንኛውም ጊዜ ከቅንብሮች ማስተካከል ወይም መሰረዝ ይችላሉ፣ መገለጫዎን፣ ማስታወቂያዎችዎን፣ ተወዳጆችዎን እና የተቀመጡ አድራሻዎችን ጨምሮ። ከቅንብሮች > መለያ ሰርዝ መለያዎን እስከመጨረሻው መሰረዝ ይችላሉ። ይህ የማይመለስ ሲሆን መገለጫዎን እና የንግድ ዝርዝሮችን፣ ማስታወቂያዎችን እና ፎቶዎችን፣ ተወዳጆችን፣ ተከታዮችን/የሚከተሏቸውን፣ ግምገማዎችን፣ የተቀመጡ ፍለጋዎችንና አድራሻዎችን፣ ማሳወቂያዎችን እና የመሣሪያ ቶከኖችን፣ እንዲሁም የውይይት ንግግሮችን ወዲያውኑ ከሥርዓታችን ያስወግዳል። እርስዎ ያቀረቧቸው ሪፖርቶችም ይሰረዛሉ፤ ሌሎች ተጠቃሚዎች ስለ መለያዎ ያቀረቧቸው ሪፖርቶች ከመደበኛው የቁጥጥር አሠራር ጋር በሚስማማ መልኩ ለመድረኩ ደህንነት ሲባል ሊቆዩ ይችላሉ።",
-   "suuqiyeIsNotDirectedAt": "SUUQIYE ለልጆች የታሰበ አይደለም። በአጠቃቀም ደንቦቻችን እንደተገለጸው፣ መለያ ለመፍጠር ቢያንስ 18 ዓመት ሊሆንዎት ወይም የወላጅ ወይም የአሳዳጊ ፈቃድ ሊኖርዎት ይገባል።",
+   "suuqiyeIsNotDirectedAt": "SUUQEEYE ለልጆች የታሰበ አይደለም። በአጠቃቀም ደንቦቻችን እንደተገለጸው፣ መለያ ለመፍጠር ቢያንስ 18 ዓመት ሊሆንዎት ወይም የወላጅ ወይም የአሳዳጊ ፈቃድ ሊኖርዎት ይገባል።",
    "changesToThisPolicy": "በዚህ ፖሊሲ ላይ የሚደረጉ ለውጦች",
-   "weMayUpdateThisPolicy": "SUUQIYE ሲያድግ ይህን ፖሊሲ ልናዘምን እንችላለን። ዋና ዋና ለውጦች በተዘመነ ቀን እዚህ ይታያሉ።",
+   "weMayUpdateThisPolicy": "SUUQEEYE ሲያድግ ይህን ፖሊሲ ልናዘምን እንችላለን። ዋና ዋና ለውጦች በተዘመነ ቀን እዚህ ይታያሉ።",
    "questionsAboutThisPolicyOr": "ስለዚህ ፖሊሲ ወይም ስለ መረጃዎ ጥያቄዎች ወደ suuqiyesupport@gmail.com ሊላኩ ይችላሉ።",
    "pushNotificationsAreOnFor": "የግፊት ማሳወቂያዎች ለዚህ መሣሪያ በርተዋል።",
    "getANotificationForNew": "ለአዳዲስ መልእክቶች፣ ቅናሾች እና ከድጋፍ ለሚመጡ ምላሾች ማሳወቂያ ያግኙ።",
    "notificationsAreBlockedForThis": "ለዚህ ጣቢያ ማሳወቂያዎች ታግደዋል። በአሳሽዎ ወይም በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ፣ ከዚያ ወደዚህ ይመለሱ።",
-   "thisBrowserDoesNotSupport": "ይህ አሳሽ የግፊት ማሳወቂያዎችን አይደግፍም። በiPhone ላይ መጀመሪያ SUUQIYEን ወደ መነሻ ማያ ገጽዎ ያክሉ።",
-   "pushNotificationsAreNotAvailable": "የግፊት ማሳወቂያዎች በድር ላይ ገና አይገኙም። ለመቀበል የSUUQIYE መተግበሪያን ይጠቀሙ።",
+   "thisBrowserDoesNotSupport": "ይህ አሳሽ የግፊት ማሳወቂያዎችን አይደግፍም። በiPhone ላይ መጀመሪያ SUUQEEYEን ወደ መነሻ ማያ ገጽዎ ያክሉ።",
+   "pushNotificationsAreNotAvailable": "የግፊት ማሳወቂያዎች በድር ላይ ገና አይገኙም። ለመቀበል የSUUQEEYE መተግበሪያን ይጠቀሙ።",
    "couldNotTurnNotificationsOn": "ማሳወቂያዎችን ማብራት አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
    "turnOnNotifications": "ማሳወቂያዎችን አብራ",
    "addALabelAndAn": "መለያ እና አድራሻ ያክሉ።",
@@ -5328,16 +5328,16 @@ const text: Record<string, unknown> = {
    "homeWork": "ቤት፣ ሥራ…",
    "cityOptional": "ከተማ (አማራጭ)",
    "saveThePlacesYouOften": "ገዢዎችን አዘውትረው የሚያገኙባቸውን ወይም ዕቃ የሚልኩባቸውን ቦታዎች ያስቀምጡ።",
-   "suuqiyeIsAMarketplaceThat": "SUUQIYE ገዢዎችንና ሻጮችን የሚያገናኝ የገበያ መድረክ ነው። መለያ ለመፍጠር ቢያንስ 18 ዓመት ሊሆንዎት ወይም የወላጅ ወይም የአሳዳጊ ፈቃድ ሊኖርዎት ይገባል። መለያዎች የሚፈጠሩት በGoogle Sign-In ወይም በSign in with Apple ነው። ከመለያዎ ለሚለጠፍ ወይም ለሚላክ ማንኛውም ነገር እርስዎ ኃላፊ ነዎት።",
-   "sellersMustAccuratelyDescribeItems": "ሻጮች ዕቃዎችን በትክክል መግለጽ፣ የመሸጥ መብት ሊኖራቸው፣ እና የሚሸጠውን ዕቃ እውነተኛ ፎቶዎች መጠቀም አለባቸው። SUUQIYE በገዢዎችና በሻጮች መካከል ላለ ማንኛውም ግብይት ተሳታፊ አይደለም — ክፍያን፣ ማድረስን ወይም የአደራ ገንዘብን አንይዝም፣ ለተዘረዘሩ ዕቃዎች ጥራት፣ ደህንነት ወይም ሕጋዊነት ኃላፊነት አንወስድም።",
-   "youMayNotListStolen": "የተሰረቁ፣ ሐሰተኛ፣ ሕገ ወጥ ወይም አደገኛ ዕቃዎችን መዘርዘር፣ ወይም SUUQIYEን ለማስጨነቅ፣ ለማጭበርበር፣ ለማሳሳት ወይም ሌላ ሰው ወይም ንግድ መስሎ ለመቅረብ መጠቀም አይፈቀድም — ዝርዝሮችን በማህበረሰብ መመሪያዎች ይመልከቱ። ጥሰትን ለማሳወቅ በማንኛውም ማስታወቂያ፣ መገለጫ ወይም ግምገማ ላይ ያለውን “አሳውቅ” ቁልፍ ይጠቀሙ። እነዚህን ደንቦች፣ የማህበረሰብ መመሪያዎቻችንን ወይም የአካባቢ ሕግን የሚጥስ ማንኛውንም ማስታወቂያ፣ ግምገማ ወይም መለያ በእኛ ውሳኔ ልናስወግድ እንችላለን።",
-   "weStronglyRecommendMeetingIn": "በሕዝብ ቦታ እንዲገናኙ፣ ከመክፈልዎ በፊት ዕቃውን እንዲመረምሩ፣ እና ካላገኙት ሰው ገንዘብ አስቀድመው በፍጹም እንዳይልኩ አጥብቀን እንመክራለን። SUUQIYE ከመተግበሪያው ውጭ የተፈጸመ ክፍያን መመለስ አይችልም፣ በአካል በሚደረጉ ግብይቶች ለሚደርስ ኪሳራም ተጠያቂ አይደለም።",
-   "youKeepOwnershipOfThe": "የሚለጥፏቸውን ፎቶዎች፣ ጽሑፎች እና መልእክቶች ባለቤትነት ይይዛሉ፣ ነገር ግን ማስታወቂያዎች እንዲታዩ፣ ውይይቶች እንዲደርሱ እና ግምገማዎች ለሌሎች ተጠቃሚዎች እንዲታዩ ያንን ይዘት በመተግበሪያው ውስጥ ለማስተናገድና ለማሳየት ለSUUQIYE ፈቃድ ይሰጣሉ። ለሚጭኑት ማንኛውም ነገር መብት እንዳለዎት የማረጋገጥ ኃላፊነት የእርስዎ ነው።",
+   "suuqiyeIsAMarketplaceThat": "SUUQEEYE ገዢዎችንና ሻጮችን የሚያገናኝ የገበያ መድረክ ነው። መለያ ለመፍጠር ቢያንስ 18 ዓመት ሊሆንዎት ወይም የወላጅ ወይም የአሳዳጊ ፈቃድ ሊኖርዎት ይገባል። መለያዎች የሚፈጠሩት በGoogle Sign-In ወይም በSign in with Apple ነው። ከመለያዎ ለሚለጠፍ ወይም ለሚላክ ማንኛውም ነገር እርስዎ ኃላፊ ነዎት።",
+   "sellersMustAccuratelyDescribeItems": "ሻጮች ዕቃዎችን በትክክል መግለጽ፣ የመሸጥ መብት ሊኖራቸው፣ እና የሚሸጠውን ዕቃ እውነተኛ ፎቶዎች መጠቀም አለባቸው። SUUQEEYE በገዢዎችና በሻጮች መካከል ላለ ማንኛውም ግብይት ተሳታፊ አይደለም — ክፍያን፣ ማድረስን ወይም የአደራ ገንዘብን አንይዝም፣ ለተዘረዘሩ ዕቃዎች ጥራት፣ ደህንነት ወይም ሕጋዊነት ኃላፊነት አንወስድም።",
+   "youMayNotListStolen": "የተሰረቁ፣ ሐሰተኛ፣ ሕገ ወጥ ወይም አደገኛ ዕቃዎችን መዘርዘር፣ ወይም SUUQEEYEን ለማስጨነቅ፣ ለማጭበርበር፣ ለማሳሳት ወይም ሌላ ሰው ወይም ንግድ መስሎ ለመቅረብ መጠቀም አይፈቀድም — ዝርዝሮችን በማህበረሰብ መመሪያዎች ይመልከቱ። ጥሰትን ለማሳወቅ በማንኛውም ማስታወቂያ፣ መገለጫ ወይም ግምገማ ላይ ያለውን “አሳውቅ” ቁልፍ ይጠቀሙ። እነዚህን ደንቦች፣ የማህበረሰብ መመሪያዎቻችንን ወይም የአካባቢ ሕግን የሚጥስ ማንኛውንም ማስታወቂያ፣ ግምገማ ወይም መለያ በእኛ ውሳኔ ልናስወግድ እንችላለን።",
+   "weStronglyRecommendMeetingIn": "በሕዝብ ቦታ እንዲገናኙ፣ ከመክፈልዎ በፊት ዕቃውን እንዲመረምሩ፣ እና ካላገኙት ሰው ገንዘብ አስቀድመው በፍጹም እንዳይልኩ አጥብቀን እንመክራለን። SUUQEEYE ከመተግበሪያው ውጭ የተፈጸመ ክፍያን መመለስ አይችልም፣ በአካል በሚደረጉ ግብይቶች ለሚደርስ ኪሳራም ተጠያቂ አይደለም።",
+   "youKeepOwnershipOfThe": "የሚለጥፏቸውን ፎቶዎች፣ ጽሑፎች እና መልእክቶች ባለቤትነት ይይዛሉ፣ ነገር ግን ማስታወቂያዎች እንዲታዩ፣ ውይይቶች እንዲደርሱ እና ግምገማዎች ለሌሎች ተጠቃሚዎች እንዲታዩ ያንን ይዘት በመተግበሪያው ውስጥ ለማስተናገድና ለማሳየት ለSUUQEEYE ፈቃድ ይሰጣሉ። ለሚጭኑት ማንኛውም ነገር መብት እንዳለዎት የማረጋገጥ ኃላፊነት የእርስዎ ነው።",
    "weMaySuspendOrTerminate": "እነዚህን ደንቦች የሚጥሱ፣ ተደጋጋሚ ተአማኒ ሪፖርቶች የሚደርሳቸው ወይም በማጭበርበር የሚሳተፉ መለያዎችን ልናግድ ወይም ልንዘጋ እንችላለን። መለያዎን በማንኛውም ጊዜ ከቅንብሮች > መለያ ሰርዝ እስከመጨረሻው መሰረዝ ይችላሉ፤ ምን እንደሚወገድ ለማየት የግላዊነት ፖሊሲያችንን ይመልከቱ።",
-   "suuqiyeReliesOnThirdParty": "SUUQIYE ለመሥራት በሦስተኛ ወገን አገልግሎቶች ላይ ይመሰረታል፣ Google (Sign-In እና ማሳወቂያዎች)፣ Apple (Sign in with Apple እና በiOS ላይ ማሳወቂያዎች) እና የደመና ማስተናገጃና ማከማቻ አቅራቢዎችን ጨምሮ። እነዚያን መሠረታዊ አገልግሎቶች መጠቀምዎ ለራሳቸው ደንቦችም ሊገዛ ይችላል።",
-   "theSuuqiyeNameLogoAnd": "የSUUQIYE ስም፣ ሎጎ እና የመተግበሪያ ንድፍ የSUUQIYE ንብረት ናቸው፣ ያለ ፈቃድ መቅዳት ወይም መጠቀም አይቻልም። ከላይ እንደተገለጸው የራስዎን ይዘት ባለቤትነት ይይዛሉ።",
-   "suuqiyeIsProvidedAsIs": "SUUQIYE “እንዳለ” ይቀርባል። የማስታወቂያዎችን ትክክለኛነት፣ የተጠቃሚዎችን ምግባር፣ ወይም መተግበሪያው ሁልጊዜ እንደሚገኝ ወይም ከስህተት ነፃ እንደሚሆን አናረጋግጥም። ሕግ በሚፈቅደው መጠን፣ መተግበሪያውን በመጠቀምዎ ለሚፈጠር ማንኛውም ቀጥተኛ ያልሆነ፣ ድንገተኛ ወይም ተከታይ ጉዳት SUUQIYE ተጠያቂ አይደለም።",
-   "weMayUpdateTheseTerms": "SUUQIYE ሲያድግ እነዚህን ደንቦች ልናዘምን እንችላለን። ከለውጥ በኋላ መተግበሪያውን መጠቀምዎን ከቀጠሉ የተዘመኑትን ደንቦች ተቀብለዋል ማለት ነው።",
+   "suuqiyeReliesOnThirdParty": "SUUQEEYE ለመሥራት በሦስተኛ ወገን አገልግሎቶች ላይ ይመሰረታል፣ Google (Sign-In እና ማሳወቂያዎች)፣ Apple (Sign in with Apple እና በiOS ላይ ማሳወቂያዎች) እና የደመና ማስተናገጃና ማከማቻ አቅራቢዎችን ጨምሮ። እነዚያን መሠረታዊ አገልግሎቶች መጠቀምዎ ለራሳቸው ደንቦችም ሊገዛ ይችላል።",
+   "theSuuqiyeNameLogoAnd": "የSUUQEEYE ስም፣ ሎጎ እና የመተግበሪያ ንድፍ የSUUQEEYE ንብረት ናቸው፣ ያለ ፈቃድ መቅዳት ወይም መጠቀም አይቻልም። ከላይ እንደተገለጸው የራስዎን ይዘት ባለቤትነት ይይዛሉ።",
+   "suuqiyeIsProvidedAsIs": "SUUQEEYE “እንዳለ” ይቀርባል። የማስታወቂያዎችን ትክክለኛነት፣ የተጠቃሚዎችን ምግባር፣ ወይም መተግበሪያው ሁልጊዜ እንደሚገኝ ወይም ከስህተት ነፃ እንደሚሆን አናረጋግጥም። ሕግ በሚፈቅደው መጠን፣ መተግበሪያውን በመጠቀምዎ ለሚፈጠር ማንኛውም ቀጥተኛ ያልሆነ፣ ድንገተኛ ወይም ተከታይ ጉዳት SUUQEEYE ተጠያቂ አይደለም።",
+   "weMayUpdateTheseTerms": "SUUQEEYE ሲያድግ እነዚህን ደንቦች ልናዘምን እንችላለን። ከለውጥ በኋላ መተግበሪያውን መጠቀምዎን ከቀጠሉ የተዘመኑትን ደንቦች ተቀብለዋል ማለት ነው።",
    "questionsAboutTheseTermsCan": "ስለእነዚህ ደንቦች ጥያቄዎች ወደ suuqiyesupport@gmail.com ሊላኩ ይችላሉ።",
    "loadingStorefront": "ሱቁ በመጫን ላይ",
    "loadingListings2": "ዝርዝሮች በመጫን ላይ…",
@@ -5362,7 +5362,7 @@ const text: Record<string, unknown> = {
    "aMarketplaceBuiltAroundHow": "ሰዎች አስቀድመው በሚነግዱበት መንገድ ላይ የተገነባ የገበያ መድረክ — ያስሱ፣ ይፈልጉ፣ ከሻጮች ጋር ይወያዩ፣ እና በደቂቃዎች ውስጥ ዕቃ ይለጥፉ።",
    "dragToMoveThePicture": "ምስሉን ለማንቀሳቀስ ይጎትቱ። ለማጉላት ተንሸራታቹን ይጠቀሙ።",
    "usePhoto": "ፎቶውን ተጠቀም",
-   "suuqiyeHome": "SUUQIYE መነሻ",
+   "suuqiyeHome": "SUUQEEYE መነሻ",
    "dropThePrice": "ዋጋውን ቀንስ",
    "clickOrDropAnImage": "ምስል ይጫኑ ወይም ይጣሉ",
    "removing": "በማስወገድ ላይ…",
@@ -5406,7 +5406,7 @@ const text: Record<string, unknown> = {
    "thanksContacting": "ስለተገናኙን እናመሰግናለን። {{team}} እዚህ ይመልሳል — ሲመልሱ ማሳወቂያ እንልክልዎታለን።",
    "timeTo": "እስከ",
    "legal": "ሕጋዊ",
-   "allRights": "© {{year}} SUUQIYE። መብቱ በሕግ የተጠበቀ ነው።",
+   "allRights": "© {{year}} SUUQEEYE። መብቱ በሕግ የተጠበቀ ነው።",
    "zoom": "አጉላ",
    "live": "ንቁ",
    "view": "ይመልከቱ",
@@ -5461,7 +5461,7 @@ const text: Record<string, unknown> = {
    "youReCurrentlyOfflineConnect": "አሁን ከመስመር ውጭ ነዎት። ከዋይፋይ ወይም ከሞባይል ዳታ ጋር ይገናኙ እና እንደገና ይሞክሩ።",
    "thatTookTooLong": "ብዙ ጊዜ ወሰደ",
    "theRequestTimedOutCheck": "ጥያቄው ጊዜው አልፎበታል። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
-   "canTReachSuuqiyeRight": "አሁን SUUQIYEን ማግኘት አልተቻለም",
+   "canTReachSuuqiyeRight": "አሁን SUUQEEYEን ማግኘት አልተቻለም",
    "weCouldnTReachOur": "አገልጋዮቻችንን ማግኘት አልቻልንም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
    "yourSessionHasExpired": "ክፍለ ጊዜዎ አብቅቷል",
    "pleaseSignInAgainTo": "ለመቀጠል እባክዎ እንደገና ይግቡ።",
@@ -5491,7 +5491,7 @@ const text: Record<string, unknown> = {
    "yourBrowserCannotProcessPhotos": "አሳሽዎ እዚህ ፎቶዎችን ማስተናገድ አይችልም። ሌላ አሳሽ ይሞክሩ።"
   },
   "l": {
-   "locationMobile": "SUUQIYE የመሣሪያዎን አካባቢ የሚጠቀመው በመነሻ ገጽ ላይ “በአቅራቢያዬ ያሉ ዝርዝሮችን አግኝ” ሲጫኑ ብቻ ነው። ከዚያ ስልኩ ፈቃድ ይጠይቃል፣ እኛም መተግበሪያው ክፍት ሆኖ ሳለ ሀገርዎንና ከተማዎን ለመጠቆም አንድ ግምታዊ ንባብ እንወስዳለን — በጀርባ ፈጽሞ አይደለም። ንባቡ በመሣሪያዎ ላይ ካለው የከተሞች ዝርዝራችን ጋር ይገናኛል፤ መጋጠሚያዎቹ ወደ አገልጋዮቻችን አይላኩም፣ አይቀመጡም፣ አይጋሩም። የሚያረጋግጡት ቦታ ብቻ እንደ ማሰሻ ማጣሪያዎ በመሣሪያዎ ላይ ይቀመጣል። በAndroid ላይ ስርዓተ ክዋኔው ቦታውን ለመወሰን በGoogle ደንቦች መሠረት Google Play servicesን ሊጠቀም ይችላል። እምቢ ብለው ሀገርዎንና ከተማዎን በእጅ መምረጥ፣ ወይም አካባቢን በመሣሪያ ቅንብሮች ውስጥ በማንኛውም ጊዜ ማጥፋት ይችላሉ። በመገለጫዎ፣ በማስታወቂያዎችዎ እና በመገናኛ ቦታዎች ላይ ያሉ ከተማና ክልል ከዝርዝር እራስዎ የሚመርጧቸው እሴቶች ናቸው።"
+   "locationMobile": "SUUQEEYE የመሣሪያዎን አካባቢ የሚጠቀመው በመነሻ ገጽ ላይ “በአቅራቢያዬ ያሉ ዝርዝሮችን አግኝ” ሲጫኑ ብቻ ነው። ከዚያ ስልኩ ፈቃድ ይጠይቃል፣ እኛም መተግበሪያው ክፍት ሆኖ ሳለ ሀገርዎንና ከተማዎን ለመጠቆም አንድ ግምታዊ ንባብ እንወስዳለን — በጀርባ ፈጽሞ አይደለም። ንባቡ በመሣሪያዎ ላይ ካለው የከተሞች ዝርዝራችን ጋር ይገናኛል፤ መጋጠሚያዎቹ ወደ አገልጋዮቻችን አይላኩም፣ አይቀመጡም፣ አይጋሩም። የሚያረጋግጡት ቦታ ብቻ እንደ ማሰሻ ማጣሪያዎ በመሣሪያዎ ላይ ይቀመጣል። በAndroid ላይ ስርዓተ ክዋኔው ቦታውን ለመወሰን በGoogle ደንቦች መሠረት Google Play servicesን ሊጠቀም ይችላል። እምቢ ብለው ሀገርዎንና ከተማዎን በእጅ መምረጥ፣ ወይም አካባቢን በመሣሪያ ቅንብሮች ውስጥ በማንኛውም ጊዜ ማጥፋት ይችላሉ። በመገለጫዎ፣ በማስታወቂያዎችዎ እና በመገናኛ ቦታዎች ላይ ያሉ ከተማና ክልል ከዝርዝር እራስዎ የሚመርጧቸው እሴቶች ናቸው።"
   }
  },
  "categoryNames": {

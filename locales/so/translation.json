@@ -12,11 +12,11 @@
   },
   "appUpdate": {
     "title": "Cusboonaysiin ayaa lagama maarmaan ah",
-    "body": "Nooc cusub oo SUUQIYE ah ayaa diyaar ah, waana inaad cusboonaysiisaa si aad u sii isticmaasho. Hadda cusboonaysii si aad u sii wadato iibsiga iyo iibinta.",
+    "body": "Nooc cusub oo SUUQEEYE ah ayaa diyaar ah, waana inaad cusboonaysiisaa si aad u sii isticmaasho. Hadda cusboonaysii si aad u sii wadato iibsiga iyo iibinta.",
     "cta": "Hadda cusboonaysii",
     "checking": "Cusboonaysiinta ayaa la hubinayaa…",
     "offline": "Cusboonaysiinta lama hubin karo. Hubi xiriirkaaga internetka, kadibna mar kale isku day.",
-    "openFailed": "Dukaanka lama furi karin. Fur app-ka dukaanka (Google Play ama App Store) oo ka raadi SUUQIYE.",
+    "openFailed": "Dukaanka lama furi karin. Fur app-ka dukaanka (Google Play ama App Store) oo ka raadi SUUQEEYE.",
     "retry": "Isku day mar kale",
     "version": "Nooca aad haysato: {{version}}",
     "ios": "App Store",
@@ -33,7 +33,7 @@
     },
     "normal": {
       "title": "Nooc cusub ayaa diyaar ah",
-      "body": "Nooc cusub oo SUUQIYE ah ayaa diyaar ah, wuxuuna leeyahay hagaajinno iyo saxitaanka khaladaad."
+      "body": "Nooc cusub oo SUUQEEYE ah ayaa diyaar ah, wuxuuna leeyahay hagaajinno iyo saxitaanka khaladaad."
     },
     "important": {
       "title": "Cusboonaysiin weyn ayaa diyaar ah",
@@ -235,7 +235,7 @@
     },
     "notificationPreferences": {
       "title": "Ogeysiisyada Dhaqan-galka",
-      "disabledTitle": "Ogeysiisyada waa la damiyay ee SUUQIYE",
+      "disabledTitle": "Ogeysiisyada waa la damiyay ee SUUQEEYE",
       "disabledMessage": "Ku shaqaysii ogeysiisyada dejinta aaladaada si aad u hesho ogeysiisyada qaybaha hoose.",
       "openDeviceSettingsA11y": "Fur dejinta ogeysiisyada aaladda",
       "openSettings": "Fur Dejinta",
@@ -527,7 +527,7 @@
       "subtitle": "Iibsadayaasha kuu dhow ayaa hadda heli kara. Waan kuu ogeysiin doonnaa marka qof fariin kuu diro.",
       "viewListing": "Arag alaabta",
       "shareListing": "Wadaag alaabta",
-      "shareMessage": "Eeg alaabtayda cusub ee SUUQIYE!",
+      "shareMessage": "Eeg alaabtayda cusub ee SUUQEEYE!",
       "postAnotherItem": "Dhig alaab kale"
     },
     "titleExamples": {
@@ -3559,7 +3559,7 @@
       "previewSubtitle": "Sidan ayaa iibsadayaashu u arki doonaan alaabtaada.",
       "noCitySelected": "Magaalo lama dooran",
       "publishedTitle": "Alaabta waa la daabacay",
-      "publishedBody": "Alaabtaadu hadda waa nool tahay SUUQIYE — waxaa lagu arki karaa app-ka iyo bogga webka, sida dadka kale oo dhan.",
+      "publishedBody": "Alaabtaadu hadda waa nool tahay SUUQEEYE — waxaa lagu arki karaa app-ka iyo bogga webka, sida dadka kale oo dhan.",
       "backHome": "Ku noqo bogga hore",
       "requiredSr": "(qasab)"
     },
@@ -3612,7 +3612,7 @@
         "message": "Codsigu waqtigii wuu dhaafay. Hubi xiriirkaaga oo isku day mar kale."
       },
       "unreachable": {
-        "title": "Hadda SUUQIYE lama gaari karo",
+        "title": "Hadda SUUQEEYE lama gaari karo",
         "message": "Ma aanan gaari karin server-yadayada. Fadlan daqiiqad ka dib isku day mar kale."
       },
       "authExpired": {
@@ -3653,7 +3653,7 @@
     "failed": "Xisaabtaada lama tirtiri karin. Hubi xiriirkaaga oo isku day mar kale."
   },
   "authFlow": {
-    "welcomeMessage": "🎉 Ku soo dhawoow SUUQIYE! Wax walba waa diyaar. Bilow sahaminta alaabta kuu dhow ama dhig alaabtaada ugu horeysa.",
+    "welcomeMessage": "🎉 Ku soo dhawoow SUUQEEYE! Wax walba waa diyaar. Bilow sahaminta alaabta kuu dhow ama dhig alaabtaada ugu horeysa.",
     "loggedInSuccess": "Si guul leh ayaad u soo gashay"
   },
   "bulkUpload": {
@@ -3737,7 +3737,7 @@
         "doneTitle_one": "{{count}} liis ayaa la daabacay",
         "doneTitle_other": "{{count}} liis ayaa la daabacay",
         "canLeave": "Waad ka bixi kartaa shaashaddan. Farsamaynta way sii socotaa, liisaska diyaarna waa la daabacayaa markaad soo laabato.",
-        "offline": "Hadda lama gaari karo Suuqiye. Waa la isku dayayaa mar kale…",
+        "offline": "Hadda lama gaari karo Suuqeeye. Waa la isku dayayaa mar kale…",
         "rowFailed": "Ma helin ama ma hubin karin sawirradan. Waad mar kale isku dayi kartaa.",
         "rowNeedsChanges": "Sawir lama aqbalin. Fadlan isticmaal sawirro kale oo mar kale soo geli liiskan.",
         "publishFailed": "Liiskan weli lama daabici karin. Mar kale ayaan isku dayi doonaa.",
@@ -3790,10 +3790,10 @@
     "showLess": "Muuji wax yar",
     "message": "Fariin",
     "share": "La wadaag",
-    "shareMessage": "{{name}} oo ku jira SUUQIYE",
+    "shareMessage": "{{name}} oo ku jira SUUQEEYE",
     "rating": "Qiimeyn",
     "ratingNew": "Cusub",
-    "since": "SUUQIYE ka joogay {{date}}",
+    "since": "SUUQEEYE ka joogay {{date}}",
     "noListingsTitle": "Wali ma jiro dhoofin firfircoon",
     "noListingsMessage": "Alaabta cusub ee ganacsigan halkan ayay ka muuqan doontaa.",
     "noListingsSelf": "Dhig xayaysiiskaaga ugu horreeya si aad u bilowdo iibka.",
@@ -3895,7 +3895,7 @@
   },
   "nearMe": {
     "title": "Hel waxa agtaada ah",
-    "message": "SUUQIYE waxay isticmaali kartaa goobtaada hal mar si ay kuugu soo jeediso dalkaaga iyo magaaladaada. Goobtaada lama keydiyo lamana wadaago, mar walbana gacanta ayaad ku dooran kartaa.",
+    "message": "SUUQEEYE waxay isticmaali kartaa goobtaada hal mar si ay kuugu soo jeediso dalkaaga iyo magaaladaada. Goobtaada lama keydiyo lamana wadaago, mar walbana gacanta ayaad ku dooran kartaa.",
     "findNear": "Halkaygu ku dhow raadi",
     "chooseManually": "Gacanta ku dooro",
     "locating": "Goobtaada ayaa la helayaa…",
@@ -3905,7 +3905,7 @@
     "noMatchTitle": "Magaalo ma helnin",
     "noMatchMessage": "Goobtaadu uma dhow tahay magaalo aan hadda taxnay. Dooro dalkaaga iyo magaaladaada.",
     "borderMessage": "Waxaad umuuqataa inaad xuduud ag joogto, sidaas darteed dalkaaga ma qiyaasayno. Dooro goobta saxda ah ama gacanta ku dooro.",
-    "outsideMessage": "Goobtaadu waa ka baxsan tahay dalalka SUUQIYE hadda daboolayso. Weli waad daalaci kartaa adigoo goob dooranaya.",
+    "outsideMessage": "Goobtaadu waa ka baxsan tahay dalalka SUUQEEYE hadda daboolayso. Weli waad daalaci kartaa adigoo goob dooranaya.",
     "nearbyMarkets": "Goobaha dhow:",
     "deniedTitle": "Goobtu way damaysan tahay",
     "deniedMessage": "Dhib ma leh — weli waad daalaci kartaa adigoo dooranaya dalkaaga iyo magaaladaada. Goobta waxaad ka shidi kartaa Settings wakhti kasta.",
@@ -3940,7 +3940,7 @@
     "fallbackWider": "Sahami meelaha ku dhow: alaab dheeraad ah oo ka socota {{place}}",
     "fallbackOther": "Waxaa laga yaabaa inaad jeceshahay",
     "fallbackOtherPlace": "Waxaa laga yaabaa inaad ka jeceshahay {{place}}",
-    "fallbackMarketplace": "Wax dheeraad ah oo Suuqiye ka yimid",
+    "fallbackMarketplace": "Wax dheeraad ah oo Suuqeeye ka yimid",
     "fallbackNote": "Kuwanu kuma habboona {{selection}}, sidaas darteed si gooni ah ayaa loo muujiyay.",
     "backToSelection": "Ku noqo {{selection}}",
     "updating": "Waa la cusboonaysiinayaa…",
@@ -4035,7 +4035,7 @@
       "notifications": "Ogeysiisyada",
       "settings": "Dejinta",
       "help": "Caawimaad & Taageero",
-      "about": "Ku Saabsan SUUQIYE"
+      "about": "Ku Saabsan SUUQEEYE"
     },
     "newSeller": "Iibiye Cusub",
     "editProfile": "Wax ka Beddel Astaanta",
@@ -4049,7 +4049,7 @@
     "viewSold": "Arag alaabta la iibiyay",
     "viewFollowers": "Arag kuwa ku raacsan",
     "viewReviews": "Arag faallooyinka",
-    "defaultUserName": "Isticmaale SUUQIYE",
+    "defaultUserName": "Isticmaale SUUQEEYE",
     "guestUser": "Isticmaale Martida ah",
     "guestPrompt": "Soo gal si aad u hesho alaabtaada, kuwa aad jeceshahay, faallooyinka, iyo xogta guud ee iibiyaha.",
     "avatarOptions": "Ikhtiyaarrada sawirka profile-ka",
@@ -4126,7 +4126,7 @@
       "tooMany": "Codsiyo goob oo badan ayaa maanta la diray. Fadlan berri isku day.",
       "submitFailed": "Goobta lama gudbin karin. Fadlan isku day mar kale.",
       "pendingNote": "Waxay sugaysaa dib u eegis maamule",
-      "activeHeader": "Meesha SUUQIYE ka shaqeeyo",
+      "activeHeader": "Meesha SUUQEEYE ka shaqeeyo",
       "allCountriesHeader": "Dalalka oo dhan",
       "allCountries": "Dalalka oo dhan",
       "useWhole": "Isticmaal {{name}} oo dhan"
@@ -4177,7 +4177,7 @@
     "signOutConfirm": {
       "dismiss": "Iska daa",
       "title": "Ka Bax",
-      "message": "Ma hubtaa inaad ka baxayso SUUQIYE?",
+      "message": "Ma hubtaa inaad ka baxayso SUUQEEYE?",
       "confirm": "Ka Bax"
     },
     "themeToggle": {
@@ -4361,7 +4361,7 @@
     "reopen": {
       "button": "Mar kale diyaar ka dhig",
       "confirmTitle": "Liiskan mar kale diyaar ka dhig?",
-      "confirmMessage": "Si khalad ah ma loo calaamadeeyay? Tani waxay liiska ku celinaysaa SUUQIYE si iibsadayaashu mar kale u arkaan oo kuu soo xiriiraan.",
+      "confirmMessage": "Si khalad ah ma loo calaamadeeyay? Tani waxay liiska ku celinaysaa SUUQEEYE si iibsadayaashu mar kale u arkaan oo kuu soo xiriiraan.",
       "confirmYes": "Haa, diyaar ka dhig",
       "success": "Liiska mar kale waa diyaar",
       "errorTitle": "Liiska lama dhigi karin mid diyaar ah"
@@ -4458,13 +4458,13 @@
     "notFoundMessage": "Astaanta iibiyahan waa laga saaray ama hadda lama heli karo.",
     "youBlocked": "Waad xannibtay {{name}}",
     "profileUnavailable": "Astaantu lama heli karo",
-    "blockedHiddenMessage": "Astaantooda, alaabtooda, iyo fariimahoodu waa qarsoon yihiin. Isma arki doontaan SUUQIYE ilaa aad ka saarto xannibaadda.",
+    "blockedHiddenMessage": "Astaantooda, alaabtooda, iyo fariimahoodu waa qarsoon yihiin. Isma arki doontaan SUUQEEYE ilaa aad ka saarto xannibaadda.",
     "profileUnavailableMessage": "Astaantan lama heli karo.",
     "blockThisUser": "Xannib isticmaalahan",
     "reportThisUser": "Ka soo war sheeg isticmaalahan",
     "memberSince": "{{city}} · Xubin laga dhigay {{date}}",
     "ratingBadge": "⭐ {{rating}} ({{count}})",
-    "suuqPlusMember": "Xubin SUUQIYE",
+    "suuqPlusMember": "Xubin SUUQEEYE",
     "businessBadge": "Ganacsi",
     "memberSinceOnly": "Xubin ka ahaa {{date}}",
     "trustedSeller": "Iibiye La Aamini Karo",
@@ -4603,7 +4603,7 @@
   "support": {
     "title": "Ogeysiisyada & caawinaad",
     "contact": "La xiriir caawinaadda",
-    "noticesHeading": "Ogeysiisyo ka timid Kooxda Taageerada Suuqiye",
+    "noticesHeading": "Ogeysiisyo ka timid Kooxda Taageerada Suuqeeye",
     "noNotices": "Ogeysiis ma jiro. Haddii aan tallaabo ka qaadno akoonkaaga ama liis, halkan ayaad ka arki doontaa.",
     "conversationsHeading": "Wada hadalladaada taageerada",
     "noConversations": "Wada hadal weli ma jiro",
@@ -4631,8 +4631,8 @@
       "appealListing": "Racfaan ka qaado go'aanka liiska",
       "appealSuspension": "Racfaan ka qaado hakinta",
       "appealBan": "Racfaan ka qaado mamnuucidda",
-      "contactIntro": "Weydii su'aal ama noo sheeg dhibaato. Xubin ka mid ah Kooxda Taageerada Suuqiye ayaa halkan ku jawaabi doonta.",
-      "appealIntro": "Noo sheeg sababta go'aanka loo beddelayo. Xubin ka mid ah Kooxda Taageerada Suuqiye ayaa dib u eegi doonta oo halkan ku jawaabi doonta.",
+      "contactIntro": "Weydii su'aal ama noo sheeg dhibaato. Xubin ka mid ah Kooxda Taageerada Suuqeeye ayaa halkan ku jawaabi doonta.",
+      "appealIntro": "Noo sheeg sababta go'aanka loo beddelayo. Xubin ka mid ah Kooxda Taageerada Suuqeeye ayaa dib u eegi doonta oo halkan ku jawaabi doonta.",
       "subject": "Mowduuca",
       "message": "Farriin",
       "yourAppeal": "Racfaankaaga",
@@ -4641,7 +4641,7 @@
       "submitAppeal": "Gudbi racfaanka"
     },
     "thread": {
-      "team": "Kooxda Taageerada Suuqiye",
+      "team": "Kooxda Taageerada Suuqeeye",
       "reply": "Qor jawaab…",
       "send": "Dir",
       "closed": "Wada hadalkan waa xiran yahay.",
@@ -4669,7 +4669,7 @@
     "notice": {
       "listing_removed": {
         "title": "Alaabtaada waa la saaray",
-        "body": "Alaabtaada “{{item}}” waa la saaray sababtoo ah ma raacayso xeerarka bulshada ee SUUQIYE. Haddii aad u malaynayso inay khalad tahay, la xiriir caawinaadda."
+        "body": "Alaabtaada “{{item}}” waa la saaray sababtoo ah ma raacayso xeerarka bulshada ee SUUQEEYE. Haddii aad u malaynayso inay khalad tahay, la xiriir caawinaadda."
       },
       "listing_deactivated": {
         "title": "Alaabtaada waa la joojiyay",
@@ -4681,7 +4681,7 @@
       },
       "warning": {
         "title": "Waxaad heshay digniin",
-        "body": "Akoonkaaga waxaa la siiyay digniin sababtoo ah ma aad raacin xeerarka bulshada ee SUUQIYE."
+        "body": "Akoonkaaga waxaa la siiyay digniin sababtoo ah ma aad raacin xeerarka bulshada ee SUUQEEYE."
       },
       "suspension": {
         "title": "Akoonkaaga waa la hakiyay",
@@ -4719,9 +4719,9 @@
       "signOut": "Ka bax",
       "continue": "Sii wad daalacashada"
     },
-    "teamLabel": "Kooxda Caawinaadda Suuqiye",
+    "teamLabel": "Kooxda Caawinaadda Suuqeeye",
     "live": {
-      "heroTitle": "Taageerada Suuqiye",
+      "heroTitle": "Taageerada Suuqeeye",
       "online": "Hadda waan joognaa",
       "onlineNames": "{{names}} ayaa diyaar ah",
       "away": "Hadda waan maqannahay",
@@ -4762,8 +4762,8 @@
       "reply": "Qor fariin…",
       "appeals": "Racfaannada iyo go’aamada",
       "sys": {
-        "joined": "{{name}} oo ka tirsan Taageerada Suuqiye ayaa ku soo biiray wadahadalka.",
-        "ended": "Wadahadalkan wuu dhammaaday. Waad ku mahadsan tahay inaad la xiriirtay Taageerada Suuqiye.",
+        "joined": "{{name}} oo ka tirsan Taageerada Suuqeeye ayaa ku soo biiray wadahadalka.",
+        "ended": "Wadahadalkan wuu dhammaaday. Waad ku mahadsan tahay inaad la xiriirtay Taageerada Suuqeeye.",
         "idle": "Wadahadalkan wuu dhammaaday maadaama jawaab la waayay 30 daqiiqo. Waxaad bilaabi kartaa mid cusub waqti kasta."
       },
       "errTopic": "Fadlan dooro mawduuc.",
@@ -4772,10 +4772,10 @@
   },
   "verification": {
     "status": {
-      "verified": "Waxaa xaqiijiyay SUUQIYE",
+      "verified": "Waxaa xaqiijiyay SUUQEEYE",
       "verifiedHint": "Iibsadayaasha waxay arkaan calaamadda Xaqiijin profile-kaaga iyo liiskaaga.",
       "notVerified": "Weli lama xaqiijin",
-      "notVerifiedHint": "Kooxda SUUQIYE ayaa xaqiijin siisa kadib marka akoonka la dib-eego. Si toos ah ma dhacdo oo shaashaddan laga codsan karo ma aha."
+      "notVerifiedHint": "Kooxda SUUQEEYE ayaa xaqiijin siisa kadib marka akoonka la dib-eego. Si toos ah ma dhacdo oo shaashaddan laga codsan karo ma aha."
     },
     "title": "Xaqiijinta",
     "googleAccount": "Xisaabta {{provider}}",
@@ -4824,7 +4824,7 @@
     "server": {
       "verified": {
         "title": "Hadda waa lagu xaqiijiyay",
-        "body": "Akoonkaaga SUUQIYE waa la xaqiijiyay. Calaamadda xaqiijinta ayaa hadda ka muuqata astaantaada iyo liisaskaaga."
+        "body": "Akoonkaaga SUUQEEYE waa la xaqiijiyay. Calaamadda xaqiijinta ayaa hadda ka muuqata astaantaada iyo liisaskaaga."
       },
       "verification_revoked": {
         "title": "Xaqiijintaada waa laga saaray",
@@ -4978,19 +4978,19 @@
       "busy": "Sawiradaada hore ayaa la hubinayaa. Fadlan sug yar oo isku day mar kale.",
       "unreadable": "Mid ka mid ah sawirada lama akhriyi karin. Fadlan beddel oo isku day mar kale.",
       "failed": "Ma dhammaystiri karnay hubinta sawiradaada. Qabyadaadu waa badbaado. Fadlan isku day mar kale.",
-      "update_required": "Fadlan cusboonaysii Suuqiye si aad sawirro u soo geliso. Nooca aad isticmaalayso mar dambe ma soo gelin karo sawirrada liiska.",
+      "update_required": "Fadlan cusboonaysii Suuqeeye si aad sawirro u soo geliso. Nooca aad isticmaalayso mar dambe ma soo gelin karo sawirrada liiska.",
       "not_verified": "Sawir mid ah ama in ka badan lama xaqiijin karin. Fadlan hubi sawirradaada oo mar kale isku day.",
-      "photo_rejected": "Sawirkan lama isticmaali karo Suuqiye. Fadlan beddel oo mar kale isku day.",
+      "photo_rejected": "Sawirkan lama isticmaali karo Suuqeeye. Fadlan beddel oo mar kale isku day.",
       "policy_unavailable": "Hadda ma diyaarin karno hubinta sawirrada. Qabyadaada way ammaan tahay. Fadlan mar kale isku day."
     },
     "issue": {
       "watermark_own": {
         "title": "Fadlan soo geli sawirka asalka ah",
-        "message": "Sawirkan waxaa u muuqda inuu leeyahay calaamad biyo (watermark). Fadlan dooro sawir nadiif ah oo aan calaamad lahayn. Suuqiye ayaa ku dari doonta calaamaddeeda marka liiskaaga la daabaco."
+        "message": "Sawirkan waxaa u muuqda inuu leeyahay calaamad biyo (watermark). Fadlan dooro sawir nadiif ah oo aan calaamad lahayn. Suuqeeye ayaa ku dari doonta calaamaddeeda marka liiskaaga la daabaco."
       },
       "watermark_other": {
         "title": "Fadlan soo geli sawirka asalka ah",
-        "message": "Sawirkan waxaa u muuqda inuu leeyahay calaamad biyo (watermark). Fadlan dooro sawir nadiif ah oo aan calaamad lahayn. Suuqiye ayaa ku dari doonta calaamaddeeda marka liiskaaga la daabaco."
+        "message": "Sawirkan waxaa u muuqda inuu leeyahay calaamad biyo (watermark). Fadlan dooro sawir nadiif ah oo aan calaamad lahayn. Suuqeeye ayaa ku dari doonta calaamaddeeda marka liiskaaga la daabaco."
       },
       "watermark_uncertain": {
         "title": "Ma hubin karnaa in sawirkan leeyahay calaamad biyo",
@@ -4998,7 +4998,7 @@
       },
       "duplicate_listing": {
         "title": "Sawirkan waa la mid yahay mid hore",
-        "message": "Sawirkan wuxuu u eg yahay sawir hore ugu jira Suuqiye. Fadlan isticmaal sawirkaaga asalka ah, ama sii wad annaguna waan eegi doonaa."
+        "message": "Sawirkan wuxuu u eg yahay sawir hore ugu jira Suuqeeye. Fadlan isticmaal sawirkaaga asalka ah, ama sii wad annaguna waan eegi doonaa."
       },
       "duplicate_in_batch": {
         "title": "Isla sawirka ayaa labo jeer lagu daray",
@@ -5006,11 +5006,11 @@
       },
       "prohibited_content": {
         "title": "Sawirkan lama isticmaali karo",
-        "message": "Sawirkan lagama isticmaali karo liiska Suuqiye. Fadlan dooro sawir raacaya xeerarkayaga nuxurka."
+        "message": "Sawirkan lagama isticmaali karo liiska Suuqeeye. Fadlan dooro sawir raacaya xeerarkayaga nuxurka."
       },
       "weapon": {
         "title": "Sawirkan lama isticmaali karo",
-        "message": "Sawirkan lagama isticmaali karo liiska Suuqiye. Fadlan dooro sawir raacaya xeerarkayaga nuxurka."
+        "message": "Sawirkan lagama isticmaali karo liiska Suuqeeye. Fadlan dooro sawir raacaya xeerarkayaga nuxurka."
       },
       "weapon_uncertain": {
         "title": "Sawirkan wuxuu u baahan yahay hubin degdeg ah",
@@ -5157,8 +5157,8 @@
   },
   "web": {
     "t": {
-      "version100": "Nooca 1.0.0",
-      "suuqiyeIsAMarketplaceBuilt": "SUUQIYE waa suuq lagu dhisay sida dadku horeba ugu ganacsan jireen. Alaabta ku baadh qayb-qayb, ku raadi wixii aad rabto, oo si toos ah ula hadal iibiyaasha si aad wax u weydiiso, u xaajooto, oo aad ballan ugu samaysato. Alaab ku dar daqiiqado gudahood adigoo isticmaalaya sawirro, qiime iyo sharaxaad, kadibna la soco dalabaadka iyo fariimaha iibsadayaasha xiiseynaya. La soco iibiyaasha aad aamminsan tahay, keydso alaabta aad jeceshahay, oo faallo ka tag si dadka kale ugu iibsadaan kalsooni.",
+      "version100": "Nooca 1.2.0",
+      "suuqiyeIsAMarketplaceBuilt": "SUUQEEYE waa suuq lagu dhisay sida dadku horeba ugu ganacsan jireen. Alaabta ku baadh qayb-qayb, ku raadi wixii aad rabto, oo si toos ah ula hadal iibiyaasha si aad wax u weydiiso, u xaajooto, oo aad ballan ugu samaysato. Alaab ku dar daqiiqado gudahood adigoo isticmaalaya sawirro, qiime iyo sharaxaad, kadibna la soco dalabaadka iyo fariimaha iibsadayaasha xiiseynaya. La soco iibiyaasha aad aamminsan tahay, keydso alaabta aad jeceshahay, oo faallo ka tag si dadka kale ugu iibsadaan kalsooni.",
       "thatFileIsTooLarge": "Faylkaasi aad buu u weyn yahay. Fayl CSV kasta ka dhig mid ka yar 2 MB, kuna qaybi alaabta badan dhowr fayl.",
       "chooseACsvFileExport": "Dooro fayl .csv ah. Xaashidaada u dhoofi sida “CSV (comma delimited)”.",
       "thatDoesnTLookLike": "Taasi umaba eka fayl qoraal CSV ah.",
@@ -5167,7 +5167,7 @@
       "chooseCsvFile": "Dooro fayl CSV",
       "couldNotLoadTheList": "Liiska magaalooyinka lama soo dejin karin. Bogga dib u cusboonaysii oo isku day mar kale.",
       "checkingYourRows": "Safafkaaga waa la hubinayaa…",
-      "suuqiyeIsFreeDuringThe": "SUUQIYE waa bilaash sannadka ugu horreeya. Qorshayaal ganacsi oo lacag ah ayaa laga yaabaa in dambe lagu daro.",
+      "suuqiyeIsFreeDuringThe": "SUUQEEYE waa bilaash sannadka ugu horreeya. Qorshayaal ganacsi oo lacag ah ayaa laga yaabaa in dambe lagu daro.",
       "yourAccountOrStorefrontIs": "Xisaabtaada ama dukaankaaga waa la hakiyay, sidaa darteed lama heli karo.",
       "thatImageCannotBeUsed": "Sawirkaas looma isticmaali karo. Dooro sawir kale.",
       "nameAndAddressCannotChange": "Magaca iyo cinwaanka lama beddeli karo inta xaqiijintu socoto.",
@@ -5202,7 +5202,7 @@
       "notFollowingAnyoneYet": "Weli qofna ma raacdo",
       "whenSomeoneFollowsYouThey": "Marka qof ku raaco, halkan ayuu ka muuqan doonaa.",
       "followSellersFromTheirProfile": "Ka raac iibiyaasha astaantooda si aad halkan u aragto.",
-      "isSuuqiyeFreeToUse": "SUUQIYE ma bilaash baa in la isticmaalo?",
+      "isSuuqiyeFreeToUse": "SUUQEEYE ma bilaash baa in la isticmaalo?",
       "itMayHaveBeenRemoved": "Waxaa laga yaabaa in la tirtiray.",
       "pleaseFillInEveryRequired": "Fadlan buuxi meel kasta oo qasab ah oo hay ugu yaraan hal sawir.",
       "deleteThisListingThisCannot": "Alaabtan ma tirtiraa? Dib looma soo celin karo.",
@@ -5222,7 +5222,7 @@
       "postAnItemToSee": "Alaab dhig si aad halkan u aragto.",
       "nothingInThisTabYet": "Tabkan weli wax kuma jiraan.",
       "dropPrice": "Samee Qiimo Dhimis",
-      "pageNotFoundSuuqiye": "Bogga lama helin — SUUQIYE",
+      "pageNotFoundSuuqiye": "Bogga lama helin — SUUQEEYE",
       "error404": "Qalad 404",
       "pageNotFound": "Bogga lama helin",
       "thePageYouReLooking": "Bogga aad raadinayso ma jiro ama waa la dhaqaajiyay. Hubi cinwaanka, ama ku noqo suuqa.",
@@ -5277,9 +5277,9 @@
       "noCounterfeitOrStolenGoods": "Alaab been abuur ah ama la xaday ma jirto",
       "listingCounterfeitReplicaOrStolen": "Dhigidda alaab been abuur ah, nuqul ah, ama la xaday lama ogola, waxaana laga yaabaa in loo sheego mas'uuliyiinta maxalliga ah.",
       "noAdultContent": "Nuxur galmo ma jiro",
-      "suuqiyeIsAFamilyFriendly": "SUUQIYE waa suuq u habboon qoysaska. Nuxur galmo oo cad, ha ahaato alaab, sawirro, ama fariimo, lama ogola.",
+      "suuqiyeIsAFamilyFriendly": "SUUQEEYE waa suuq u habboon qoysaska. Nuxur galmo oo cad, ha ahaato alaab, sawirro, ama fariimo, lama ogola.",
       "noScams": "Khiyaano ma jirto",
-      "neverAskABuyerTo": "Marnaba ha weydiisan iibsade inuu bixiyo lacag ka hor intuusan alaabta hubin, marnaba lacag ha u dirin iibiye aadan la kulmin ama aadan hubin. SUUQIYE marnaba ma weydiisto lacag-bixin app-ka dhexdiisa.",
+      "neverAskABuyerTo": "Marnaba ha weydiisan iibsade inuu bixiyo lacag ka hor intuusan alaabta hubin, marnaba lacag ha u dirin iibiye aadan la kulmin ama aadan hubin. SUUQEEYE marnaba ma weydiisto lacag-bixin app-ka dhexdiisa.",
       "beRespectful": "Ixtiraam muuji",
       "harassmentHateSpeechThreatsAnd": "Cadaadis, hadal nacayb ah, hanjabaado, iyo is-dhigid qof kale ama ganacsi kale lama dulqaadanayo alaabta, fariimaha, ama faallooyinka.",
       "whatHappensIfYouBreak": "Maxaa dhacaya haddii aad xeerarkan jebiso",
@@ -5295,29 +5295,29 @@
       "profileSavedCheckYourInbox": "Astaanta waa la keydiyay. Hubi sanduuqaaga iimaylka si aad u xaqiijiso cinwaanka cusub.",
       "youDonTHavePermission": "Ma haysatid ogolaansho aad ku beddesho astaantan.",
       "phoneCountry": "Dalka taleefanka",
-      "deleteYourSuuqiyeAccountThis": "Xisaabtaada SUUQIYE ma tirtiraa? Tani waxay si joogto ah u tirtirtaa alaabtaada, fariimahaaga, alaabta aad jeceshahay, iyo astaantaada. Dib looma soo celin karo.",
+      "deleteYourSuuqiyeAccountThis": "Xisaabtaada SUUQEEYE ma tirtiraa? Tani waxay si joogto ah u tirtirtaa alaabtaada, fariimahaaga, alaabta aad jeceshahay, iyo astaantaada. Dib looma soo celin karo.",
       "informationWeCollect": "Macluumaadka aan uruurino",
-      "accountInformationFromGoogleSign": "Macluumaadka xisaabta ee Google Sign-In ama Sign in with Apple (magacaaga, cinwaanka iimaylkaaga — oo noqon kara cinwaan gaar ah oo Apple bixiyo haddii aad doorato inaad qariso iimaylkaaga — iyo, markaad Google isticmaasho, sawirka astaantaada), oo loo isticmaalo abuurista astaantaada SUUQIYE. Faahfaahinta astaanta ee aad dooratid inaad ku darto, sida lambarka taleefanka, magaalada/gobolka, jinsiga, taariikhda dhalashada, is-barasho, iyo — xisaabaha ganacsiga — magaca ganacsiga, sharaxaad, cinwaan, bog, saacadaha shaqada, logo, banner, iyo helitaanka gaarsiinta. Nuxurka alaabta aad dhigto, oo ay ku jiraan cinwaanno, sharaxaado, qaybo, qiimayaal, xaalad, magaalo/gobol, iyo sawirro. Nuxurka ka dhasha isticmaalka app-ka, sida alaabta la jecel yahay, raacitaannada, faallooyinka aad bixiso ama aad hesho, dalabaadka, raadinaha la keydiyay, cinwaannada la keydiyay, alaabta dhowaan la eegay, fariimaha wadahadalka, iyo warbixinnada aad gudbiso. Calaamad ogeysiis oo qalabka loogu isticmaalo kaliya gaarsiinta ogeysiisyada qalabkaaga.",
+      "accountInformationFromGoogleSign": "Macluumaadka xisaabta ee Google Sign-In ama Sign in with Apple (magacaaga, cinwaanka iimaylkaaga — oo noqon kara cinwaan gaar ah oo Apple bixiyo haddii aad doorato inaad qariso iimaylkaaga — iyo, markaad Google isticmaasho, sawirka astaantaada), oo loo isticmaalo abuurista astaantaada SUUQEEYE. Faahfaahinta astaanta ee aad dooratid inaad ku darto, sida lambarka taleefanka, magaalada/gobolka, jinsiga, taariikhda dhalashada, is-barasho, iyo — xisaabaha ganacsiga — magaca ganacsiga, sharaxaad, cinwaan, bog, saacadaha shaqada, logo, banner, iyo helitaanka gaarsiinta. Nuxurka alaabta aad dhigto, oo ay ku jiraan cinwaanno, sharaxaado, qaybo, qiimayaal, xaalad, magaalo/gobol, iyo sawirro. Nuxurka ka dhasha isticmaalka app-ka, sida alaabta la jecel yahay, raacitaannada, faallooyinka aad bixiso ama aad hesho, dalabaadka, raadinaha la keydiyay, cinwaannada la keydiyay, alaabta dhowaan la eegay, fariimaha wadahadalka, iyo warbixinnada aad gudbiso. Calaamad ogeysiis oo qalabka loogu isticmaalo kaliya gaarsiinta ogeysiisyada qalabkaaga.",
       "photosAndFiles": "Sawirro iyo faylal",
       "photosYouUploadListingPhotos": "Sawirrada aad soo rarto — sawirrada alaabta, sawirka astaantaada, iyo logo/banner-ka ganacsiga — waxaa lagu kaydiyaa Cloudflare R2, shirkadda noo kaydisa sawirrada. Kaydka xogtayada wuxuu hayaa oo keliya cinwaannada sawirrada, marnaba faylasha sawirrada ee asalka ah.",
-      "theSuuqiyeWebsiteDoesNot": "Bogga SUUQIYE ma gaadho goobta qalabkaaga. App-ka mobilka ee SUUQIYE wuxuu isticmaalaa goobta qalabkaaga kaliya haddii aad gujiso \"Halkaygu ku dhow raadi\" bogga hore. Taleefanku wuu ogolaansho weydiistaa, app-kuna wuxuu qaataa hal akhris qiyaas ah intuu furan yahay si uu u soo jeediyo dalkaaga iyo magaaladaada — marnaba dhabarka (background). Akhrisku wuxuu la barbar dhigmaa liiskayaga magaalooyinka qalabkaaga dhexdiisa; isku-duwayaasha looma diro serfarrada, lama keydiyo, lamana wadaago. Kaliya meesha aad xaqiijiso ayaa lagu keydiyaa qalabkaaga, sida shaandheynta baadhistaada. Android, nidaamka hawlgalku wuxuu isticmaali karaa Google Play services si uu u go'aamiyo booska, iyadoo la raacayo shuruudaha Google. Waad diidi kartaa oo gacanta ku dooran kartaa dalkaaga iyo magaaladaada, ama goobta ka damin kartaa dejinta qalabkaaga waqti kasta. Magaalada iyo gobolka astaantaada, alaabta, iyo ballamaha waa qiyamka aad adigu ka dooratid liis.",
+      "theSuuqiyeWebsiteDoesNot": "Bogga SUUQEEYE ma gaadho goobta qalabkaaga. App-ka mobilka ee SUUQEEYE wuxuu isticmaalaa goobta qalabkaaga kaliya haddii aad gujiso \"Halkaygu ku dhow raadi\" bogga hore. Taleefanku wuu ogolaansho weydiistaa, app-kuna wuxuu qaataa hal akhris qiyaas ah intuu furan yahay si uu u soo jeediyo dalkaaga iyo magaaladaada — marnaba dhabarka (background). Akhrisku wuxuu la barbar dhigmaa liiskayaga magaalooyinka qalabkaaga dhexdiisa; isku-duwayaasha looma diro serfarrada, lama keydiyo, lamana wadaago. Kaliya meesha aad xaqiijiso ayaa lagu keydiyaa qalabkaaga, sida shaandheynta baadhistaada. Android, nidaamka hawlgalku wuxuu isticmaali karaa Google Play services si uu u go'aamiyo booska, iyadoo la raacayo shuruudaha Google. Waad diidi kartaa oo gacanta ku dooran kartaa dalkaaga iyo magaaladaada, ama goobta ka damin kartaa dejinta qalabkaaga waqti kasta. Magaalada iyo gobolka astaantaada, alaabta, iyo ballamaha waa qiyamka aad adigu ka dooratid liis.",
       "howWeUseYourData": "Sida aan u isticmaalno xogtaada",
       "toOperateTheMarketplaceShow": "Si aan suuqa u hawlgelinno — inaan muujino alaabtaada, aan ku xirno iibsadayaasha iyo iibiyaasha wadahadal iyo dalabaad, oo aan u dirno ogeysiisyo habboon — si aan madal ahaan u ilaalino annaga oo eegaya warbixinnada oo xannibaya xisaabaha xad-gudbaya, iyo si aan app-ka u horumarinno annaga oo raacaya qaabka isticmaalka guud. Xogtaada looma isticmaalo xayeysiis, lamana iibiyo dhinacyada saddexaad.",
       "weUsePushNotificationsDelivered": "Waxaan isticmaalnaa ogeysiisyo (push) oo ku gaaraya Firebase Cloud Messaging (adeeg Google leeyahay) iyo, iOS, Apple Push Notification service, si aan kuugu ogeysiino fariimo cusub, dalabaad, alaab la jecel yahay, raacitaanno, faallooyin, Qiimo Dhimis, iyo dhaqdhaqaaqa xisaabta. Qaybaha ogeysiisyada waad shidi kartaa ama damin kartaa waqti kasta Dejinta > Ogeysiisyada, oo waad ka noqon kartaa ogolaanshaha ogeysiiska dejinta qalabkaaga.",
       "sharingAndThirdPartyServices": "Wadaagidda iyo adeegyada dhinacyada saddexaad",
-      "weShareDataOnlyWith": "Xogta waxaan la wadaagnaa oo keliya bixiyeyaasha adeegga ee socodsiiya SUUQIYE, si loo bixiyo shaqada app-ka oo keliya: Supabase (kaydka xogta, xaqiijinta, iyo wadahadalka app-ka dhexdiisa), Google (Sign-In iyo Firebase Cloud Messaging oo loogu talagalay ogeysiisyada), Apple (Sign in with Apple iyo, iOS, Apple Push Notification service), iyo Cloudflare R2 (kaydinta sawirrada). Xogtaada gaarka ah ma iibino, mana isticmaalno xayeysiis ama adeegyo falanqayn oo ku raacaya app-yada kale.",
-      "accessToYourDataIn": "Gelitaanka xogtaada kaydka xogtayada waxaa lagu xaddidaa xeerar ammaan oo heer saf (row-level security), si qofna aan ahayn adiga u akhriyi ama u beddeli karin macluumaadkaaga gaarka ah, waxa dadweynaha loogu talagalay oo keliya — sida alaabta iyo macluumaadka astaanta — ayaa dadka kale u muuqda. Soo rarista sawirrada waxay isticmaashaa xiriiriyayaal saxiixan oo gaaban oo hal mar la isticmaalo, halkii lagu soo bandhigi lahaa aqoonsiga kaydinta app-ka. Xogta u socota oo ka imaanaysa SUUQIYE waa la sirayaa marka la gudbinayo.",
+      "weShareDataOnlyWith": "Xogta waxaan la wadaagnaa oo keliya bixiyeyaasha adeegga ee socodsiiya SUUQEEYE, si loo bixiyo shaqada app-ka oo keliya: Supabase (kaydka xogta, xaqiijinta, iyo wadahadalka app-ka dhexdiisa), Google (Sign-In iyo Firebase Cloud Messaging oo loogu talagalay ogeysiisyada), Apple (Sign in with Apple iyo, iOS, Apple Push Notification service), iyo Cloudflare R2 (kaydinta sawirrada). Xogtaada gaarka ah ma iibino, mana isticmaalno xayeysiis ama adeegyo falanqayn oo ku raacaya app-yada kale.",
+      "accessToYourDataIn": "Gelitaanka xogtaada kaydka xogtayada waxaa lagu xaddidaa xeerar ammaan oo heer saf (row-level security), si qofna aan ahayn adiga u akhriyi ama u beddeli karin macluumaadkaaga gaarka ah, waxa dadweynaha loogu talagalay oo keliya — sida alaabta iyo macluumaadka astaanta — ayaa dadka kale u muuqda. Soo rarista sawirrada waxay isticmaashaa xiriiriyayaal saxiixan oo gaaban oo hal mar la isticmaalo, halkii lagu soo bandhigi lahaa aqoonsiga kaydinta app-ka. Xogta u socota oo ka imaanaysa SUUQEEYE waa la sirayaa marka la gudbinayo.",
       "dataRetentionAndAccountDeletion": "Hayaanka xogta iyo tirtirida xisaabta",
       "youCanEditOrDelete": "Inta badan xogtaada waad tafatiri kartaa ama tirtiri kartaa Dejinta waqti kasta, oo ay ku jiraan astaantaada, alaabtaada, alaabta aad jeceshahay, iyo cinwaannada la keydiyay. Dejinta > Tirtir Xisaabta, waxaad si joogto ah u tirtiri kartaa xisaabtaada. Tani dib looma celin karo oo isla markiiba waxay ka saaraysaa nidaamyadayada astaantaada iyo faahfaahinta ganacsiga, alaabta iyo sawirrada, alaabta la jecel yahay, raacayaasha/raacitaannada, faallooyinka, raadinaha iyo cinwaannada la keydiyay, ogeysiisyada iyo calaamadaha qalabka, iyo wadahadalada. Warbixinnada aad gudbisay ayaa sidoo kale la tirtiraa; warbixinnada isticmaalayaasha kale ee ku saabsan xisaabtaada ayaa laga yaabaa in la hayo si loo ilaaliyo ammaanka madasha, sida caadada dhexdhexaadinta ee caadiga ah.",
-      "suuqiyeIsNotDirectedAt": "SUUQIYE ma loogu talagalin carruurta. Sida ku xusan Shuruudaha Isticmaalka, waa inaad ahaato ugu yaraan 18 jir, ama aad haysato ogolaansho waalid ama masuul, si aad xisaab u abuurto.",
+      "suuqiyeIsNotDirectedAt": "SUUQEEYE ma loogu talagalin carruurta. Sida ku xusan Shuruudaha Isticmaalka, waa inaad ahaato ugu yaraan 18 jir, ama aad haysato ogolaansho waalid ama masuul, si aad xisaab u abuurto.",
       "changesToThisPolicy": "Isbeddellada siyaasaddan",
-      "weMayUpdateThisPolicy": "Waxaan cusboonaysiin karnaa siyaasaddan marka SUUQIYE kobocdo. Isbeddellada muhiimka ah halkan ayaa lagu muujin doonaa iyadoo taariikh cusub la socoto.",
+      "weMayUpdateThisPolicy": "Waxaan cusboonaysiin karnaa siyaasaddan marka SUUQEEYE kobocdo. Isbeddellada muhiimka ah halkan ayaa lagu muujin doonaa iyadoo taariikh cusub la socoto.",
       "questionsAboutThisPolicyOr": "Su'aalaha ku saabsan siyaasaddan ama xogtaada waxaa loo diri karaa suuqiyesupport@gmail.com.",
       "pushNotificationsAreOnFor": "Ogeysiisyada (push) waa shidan yihiin qalabkan.",
       "getANotificationForNew": "Hel ogeysiis marka ay yimaadaan fariimo cusub, dalabaad, iyo jawaabo ka imaanaya taageerada.",
       "notificationsAreBlockedForThis": "Ogeysiisyada waa laga xannibay bogganan. Ka ogolow browserkaaga ama dejinta taleefankaaga, kadibna halkan ku soo noqo.",
-      "thisBrowserDoesNotSupport": "Browserkan ma taageero ogeysiisyada (push). iPhone, marka hore SUUQIYE ku dar Shaashadda Hore (Home Screen).",
-      "pushNotificationsAreNotAvailable": "Ogeysiisyada (push) weli looma heli karo bogga webka. Isticmaal app-ka SUUQIYE si aad u hesho.",
+      "thisBrowserDoesNotSupport": "Browserkan ma taageero ogeysiisyada (push). iPhone, marka hore SUUQEEYE ku dar Shaashadda Hore (Home Screen).",
+      "pushNotificationsAreNotAvailable": "Ogeysiisyada (push) weli looma heli karo bogga webka. Isticmaal app-ka SUUQEEYE si aad u hesho.",
       "couldNotTurnNotificationsOn": "Ogeysiisyada lama shidi karin. Fadlan isku day mar kale.",
       "turnOnNotifications": "Shid ogeysiisyada",
       "addALabelAndAn": "Ku dar magac iyo cinwaan.",
@@ -5325,16 +5325,16 @@
       "homeWork": "Guri, Shaqo…",
       "cityOptional": "Magaalo (ikhtiyaari)",
       "saveThePlacesYouOften": "Keydi meelaha aad inta badan ku kulanto iibsadayaasha ama ka dirto alaabta.",
-      "suuqiyeIsAMarketplaceThat": "SUUQIYE waa suuq isku xira iibsadayaasha iyo iibiyaasha. Waa inaad ahaato ugu yaraan 18 jir, ama aad haysato ogolaansho waalid ama masuul, si aad xisaab u abuurto. Xisaabaha waxaa lagu abuuraa Google Sign-In ama Sign in with Apple. Adiga ayaa mas'uul ka ah wax kasta oo xisaabtaada laga dhigo ama laga diro.",
-      "sellersMustAccuratelyDescribeItems": "Iibiyaashu waa inay alaabta si sax ah u sharaxaan, xaq u leeyihiin inay iibiyaan, oo ay isticmaalaan sawirro dhab ah oo alaabta la iibinayo. SUUQIYE kuma jirto wax kala iibsi iibsadayaasha iyo iibiyaasha dhexdooda — lacag-bixinta, gaarsiinta, ama dammaanad ma qabanno, mana mas'uul ka nahay tayada, badbaadada, ama sharci-ahaanshaha alaabta la dhigay.",
-      "youMayNotListStolen": "Ma dhigi kartid alaab la xaday, been abuur ah, sharci-darro ah, ama khatar ah, mana isticmaali kartid SUUQIYE si aad u cadaadiso, u khiyaamayso, u marin habaabiso, ama aad u iska dhigto qof kale ama ganacsi kale — eeg Tilmaamaha Bulshada si aad faahfaahin u hesho. Isticmaal badhanka War-sheeg ee alaab kasta, astaan, ama faallo si aad u sheegto jebin. Waxaan tirtiri karnaa alaab kasta, faallo, ama xisaab jebisa shuruudahan, Tilmaamaha Bulshada, ama sharciga maxalliga ah, marka aan doonno.",
-      "weStronglyRecommendMeetingIn": "Waxaan si weyn ugu talinaynaa inaad ku kulanto meel dadweyne, alaabta hubiso ka hor intaadan bixin lacagta, oo marnaba lacag hore u dirin qof aadan la kulmin. SUUQIYE ma laaban karo lacag-bixin ka baxsan app-ka, mana mas'uul ka aha khasaaraha ka dhasha macaamilooyinka wejiga-u-wejiga ah.",
-      "youKeepOwnershipOfThe": "Waxaad leedahay lahaanshaha sawirrada, qoraallada, iyo fariimaha aad dhigto, laakiin waxaad SUUQIYE siisaa shati ah inuu martigeliyo oo muujiyo nuxurkaas app-ka dhexdiisa si alaabta loo baadho, wadahadallada loo gaarsiiyo, faallooyinkana dadka kale loo muujiyo. Adiga ayaa mas'uul ka ah inaad xaq u leedahay wax kasta oo aad soo rarto.",
+      "suuqiyeIsAMarketplaceThat": "SUUQEEYE waa suuq isku xira iibsadayaasha iyo iibiyaasha. Waa inaad ahaato ugu yaraan 18 jir, ama aad haysato ogolaansho waalid ama masuul, si aad xisaab u abuurto. Xisaabaha waxaa lagu abuuraa Google Sign-In ama Sign in with Apple. Adiga ayaa mas'uul ka ah wax kasta oo xisaabtaada laga dhigo ama laga diro.",
+      "sellersMustAccuratelyDescribeItems": "Iibiyaashu waa inay alaabta si sax ah u sharaxaan, xaq u leeyihiin inay iibiyaan, oo ay isticmaalaan sawirro dhab ah oo alaabta la iibinayo. SUUQEEYE kuma jirto wax kala iibsi iibsadayaasha iyo iibiyaasha dhexdooda — lacag-bixinta, gaarsiinta, ama dammaanad ma qabanno, mana mas'uul ka nahay tayada, badbaadada, ama sharci-ahaanshaha alaabta la dhigay.",
+      "youMayNotListStolen": "Ma dhigi kartid alaab la xaday, been abuur ah, sharci-darro ah, ama khatar ah, mana isticmaali kartid SUUQEEYE si aad u cadaadiso, u khiyaamayso, u marin habaabiso, ama aad u iska dhigto qof kale ama ganacsi kale — eeg Tilmaamaha Bulshada si aad faahfaahin u hesho. Isticmaal badhanka War-sheeg ee alaab kasta, astaan, ama faallo si aad u sheegto jebin. Waxaan tirtiri karnaa alaab kasta, faallo, ama xisaab jebisa shuruudahan, Tilmaamaha Bulshada, ama sharciga maxalliga ah, marka aan doonno.",
+      "weStronglyRecommendMeetingIn": "Waxaan si weyn ugu talinaynaa inaad ku kulanto meel dadweyne, alaabta hubiso ka hor intaadan bixin lacagta, oo marnaba lacag hore u dirin qof aadan la kulmin. SUUQEEYE ma laaban karo lacag-bixin ka baxsan app-ka, mana mas'uul ka aha khasaaraha ka dhasha macaamilooyinka wejiga-u-wejiga ah.",
+      "youKeepOwnershipOfThe": "Waxaad leedahay lahaanshaha sawirrada, qoraallada, iyo fariimaha aad dhigto, laakiin waxaad SUUQEEYE siisaa shati ah inuu martigeliyo oo muujiyo nuxurkaas app-ka dhexdiisa si alaabta loo baadho, wadahadallada loo gaarsiiyo, faallooyinkana dadka kale loo muujiyo. Adiga ayaa mas'uul ka ah inaad xaq u leedahay wax kasta oo aad soo rarto.",
       "weMaySuspendOrTerminate": "Waxaan hakin karnaa ama xiri karnaa xisaabaha jebiya shuruudahan, helaya warbixinno la aamini karo oo soo noqnoqda, ama ku lug leh khiyaano. Xisaabtaada si joogto ah ayaad u tirtiri kartaa waqti kasta Dejinta > Tirtir Xisaabta; eeg Siyaasadda Asturnaanta si aad u aragto waxa laga saaro.",
-      "suuqiyeReliesOnThirdParty": "SUUQIYE wuxuu ku tiirsan yahay adeegyada dhinacyada saddexaad si uu u shaqeeyo, oo ay ku jiraan Google (Sign-In iyo ogeysiisyo), Apple (Sign in with Apple iyo ogeysiisyada iOS) iyo bixiyeyaasha martigelinta iyo kaydinta daruuraha. Isticmaalkaaga adeegyadaas hoose waxaa laga yaabaa inay quseeyaan shuruudahooda.",
-      "theSuuqiyeNameLogoAnd": "Magaca SUUQIYE, logo-ga, iyo naqshadda app-ka waxaa leh SUUQIYE, lamana nuqul gareyn karo ama la isticmaali karo ogolaansho la'aan. Adigu waxaad leedahay nuxurkaaga sida kor lagu sharaxay.",
-      "suuqiyeIsProvidedAsIs": "SUUQIYE waxaa la bixiyaa \"sida uu yahay\". Ma damaanad qaadno saxnaanta alaabta, anshaxa isticmaalayaasha, ama in app-ku mar walba diyaar yahay ama aanu qalad lahayn. Inta sharcigu oggol yahay, SUUQIYE kama mas'uul aha waxyeello aan toos ahayn, nasiib-darro ah, ama natiijo ah oo ka dhalata isticmaalka app-ka.",
-      "weMayUpdateTheseTerms": "Waxaan cusboonaysiin karnaa shuruudahan marka SUUQIYE kobocdo. Haddii aad sii isticmaasho app-ka isbeddel kadib, waxay macnaheedu yahay inaad aqbashay shuruudaha cusub.",
+      "suuqiyeReliesOnThirdParty": "SUUQEEYE wuxuu ku tiirsan yahay adeegyada dhinacyada saddexaad si uu u shaqeeyo, oo ay ku jiraan Google (Sign-In iyo ogeysiisyo), Apple (Sign in with Apple iyo ogeysiisyada iOS) iyo bixiyeyaasha martigelinta iyo kaydinta daruuraha. Isticmaalkaaga adeegyadaas hoose waxaa laga yaabaa inay quseeyaan shuruudahooda.",
+      "theSuuqiyeNameLogoAnd": "Magaca SUUQEEYE, logo-ga, iyo naqshadda app-ka waxaa leh SUUQEEYE, lamana nuqul gareyn karo ama la isticmaali karo ogolaansho la'aan. Adigu waxaad leedahay nuxurkaaga sida kor lagu sharaxay.",
+      "suuqiyeIsProvidedAsIs": "SUUQEEYE waxaa la bixiyaa \"sida uu yahay\". Ma damaanad qaadno saxnaanta alaabta, anshaxa isticmaalayaasha, ama in app-ku mar walba diyaar yahay ama aanu qalad lahayn. Inta sharcigu oggol yahay, SUUQEEYE kama mas'uul aha waxyeello aan toos ahayn, nasiib-darro ah, ama natiijo ah oo ka dhalata isticmaalka app-ka.",
+      "weMayUpdateTheseTerms": "Waxaan cusboonaysiin karnaa shuruudahan marka SUUQEEYE kobocdo. Haddii aad sii isticmaasho app-ka isbeddel kadib, waxay macnaheedu yahay inaad aqbashay shuruudaha cusub.",
       "questionsAboutTheseTermsCan": "Su'aalaha ku saabsan shuruudahan waxaa loo diri karaa suuqiyesupport@gmail.com.",
       "loadingStorefront": "Dukaanka waa la soo dejinayaa",
       "loadingListings2": "Alaabta waa la soo dejinayaa…",
@@ -5359,7 +5359,7 @@
       "aMarketplaceBuiltAroundHow": "Suuq lagu dhisay sida dadku horeba ugu ganacsan jireen — baadh, raadi, la hadal iibiyaasha, oo alaab ku dar daqiiqado gudahood.",
       "dragToMoveThePicture": "Jiid si aad u dhaqaajiso sawirka. Isticmaal sliderka si aad u weyneyso.",
       "usePhoto": "Isticmaal sawirka",
-      "suuqiyeHome": "SUUQIYE bogga hore",
+      "suuqiyeHome": "SUUQEEYE bogga hore",
       "dropThePrice": "Hoos u dhig qiimaha",
       "clickOrDropAnImage": "Guji ama ku soo rid sawir",
       "removing": "Waa la saarayaa…",
@@ -5403,7 +5403,7 @@
       "thanksContacting": "Mahadsanid inaad nala soo xiriirtay. {{team}} halkan ayuu ka jawaabi doonaa — marka ay jawaabaan ogeysiis ayaan kuu soo diri doonaa.",
       "timeTo": "ilaa",
       "legal": "Sharci",
-      "allRights": "© {{year}} SUUQIYE. Xuquuqda oo dhan way dhowran yihiin.",
+      "allRights": "© {{year}} SUUQEEYE. Xuquuqda oo dhan way dhowran yihiin.",
       "zoom": "Weyneey",
       "live": "Furan",
       "view": "Eeg",
@@ -5458,7 +5458,7 @@
       "youReCurrentlyOfflineConnect": "Hadda internet la'aan baad tahay. Ku xidh Wi-Fi ama xogta mobilka oo isku day mar kale.",
       "thatTookTooLong": "Aad bay u dheeraatay",
       "theRequestTimedOutCheck": "Codsigu waqtigiisii wuu dhammaaday. Hubi xiriirkaaga oo isku day mar kale.",
-      "canTReachSuuqiyeRight": "SUUQIYE hadda lama gaari karo",
+      "canTReachSuuqiyeRight": "SUUQEEYE hadda lama gaari karo",
       "weCouldnTReachOur": "Serfarradayada lama gaari karin. Fadlan wax yar kadib isku day mar kale.",
       "yourSessionHasExpired": "Fadhigaagii wuu dhacay",
       "pleaseSignInAgainTo": "Fadlan mar kale soo gal si aad u sii wadato.",
@@ -5488,7 +5488,7 @@
       "yourBrowserCannotProcessPhotos": "Browserkaagu halkan sawirrada ma habayn karo. Isku day browser kale."
     },
     "l": {
-      "locationMobile": "SUUQIYE wuxuu isticmaalaa goobta qalabkaaga kaliya haddii aad gujiso \"Halkaygu ku dhow raadi\" bogga hore. Taleefanku wuu ogolaansho weydiistaa, annaguna waxaan qaadnaa hal akhris qiyaas ah intuu app-ku furan yahay si aan u soo jeedinno dalkaaga iyo magaaladaada — marnaba dhabarka (background). Akhrisku wuxuu la barbar dhigmaa liiskayaga magaalooyinka qalabkaaga dhexdiisa; isku-duwayaasha looma diro serfarrada, lama keydiyo, lamana wadaago. Kaliya meesha aad xaqiijiso ayaa lagu keydiyaa qalabkaaga, sida shaandheynta baadhistaada. Android, nidaamka hawlgalku wuxuu isticmaali karaa Google Play services si uu u go'aamiyo booska, iyadoo la raacayo shuruudaha Google. Waad diidi kartaa oo gacanta ku dooran kartaa dalkaaga iyo magaaladaada, ama goobta ka damin kartaa dejinta qalabkaaga waqti kasta. Magaalada iyo gobolka astaantaada, alaabta, iyo ballamaha waa qiyamka aad adigu ka dooratid liis."
+      "locationMobile": "SUUQEEYE wuxuu isticmaalaa goobta qalabkaaga kaliya haddii aad gujiso \"Halkaygu ku dhow raadi\" bogga hore. Taleefanku wuu ogolaansho weydiistaa, annaguna waxaan qaadnaa hal akhris qiyaas ah intuu app-ku furan yahay si aan u soo jeedinno dalkaaga iyo magaaladaada — marnaba dhabarka (background). Akhrisku wuxuu la barbar dhigmaa liiskayaga magaalooyinka qalabkaaga dhexdiisa; isku-duwayaasha looma diro serfarrada, lama keydiyo, lamana wadaago. Kaliya meesha aad xaqiijiso ayaa lagu keydiyaa qalabkaaga, sida shaandheynta baadhistaada. Android, nidaamka hawlgalku wuxuu isticmaali karaa Google Play services si uu u go'aamiyo booska, iyadoo la raacayo shuruudaha Google. Waad diidi kartaa oo gacanta ku dooran kartaa dalkaaga iyo magaaladaada, ama goobta ka damin kartaa dejinta qalabkaaga waqti kasta. Magaalada iyo gobolka astaantaada, alaabta, iyo ballamaha waa qiyamka aad adigu ka dooratid liis."
     }
   },
   "categoryNames": {

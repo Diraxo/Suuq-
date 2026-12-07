@@ -30,7 +30,7 @@ const ITEMS: Item[] = [
   { id: 'support', label: 'Notices & Support', icon: ShieldCheck, href: '/support', auth: true },
   { id: 'settings', label: 'Settings', icon: Settings, href: '/settings', auth: false },
   { id: 'help', label: 'Help & Support', icon: HelpCircle, href: '/help', auth: false },
-  { id: 'about', label: 'About SUUQIYE', icon: Info, href: '/about', auth: false },
+  { id: 'about', label: 'About SUUQEEYE', icon: Info, href: '/about', auth: false },
   { id: 'editProfile', label: 'Edit Profile', icon: User, href: '/settings/edit-profile', auth: true, section: 'Account' },
   { id: 'businessProfile', label: 'Business Profile', icon: Briefcase, href: '/settings/business-profile', auth: true, section: 'Account' },
   { id: 'blockedUsers', label: 'Blocked Users', icon: Ban, href: '/settings/blocked-users', auth: true, section: 'Account' },

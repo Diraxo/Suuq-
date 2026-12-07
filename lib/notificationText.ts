@@ -33,7 +33,7 @@ export function localizeServerNotification(row: ServerNotificationRow, tr: Trans
       break;
     }
     case 'moderation': {
-      // The row title is the brand label "Suuqiye Support Team"; only the one-line body describes the event.
+      // The row title is the brand label "Suuqeeye Support Team"; only the one-line body describes the event.
       const kind = str(row.data?.kind);
       if (kind && tr.exists(`notifications.server.moderation.${kind}`)) {
         return { title: row.title, body: tr.t(`notifications.server.moderation.${kind}`) };

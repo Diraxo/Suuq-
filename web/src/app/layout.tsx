@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   // Each page canonicalises to its own clean URL (query strings dropped), so
   // /?x=1 style variants are not treated as duplicates.
   alternates: { canonical: './' },
-  title: 'SUUQIYE — Marketplace',
-  description: 'Browse listings, message sellers, and post your own — the SUUQIYE marketplace, now on the web.',
+  title: 'SUUQEEYE — Marketplace',
+  description: 'Browse listings, message sellers, and post your own — the SUUQEEYE marketplace, now on the web.',
   icons: {
     // Google Search only shows a favicon whose size is a multiple of 48px
     // (48, 96, 144, ...), so list explicit sizes plus a root /favicon.ico.
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   // iOS Safari shows its native Smart App Banner from this.
   itunes: { appId: '6826058616' },
-  appleWebApp: { capable: true, title: 'SUUQIYE', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'SUUQEEYE', statusBarStyle: 'default' },
 };
 
 // Runs synchronously, before the browser paints anything else in <body>,

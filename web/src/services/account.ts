@@ -9,7 +9,7 @@ type ProfileLite = { id: string; full_name: string | null; avatar_url: string | 
 
 function toPerson(p: ProfileLite): Person | null {
   if (!p) return null;
-  return { id: p.id, name: accountPerson(p).name ?? 'SUUQIYE user', avatar: accountPerson(p).avatarUrl ?? `https://picsum.photos/seed/${p.id}/200/200`, city: p.city ?? '' };
+  return { id: p.id, name: accountPerson(p).name ?? 'SUUQEEYE user', avatar: accountPerson(p).avatarUrl ?? `https://picsum.photos/seed/${p.id}/200/200`, city: p.city ?? '' };
 }
 
 export async function listFollowers(userId: string): Promise<Person[]> {

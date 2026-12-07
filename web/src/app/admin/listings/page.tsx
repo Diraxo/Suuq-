@@ -167,7 +167,7 @@ function ListingsInner() {
                       {r.listing.city && <span>{r.listing.city}</span>}
                       <span className="inline-flex items-center gap-1">
                         <AdminAvatar name={r.seller.full_name ?? r.seller.email ?? 'S'} url={r.seller.avatar_url} size={16} />
-                        {r.seller.full_name ?? r.seller.email ?? 'SUUQIYE user'}
+                        {r.seller.full_name ?? r.seller.email ?? 'SUUQEEYE user'}
                         {r.seller.verified_at ? ' ✓' : ''}
                       </span>
                       {r.seller.account_status !== 'active' && <Badge label={r.seller.account_status} tone="warning" />}

@@ -128,7 +128,7 @@ const atLeast = (l: Likelihood | undefined, min: Likelihood) => (l ? LEVEL[l] >=
 
 // ───────────────────────────── watermark text ─────────────────────────────
 
-const own = (s: string) => /suuq\s*iye|suuq\s*plus|suuq\s*\+/.test(s);
+const own = (s: string) => /suuq\s*iye|suuq\s*eeye|suuq\s*plus|suuq\s*\+/.test(s);
 
 // Other marketplaces whose watermark a re-used photo might carry. Plain product/packaging mentions of big
 // retailers are common, so a SINGLE mention is only "uncertain"; repeated or URL-shaped mentions are strong.
@@ -139,7 +139,7 @@ export type WatermarkReading = { kind: 'none' | 'own' | 'other' | 'uncertain'; m
 export function readWatermarkText(rawText: string): WatermarkReading {
   const text = (rawText || '').toLowerCase().replace(/\s+/g, ' ');
   if (!text.trim()) return { kind: 'none', matches: 0 };
-  if (own(text)) return { kind: 'own', matches: (text.match(/suuq\s*iye|suuq\s*plus|suuq\s*\+/g) ?? []).length };
+  if (own(text)) return { kind: 'own', matches: (text.match(/suuq\s*iye|suuq\s*eeye|suuq\s*plus|suuq\s*\+/g) ?? []).length };
   let matches = 0;
   let urlShaped = false;
   for (const m of OTHER_MARKETS) {
@@ -433,7 +433,7 @@ export function scanFingerprint(imageContentHashes: string[], ctx: Pick<ListingC
 
 // ───────────────────────────── watermark layout ─────────────────────────────
 
-export const WATERMARK_TEXT = 'Suuqiye';
+export const WATERMARK_TEXT = 'Suuqeeye';
 
 export type WatermarkLayout = {
   text: string;

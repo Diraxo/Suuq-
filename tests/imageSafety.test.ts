@@ -24,15 +24,16 @@ test('clean, on-category photo passes', () => {
 });
 
 test('watermark: own brand and other marketplaces are rejected, ambiguous text is only reviewed', () => {
-  assert.equal(readWatermarkText('Suuqiye Suuqiye').kind, 'own');
+  assert.equal(readWatermarkText('Suuqeeye Suuqeeye').kind, 'own');
   assert.equal(readWatermarkText('SUUQ IYE').kind, 'own');
+  assert.equal(readWatermarkText('SUUQ EEYE').kind, 'own');
   assert.equal(readWatermarkText('jiji.so  jiji.so').kind, 'other');
   assert.equal(readWatermarkText('olx.com').kind, 'other'); // URL-shaped single mention
   assert.equal(readWatermarkText('Amazon').kind, 'uncertain'); // could just be packaging
   assert.equal(readWatermarkText('Samsung Galaxy S23 128GB').kind, 'none'); // legitimate text
   assert.equal(readWatermarkText('').kind, 'none');
 
-  const own = decideImage(ev(0, sig([['Mobile phone', 0.9]], { text: 'Suuqiye' })), ctx('phones'));
+  const own = decideImage(ev(0, sig([['Mobile phone', 0.9]], { text: 'Suuqeeye' })), ctx('phones'));
   assert.equal(own.verdict, 'reject');
   assert.deepEqual(own.issues, ['watermark_own']);
   const amazon = decideImage(ev(0, sig([['Mobile phone', 0.9]], { text: 'Amazon' })), ctx('phones'));
@@ -146,7 +147,7 @@ test('batch: all issues are reported once, grouped, with affected photo indexes;
       ev(0, phone),
       ev(1, sig([['Shoe', 0.95], ['Footwear', 0.95]])),
       ev(2, sig([['Shoe', 0.95], ['Footwear', 0.92]])),
-      ev(3, sig([['Mobile phone', 0.9]], { text: 'Suuqiye' })),
+      ev(3, sig([['Mobile phone', 0.9]], { text: 'Suuqeeye' })),
       ev(4, phone, { duplicates: [{ distance: 1, sameOwner: false }] }),
     ],
     ctx('phones', { title: 'iPhone' }),
@@ -210,7 +211,7 @@ test('watermark layout covers the whole image, scales with size and is determini
   const big = watermarkLayout(1600, 1200);
   assert.deepEqual(watermarkLayout(400, 300), small);
   assert.ok(big.fontSize > small.fontSize);
-  assert.equal(small.text, 'Suuqiye');
+  assert.equal(small.text, 'Suuqeeye');
   assert.ok(small.opacity > 0.1 && small.opacity < 0.6);
   // every point of the image (in the rotated frame) is within one cell of a mark → mark repeats across the image
   const rad = (-small.angle * Math.PI) / 180;

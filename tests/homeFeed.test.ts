@@ -70,7 +70,7 @@ test('empty region: widens to the country, then other categories in the place, t
   assert.equal(r.fallback?.kind, 'marketplace'); // Baidoa is not in Tigray/Ethiopia, so no "nearby areas" claim
 });
 
-test('empty place with nothing in its country → "More from Suuqiye" marketplace section', () => {
+test('empty place with nothing in its country → "More from Suuqeeye" marketplace section', () => {
   const faraway = listing({ city: 'Baidoa' });
   const r = feed({ listings: [faraway], scopeId: 'ke' });
   assert.equal(r.items.length, 0);

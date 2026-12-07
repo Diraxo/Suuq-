@@ -141,7 +141,7 @@ export function useCurrentUser(): { id: string; name: string; avatar: string | n
     const id = profile?.id ?? session.user.id;
     return {
       id,
-      name: profile?.full_name ?? meta.full_name ?? meta.name ?? session.user.email ?? 'SUUQIYE user',
+      name: profile?.full_name ?? meta.full_name ?? meta.name ?? session.user.email ?? 'SUUQEEYE user',
       avatar: profile?.avatar_url ?? null,
       // The same profiles.verified_at other viewers read (set only by admin_set_verified) - never inferred client-side.
       verified: !!profile?.verified_at,

@@ -29,19 +29,19 @@ export const IMAGE_SCAN_COPY = {
     "busy": "Your photos are already being checked. Please wait a moment and try again.",
     "unreadable": "One of the photos could not be read. Please replace it and try again.",
     "failed": "We couldn’t finish checking your photos. Your draft is safe. Please try again.",
-    "update_required": "Please update Suuqiye to add photos. This version can no longer upload listing photos.",
+    "update_required": "Please update Suuqeeye to add photos. This version can no longer upload listing photos.",
     "not_verified": "One or more photos couldn’t be verified. Please check your photos again and try publishing.",
-    "photo_rejected": "One of the photos can’t be used on Suuqiye. Please replace it and try again.",
+    "photo_rejected": "One of the photos can’t be used on Suuqeeye. Please replace it and try again.",
     "policy_unavailable": "We couldn’t prepare your photo check right now. Your draft is safe. Please try again."
   },
   "issue": {
     "watermark_own": {
       "title": "Please upload the original photo",
-      "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqiye will add its own watermark when your listing is published."
+      "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqeeye will add its own watermark when your listing is published."
     },
     "watermark_other": {
       "title": "Please upload the original photo",
-      "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqiye will add its own watermark when your listing is published."
+      "message": "This photo appears to contain a watermark. Please choose a clean image without a watermark. Suuqeeye will add its own watermark when your listing is published."
     },
     "watermark_uncertain": {
       "title": "We couldn’t tell if this photo has a watermark",
@@ -49,7 +49,7 @@ export const IMAGE_SCAN_COPY = {
     },
     "duplicate_listing": {
       "title": "This photo looks familiar",
-      "message": "This photo looks similar to an image already on Suuqiye. Please use your own original photo, or continue and we will review it."
+      "message": "This photo looks similar to an image already on Suuqeeye. Please use your own original photo, or continue and we will review it."
     },
     "duplicate_in_batch": {
       "title": "Same photo added twice",
@@ -57,11 +57,11 @@ export const IMAGE_SCAN_COPY = {
     },
     "prohibited_content": {
       "title": "This photo can’t be used",
-      "message": "This photo can’t be used in a Suuqiye listing. Please choose an image that follows our content rules."
+      "message": "This photo can’t be used in a Suuqeeye listing. Please choose an image that follows our content rules."
     },
     "weapon": {
       "title": "This photo can’t be used",
-      "message": "This photo can’t be used in a Suuqiye listing. Please choose an image that follows our content rules."
+      "message": "This photo can’t be used in a Suuqeeye listing. Please choose an image that follows our content rules."
     },
     "weapon_uncertain": {
       "title": "This photo needs a quick review",

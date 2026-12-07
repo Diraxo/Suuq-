@@ -28,7 +28,7 @@ export default function AboutPage() {
 
       <div className="mx-auto max-w-md">
         <div className="flex flex-col items-center">
-          <Image src="/fursad-logo.png" alt="SUUQIYE" width={72} height={72} className="rounded-xl" />
+          <Image src="/fursad-logo.png" alt="SUUQEEYE" width={72} height={72} className="rounded-xl" />
           <p className="mt-2 text-xs text-textMuted">{t('web.t.version100')}</p>
         </div>
 

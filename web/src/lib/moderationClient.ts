@@ -103,7 +103,9 @@ export type SupportCase = {
 export type SupportMessage = { id: string; authorKind: 'user' | 'staff' | 'system'; body: string; createdAt: string; agentId: string | null };
 
 /** The only name a seller ever sees for staff. */
-export const SUPPORT_TEAM_LABEL = 'Suuqiye Support Team';
+export const SUPPORT_TEAM_LABEL = 'Suuqeeye Support Team';
+/** Rows written before the rename (and by the database until 0094 is applied) still carry the old spelling. */
+const LEGACY_SUPPORT_TEAM_LABEL = 'Suuqiye Support Team';
 
 /** Which kinds of notice can start an appeal, and for what. */
 export function appealKindFor(kind: string): 'listing' | 'suspension' | 'ban' | null {
@@ -154,9 +156,9 @@ export function localizeNotice(n: Pick<ModerationNotice, 'kind' | 'title' | 'bod
   };
 }
 
-/** "Suuqiye Support Team" in the person's language (any other sender name is shown as stored). */
+/** "Suuqeeye Support Team" in the person's language (any other sender name is shown as stored). */
 export function localizeFromLabel(label: string, t: Translate): string {
-  return label === SUPPORT_TEAM_LABEL ? t('support.teamLabel', { defaultValue: label }) : label;
+  return label === SUPPORT_TEAM_LABEL || label === LEGACY_SUPPORT_TEAM_LABEL ? t('support.teamLabel', { defaultValue: SUPPORT_TEAM_LABEL }) : label;
 }
 
 export function rowToCase(r: Record<string, any>): SupportCase {
@@ -169,9 +171,9 @@ export function rowToMessage(r: Record<string, any>): SupportMessage {
 
 /** System lines in a chat are stored in English by the database; this shows them in the reader's language. Unknown lines stay as written. */
 export function localizeSupportSystem(body: string, t: Translate): string {
-  const joined = /^(.{1,60}) from Suuqiye Support joined the chat.$/.exec(body);
+  const joined = /^(.{1,60}) from (?:Suuqeeye|Suuqiye) Support joined the chat.$/.exec(body);
   if (joined) return t('support.live.sys.joined', { name: joined[1] });
-  if (body === 'This chat has ended. Thanks for contacting Suuqiye Support.') return t('support.live.sys.ended');
+  if (/^This chat has ended\. Thanks for contacting (?:Suuqeeye|Suuqiye) Support\.$/.test(body)) return t('support.live.sys.ended');
   if (body === 'This chat ended because there was no reply for 30 minutes. You can start a new chat any time.') return t('support.live.sys.idle');
   return body;
 }

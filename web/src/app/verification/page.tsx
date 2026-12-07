@@ -1,6 +1,6 @@
 'use client';
 
-// Web port of app/verification.tsx. The only real state is profiles.verified_at, granted by the SUUQIYE team;
+// Web port of app/verification.tsx. The only real state is profiles.verified_at, granted by the SUUQEEYE team;
 // the extra tiers are listed as coming later instead of offering a button that does nothing.
 import { CheckCircle2, ShieldCheck } from '@/lib/icons';
 import { Badge } from '@/components/Badge';

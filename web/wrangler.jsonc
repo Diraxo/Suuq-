@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers config for the SUUQIYE website (Next.js via OpenNext).
+  // Cloudflare Workers config for the SUUQEEYE website (Next.js via OpenNext).
   // This only deploys the WEBSITE. It deliberately declares no R2 buckets, KV or other bindings,
   // so it cannot touch the production image bucket.
   "$schema": "node_modules/wrangler/config-schema.json",

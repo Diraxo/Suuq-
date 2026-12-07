@@ -66,7 +66,7 @@ function UsersInner() {
           <AdminList>
             {users.map((u) => {
               const suspended = u.account_status === 'suspended' && (!u.suspended_until || new Date(u.suspended_until) > new Date());
-              const name = u.full_name ?? 'SUUQIYE user';
+              const name = u.full_name ?? 'SUUQEEYE user';
               return (
                 <AdminListRow
                   key={u.id}

@@ -233,7 +233,7 @@ export default function AdminListingDetailPage({ params }: { params: Promise<{ i
               <AdminAvatar name={seller.full_name ?? seller.email ?? 'S'} url={seller.avatar_url} size={48} />
               <div className="min-w-0">
                 <Link href={`/admin/users/${seller.id}`} className="block truncate text-sm font-semibold text-textPrimary hover:text-primary">
-                  {seller.full_name ?? 'SUUQIYE user'}
+                  {seller.full_name ?? 'SUUQEEYE user'}
                 </Link>
                 <p className="truncate text-xs text-textMuted">{seller.email ?? '—'}</p>
               </div>

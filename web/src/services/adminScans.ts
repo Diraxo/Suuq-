@@ -19,7 +19,7 @@ export type AdminScanImage = {
 
 /** What staff see for each issue code (internal wording; the seller sees different text). */
 export const ISSUE_LABEL: Record<string, string> = {
-  watermark_own: 'Carries a Suuqiye watermark',
+  watermark_own: 'Carries a Suuqeeye watermark',
   watermark_other: 'Carries another marketplace’s watermark',
   watermark_uncertain: 'Possible watermark text (unclear)',
   duplicate_listing: 'Near-duplicate of a photo in another listing',

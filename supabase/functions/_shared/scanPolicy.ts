@@ -41,7 +41,7 @@ export function listingPresignGate(folder: string, closed: boolean | null): Pres
       allow: false,
       status: 426,
       code: 'update_required',
-      message: 'This version of Suuqiye can no longer upload listing photos. Please update the app and try again.',
+      message: 'This version of Suuqeeye can no longer upload listing photos. Please update the app and try again.',
     };
   }
   return { allow: false, status: 503, code: 'policy_unavailable', message: 'We could not prepare your photo upload right now. Please try again in a moment.' };

@@ -5,7 +5,7 @@ import * as Network from 'expo-network';
 // Same rule as the web side (lib/network.ts under web/): a device reporting
 // "connected" is not proof the backend is reachable — it stays connected on a
 // captive portal, a DNS failure, a Supabase outage, or a broken VPN route. So
-// anything that needs to know "can I actually talk to SUUQIYE right now" does
+// anything that needs to know "can I actually talk to SUUQEEYE right now" does
 // both: the cheap OS check first, then a real round-trip.
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
@@ -24,7 +24,7 @@ export async function isDeviceOnline(): Promise<boolean> {
 }
 
 /**
- * Does the SUUQIYE backend actually answer right now? OS connectivity check
+ * Does the SUUQEEYE backend actually answer right now? OS connectivity check
  * first, then a timed request to GoTrue's unauthenticated health endpoint.
  * Any HTTP response proves reachability; only a network failure or timeout
  * counts as unreachable.

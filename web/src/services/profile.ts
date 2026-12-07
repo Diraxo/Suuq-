@@ -85,7 +85,7 @@ export function profileToSeller(profile: Profile, stats: SellerStats, presentedA
   const shown = presentListingSeller(profile, presentedAs);
   return {
     id: profile.id,
-    name: shown.name ?? 'SUUQIYE user',
+    name: shown.name ?? 'SUUQEEYE user',
     avatar: shown.avatarUrl ?? `https://picsum.photos/seed/${profile.id}/200/200`,
     city: profile.city ?? '',
     memberSince: new Date(profile.created_at).toLocaleDateString(localeTag(), { month: 'short', year: 'numeric' }),

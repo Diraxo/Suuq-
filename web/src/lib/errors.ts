@@ -45,7 +45,7 @@ const COPY: Record<AppErrorKind, { title: string; message: string; retryable: bo
     retryable: true,
   },
   'backend-unavailable': {
-    title: "Can't reach SUUQIYE right now",
+    title: "Can't reach SUUQEEYE right now",
     message: "We couldn't reach our servers. Please try again in a moment.",
     retryable: true,
   },

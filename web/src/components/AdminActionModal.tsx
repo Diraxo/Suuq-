@@ -10,7 +10,7 @@ export type AdminActionExtra = { message?: string; until?: string };
 // suspend/unsuspend, remove/restore listing, report status change) — same
 // overlay/sheet pattern as SignInModal.tsx. The reason typed here is the INTERNAL justification written to the
 // audit trail; it is never shown to the seller. Actions that notify the seller can also ask for an optional
-// message that IS shown to them (as "Suuqiye Support Team"), and suspensions ask for an end date.
+// message that IS shown to them (as "Suuqeeye Support Team"), and suspensions ask for an end date.
 export function AdminActionModal({
   open,
   title,
@@ -127,7 +127,7 @@ export function AdminActionModal({
         </label>
         {showMessage && (
           <label className="mt-3 block text-xs font-medium text-textSecondary">
-            Message to the seller (optional — sent as “Suuqiye Support Team”)
+            Message to the seller (optional — sent as “Suuqeeye Support Team”)
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}

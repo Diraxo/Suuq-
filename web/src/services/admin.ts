@@ -42,7 +42,7 @@ async function namesForIds(ids: (string | null)[]): Promise<Map<string, string>>
   if (unique.length === 0) return map;
   const { data } = await supabase.from('profiles').select('id, full_name, email').in('id', unique);
   for (const row of (data ?? []) as { id: string; full_name: string | null; email: string | null }[]) {
-    map.set(row.id, row.full_name ?? row.email ?? 'SUUQIYE user');
+    map.set(row.id, row.full_name ?? row.email ?? 'SUUQEEYE user');
   }
   return map;
 }
@@ -51,7 +51,7 @@ function rowToReport(row: ReportRow, names: Map<string, string>): AdminReport {
   return {
     id: row.id,
     reporterId: row.reporter_id,
-    reporterName: names.get(row.reporter_id) ?? 'SUUQIYE user',
+    reporterName: names.get(row.reporter_id) ?? 'SUUQEEYE user',
     targetType: row.target_type,
     targetId: row.target_id,
     reason: row.reason,
@@ -260,7 +260,7 @@ export async function getUserDetail(userId: string): Promise<{
       rating: r.rating,
       comment: r.comment,
       createdAt: r.created_at,
-      reviewer: { id: r.reviewer_id, name: names.get(r.reviewer_id) ?? 'SUUQIYE user', avatar: '' },
+      reviewer: { id: r.reviewer_id, name: names.get(r.reviewer_id) ?? 'SUUQEEYE user', avatar: '' },
     })),
     warnings: warningR.map((w) => ({
       id: w.id,
@@ -312,7 +312,7 @@ export async function listListingsForModeration(filters?: { reportedOnly?: boole
     title: r.title,
     status: r.status,
     sellerId: r.user_id,
-    sellerName: names.get(r.user_id) ?? 'SUUQIYE user',
+    sellerName: names.get(r.user_id) ?? 'SUUQEEYE user',
     createdAt: r.created_at,
     reportCount: reportCounts.get(r.id) ?? 0,
   }));

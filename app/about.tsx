@@ -26,7 +26,7 @@ export default function About() {
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: spacing.sm, marginBottom: spacing.lg }}>
         <BackButton onPress={() => router.back()} />
         <Text variant="h2" style={{ marginLeft: spacing.sm }}>
-          {t('about.title', { brand: 'SUUQIYE' })}
+          {t('about.title', { brand: 'SUUQEEYE' })}
         </Text>
       </View>
 
@@ -36,7 +36,7 @@ export default function About() {
           style={{ width: 72, height: 72, borderRadius: 20 }}
           contentFit="contain"
           cachePolicy="memory-disk"
-          accessibilityLabel="SUUQIYE"
+          accessibilityLabel="SUUQEEYE"
         />
         <Text variant="caption" color="muted" style={{ marginTop: spacing.xs }}>
           {t('about.version', { version: Constants.expoConfig?.version ?? t('about.unknownVersion') })}
@@ -44,7 +44,7 @@ export default function About() {
       </View>
 
       <Text variant="body" color="secondary" style={{ marginBottom: spacing.lg }}>
-        {t('about.description', { brand: 'SUUQIYE' })}
+        {t('about.description', { brand: 'SUUQEEYE' })}
       </Text>
 
       <View style={{ gap: 2 }}>

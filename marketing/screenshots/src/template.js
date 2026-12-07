@@ -239,7 +239,7 @@ function renderSlide(slide) {
 
   <div class="brand">
     <img src="${iconUrl}" />
-    <span>SUUQIYE</span>
+    <span>SUUQEEYE</span>
   </div>
 
   <div class="headline">

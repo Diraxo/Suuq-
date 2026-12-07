@@ -89,7 +89,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           <p className="mt-1 text-sm text-textSecondary">
             {user ? (
               <Link href={`/admin/users/${user.id}`} className="text-primary">
-                {user.full_name ?? user.email ?? 'SUUQIYE user'}
+                {user.full_name ?? user.email ?? 'SUUQEEYE user'}
               </Link>
             ) : (
               'Unknown user'
@@ -167,7 +167,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
           {messages.map((m) => (
             <div key={m.id} className={`rounded-md p-3 text-sm ${m.internal ? 'border border-dashed border-warning bg-warning/10' : m.author_kind === 'user' ? 'bg-inputBackground' : m.author_kind === 'system' ? 'bg-transparent text-textMuted' : 'bg-primary/10'}`}>
               <p className="mb-1 text-xs font-medium text-textMuted">
-                {m.author_kind === 'user' ? user?.full_name ?? 'Seller' : m.author_kind === 'system' ? 'System' : m.agent_name ? `${m.agent_name} (agent)` : `${m.staff_name ?? 'Staff'} (shown to seller as “Suuqiye Support Team”)`}
+                {m.author_kind === 'user' ? user?.full_name ?? 'Seller' : m.author_kind === 'system' ? 'System' : m.agent_name ? `${m.agent_name} (agent)` : `${m.staff_name ?? 'Staff'} (shown to seller as “Suuqeeye Support Team”)`}
                 {m.internal && ' · internal note'} · {formatWhen(m.created_at)}
               </p>
               <p className="whitespace-pre-wrap break-words text-textPrimary">{m.body}</p>
@@ -207,7 +207,7 @@ export default function AdminCasePage({ params }: { params: Promise<{ id: string
             }}
             rows={4}
             maxLength={4000}
-            placeholder={internal || heldByOther ? 'Internal note (the user will not see this)' : c.live ? 'Reply to the user' : 'Reply to the seller (sent as “Suuqiye Support Team”)'}
+            placeholder={internal || heldByOther ? 'Internal note (the user will not see this)' : c.live ? 'Reply to the user' : 'Reply to the seller (sent as “Suuqeeye Support Team”)'}
             className="w-full rounded-md border border-border bg-inputBackground p-3 text-base text-textPrimary outline-none focus:border-primary md:text-sm"
             aria-label="Reply"
           />

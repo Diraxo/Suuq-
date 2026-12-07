@@ -8,7 +8,7 @@ import { useT } from '@/lib/i18n';
 
 const FAQ = [
   { question: 'How do I post a listing?', answer: 'Tap the Sell button in the middle of the tab bar and follow the steps.' },
-  { question: 'Is SUUQIYE free to use?', answer: 'Yes — posting, browsing, and messaging are completely free.' },
+  { question: 'Is SUUQEEYE free to use?', answer: 'Yes — posting, browsing, and messaging are completely free.' },
   { question: 'How do I stay safe when meeting a buyer or seller?', answer: 'Always meet in a public place, inspect the item first, and never send money in advance.' },
   { question: 'How do I report a scam?', answer: 'Open the listing or profile and tap Report — our team reviews every report.' },
 ];

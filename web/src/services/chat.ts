@@ -48,7 +48,7 @@ function rowToConversation(row: ConversationRow, meId: string, unread: number): 
     listingUnavailable: !row.listing,
     withUser: {
       id: otherProfile?.id ?? '',
-      name: accountPerson(otherProfile).name ?? 'SUUQIYE user',
+      name: accountPerson(otherProfile).name ?? 'SUUQEEYE user',
       avatar: accountPerson(otherProfile).avatarUrl ?? `https://picsum.photos/seed/${otherProfile?.id ?? 'user'}/200/200`,
       lastSeenAt: otherProfile?.last_seen_at ?? null,
     },
