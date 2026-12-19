@@ -6,7 +6,7 @@
 // proof the backend is reachable. It only reports whether the device has *a*
 // network interface up — it stays `true` behind captive portals, on a DNS
 // failure, during a Supabase outage, or on a misrouted VPN. So anything that
-// needs to know "can I actually talk to SUUQIYE right now" does both: the
+// needs to know "can I actually talk to SUUQEEYE right now" does both: the
 // cheap local check first, then a real round-trip.
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
@@ -18,7 +18,7 @@ export function isOnline(): boolean {
 }
 
 /**
- * Does the SUUQIYE backend actually answer right now?
+ * Does the SUUQEEYE backend actually answer right now?
  *
  * Hits GoTrue's unauthenticated health endpoint (always CORS-open, no apikey
  * required, no database load). Any HTTP response — even an error status —
@@ -28,6 +28,11 @@ export function isOnline(): boolean {
 export async function isBackendReachable(timeoutMs = 4000): Promise<boolean> {
   if (!isOnline()) return false;
   if (!SUPABASE_URL) return true; // misconfigured env — don't block the user on our probe
+  // One slow or dropped ping on mobile data must not stop a publish: try again with a longer allowance.
+  return (await probeOnce(timeoutMs)) || (await probeOnce(timeoutMs * 2));
+}
+
+async function probeOnce(timeoutMs: number): Promise<boolean> {
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

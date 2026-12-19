@@ -1,0 +1,39 @@
+diff --git a/web/src/lib/webText/en.ts b/web/src/lib/webText/en.ts
+index 1e31f1f..eb2db04 100644
+--- a/web/src/lib/webText/en.ts
++++ b/web/src/lib/webText/en.ts
+@@ -91,6 +91,8 @@ const text: Record<string, unknown> = {
+   "search": "Search",
+   "sell": "Sell",
+   "chats": "Chats",
++  "chatsUnread_one": "Chats, {{count}} unread message",
++  "chatsUnread_other": "Chats, {{count}} unread messages",
+   "profile": "Profile"
+  },
+  "onboarding": {
+diff --git a/web/src/lib/webText/so.ts b/web/src/lib/webText/so.ts
+index 434da8b..d22684f 100644
+--- a/web/src/lib/webText/so.ts
++++ b/web/src/lib/webText/so.ts
+@@ -91,6 +91,8 @@ const text: Record<string, unknown> = {
+   "search": "Raadi",
+   "sell": "Iibi",
+   "chats": "Fariimaha",
++  "chatsUnread_one": "Fariimaha, {{count}} fariin oo aan la akhriyin",
++  "chatsUnread_other": "Fariimaha, {{count}} fariimood oo aan la akhriyin",
+   "profile": "Astaanta"
+  },
+  "onboarding": {
+diff --git a/web/src/lib/webText/am.ts b/web/src/lib/webText/am.ts
+index 4053b1e..9a7f0dd 100644
+--- a/web/src/lib/webText/am.ts
++++ b/web/src/lib/webText/am.ts
+@@ -91,6 +91,8 @@ const text: Record<string, unknown> = {
+   "search": "ፈልግ",
+   "sell": "ሽጥ",
+   "chats": "መልእክቶች",
++  "chatsUnread_one": "መልእክቶች፣ {{count}} ያልተነበበ መልእክት",
++  "chatsUnread_other": "መልእክቶች፣ {{count}} ያልተነበቡ መልእክቶች",
+   "profile": "መገለጫ"
+  },
+  "onboarding": {

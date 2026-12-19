@@ -51,3 +51,6 @@ app-example
 /ios
 /android
 .test-build/
+
+# Local development logs
+*.log

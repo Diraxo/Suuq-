@@ -47,13 +47,23 @@ export async function uploadToR2(file: Blob, folder: string): Promise<UploadedIm
     throw new Error(await presignFailureMessage(data ?? null, error));
   }
 
-  const res = await fetch(upload.uploadUrl, {
-    method: 'PUT',
-    // Always JPEG — r2-presign signs this exact content type into the URL.
-    headers: { 'Content-Type': 'image/jpeg' },
-    body,
-  });
-  if (!res.ok) throw new Error('Image upload failed. Check your connection and try again.');
+  // One automatic retry covers a dropped connection. A browser reports a blocked cross-origin PUT (bucket CORS) and a
+  // dead network the same way, so a failure here is worded as an upload problem, never as "can't reach SUUQEEYE".
+  let res: Response | null = null;
+  for (let attempt = 0; attempt < 2 && !res?.ok; attempt++) {
+    try {
+      res = await fetch(upload.uploadUrl, {
+        method: 'PUT',
+        // Always JPEG — r2-presign signs this exact content type into the URL.
+        headers: { 'Content-Type': 'image/jpeg' },
+        body,
+      });
+    } catch (e) {
+      console.error('[r2] photo PUT failed (network or bucket CORS)', e);
+      res = null;
+    }
+  }
+  if (!res?.ok) throw new Error('Image upload failed. Check your connection and try again.');
 
   return { url: upload.publicUrl, key: upload.key };
 }

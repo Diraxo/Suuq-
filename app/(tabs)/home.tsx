@@ -36,6 +36,7 @@ import { HomeEmpty } from '@/components/HomeEmpty';
 import { currencyLabel } from '@/lib/currency';
 import { useLocationStore } from '@/store/location';
 import { useNotifStore } from '@/store/notifications';
+import { requireAuth } from '@/store/authPrompt';
 import { useAuthStore } from '@/store/auth';
 import { useHomeBrowseStore, DISCOVERY_TABS } from '@/store/homeBrowse';
 import { useResponsiveColumns } from '@/hooks/useResponsiveColumns';
@@ -283,7 +284,7 @@ export default function Home() {
                 </Text>
               </View>
               <Pressable
-                onPress={() => router.push('/notifications')}
+                onPress={() => requireAuth(() => router.push('/notifications'))}
                 hitSlop={10}
                 accessibilityRole="button"
                 accessibilityLabel={unreadNotifs > 0 ? t('home.notificationsUnread', { count: unreadNotifs }) : t('home.notifications')}
